@@ -12,7 +12,7 @@ the same checks and publishes; if any check fails, nothing is published.
 
 | To change | Edit |
 |---|---|
-| The Lab's name, full name, mission or Lab mailbox, the site's address (at Go-live), the course page the "How to take a project" box links to, the Lab's postal address, the map link on Contact, the Positions text (the standing message that opens Positions and fills Home's "Join the Lab" band), or the first year `update-publications` reads new Publications from | `content/site.yaml` |
+| The Lab's name, mission, mailbox, postal address and the site's other settings (each one, and what it changes, is listed under `site.yaml` in `content/SCHEMA.md`) | `content/site.yaml` |
 | The Lab mailbox or the site's address, as GitHub's "New issue" page shows them | The files in `.github/ISSUE_TEMPLATE/`, which repeat them because GitHub cannot read `content/site.yaml`: the Lab mailbox is in all three, the site's address in `config.yml` and `report-a-problem.yml` |
 | What the feedback forms ask | `.github/ISSUE_TEMPLATE/report-a-problem.yml`, `.github/ISSUE_TEMPLATE/suggest-an-idea.yml` |
 | A Member's name, role, place in their group, bio, contact details or links | That Member's file in `content/members/` (add a Member: add a file, or ask Claude, which uses the `add-person` skill; remove one: delete it, unless a Publication names them as an author, a News item relates to them or a Student Project names them as a supervisor, in which case make them an Alumnus, with the `move-to-alumni` skill) |
@@ -41,7 +41,7 @@ Each content file's fields are described in `content/SCHEMA.md`. After editing, 
 
 ## Commands
 
-Install [Node.js](https://nodejs.org/) 22.12 or newer, then run `npm install` once.
+Install [Node.js](https://nodejs.org/) 22.12 or newer, then run `npm install` once. It also turns on the git hook in `.githooks/`, which lints before every commit.
 
 | Command | What it does |
 |---|---|
@@ -54,10 +54,11 @@ Install [Node.js](https://nodejs.org/) 22.12 or newer, then run `npm install` on
 | `npm run test:site` | Runs the site-wide checks on every page of the real site. Run `npx playwright install chromium webkit` once first. |
 | `npm install -g "@playwright/cli@$(node -p "require('@playwright/cli/package.json').version")"` | One-time install of the bare `playwright-cli` command the `playwright-cli` skill runs, at the version in `node_modules/`, which the skill describes. Run it again after updating `@playwright/cli`. |
 | `npx playwright-cli install-browser chrome-for-testing` | One-time install of the browser the agent's Playwright CLI opens (its own build, separate from the tests' browsers). `.playwright/cli.config.json` tells the CLI to use it. |
-| `npm run check` | Runs all six checks above in order (validate, lint, build, link check, slice tests, site-wide checks) and stops at the first that fails. Run it before opening a pull request. |
+| `npm run check` | Names the commit it checks and stops if `node_modules` is missing or not what `package-lock.json` pins (run `npm ci`), then runs all six checks above in order (validate, lint, build, link check, slice tests, site-wide checks) and stops at the first that fails. Run it before opening a pull request. |
+| `npm run worktree -- <branch>` | Makes `.claude/worktrees/<branch>`, a folder of its own on a new branch from `origin/main`, sharing `node_modules`, so sessions working at once never switch branches under each other. `npm run worktree -- --remove <branch>` deletes it and its branch once `origin/main` holds the branch. |
 | `npm run add-publication -- <source> --area <research-area>` | Writes a Publication's file from a DOI (read from Crossref), an arXiv link (read from arXiv) or a file holding one BibTeX entry, with each author who is a Member or an Alumnus named by their file. Without `--area` it writes nothing and lists the Research Areas. `--name <file-name>` sets the file's name. |
 | `npm run update-publications` | Reads the ORCID record of each current Member who has an ORCID iD, adds to a listed Publication the DOI or arXiv link it lacks, and reports the new works (with the `add-publication` command for each), the works on the exclusion list and those to review. It changes no other field. A work the Lab does not list is skipped when it is older than `publications_since` in `content/site.yaml`, or than `--since <year>` for one run. |
-| `npm run shots` | Saves screenshots of every page at 390, 768 and 1280 px to `.shots/`, for review. `npm run shots -- /about/` takes just the pages named. |
+| `npm run shots` | Saves screenshots of every page at 390, 768 and 1280 px to `.shots/`, for review: each page top to bottom in tiles up to 1800 px tall (`about@390-1.png`, `about@390-2.png`, ...), so none is shrunk past reading. `npm run shots -- /about/` takes just the pages named. |
 
 The slice tests never read `content/`. They build the site from the **test content set** in
 `tests/content/`, so real content can change without breaking them. `tests/content-broken/` is

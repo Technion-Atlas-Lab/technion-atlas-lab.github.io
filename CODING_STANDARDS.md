@@ -6,6 +6,7 @@ The rules a reviewer applies to every change. They are judgement calls: CI alrea
 
 - **Assert what a visitor perceives**: headings, text, links, roles, accessible names, navigation results and layout. Locate elements by role, name or text. A test tied to CSS classes, template structure or file layout breaks on a refactor that changes nothing a visitor sees.
 - **Slice tests read only the test content set** (`tests/content/`), so real content can change without breaking them. Expected values are literals from that set or from the spec, never recomputed the way the code computes them.
+- **A test that needs a whole fixture file reads the file**, never a copy of its text pasted into the test: another slice may edit the fixture, and the copy then fails a test that has nothing wrong with it.
 - **Site-wide checks (`tests/site-wide/`) hold for any content**: they read the real content and assert nothing about what a page says.
 - **Red, green, refactor.** Each slice is built in that order: a test seen failing, the slice built until it passes, then cleanup with every test green. A new site-wide check, or a check the slice tests cannot reach, is shown able to fail by an injected fault, then reverted; the commit message or PR records the fault.
 - **Tests stay on the machine.** ORCID, Crossref, arXiv and every other external service are replaced by recorded responses.

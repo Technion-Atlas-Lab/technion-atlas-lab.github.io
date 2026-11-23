@@ -207,6 +207,10 @@ test('the failure names a News item file that names a related Member twice', () 
   expect(build.output).toMatch(new RegExp(`${namesFieldIn('news/bad-members.md')('members').source}.*\\bbad-member\\b.*\\bmore than once\\b`));
 });
 
+test('the failure names a News item file whose body names a related Member', () => {
+  expect(build.output).toMatch(new RegExp(`${namesFieldIn('news/bad-body.md')('body').source}.*\\bBad Alumnus\\b`));
+});
+
 test('the failure names a course link in the site settings that is not an https address', () => {
   expect(build.output).toMatch(new RegExp(`${namesField('student_project_course').source}.*\\bhttps\\b`));
 });

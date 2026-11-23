@@ -9,6 +9,6 @@ members:
   - test-director
 recording: https://example.org/video/invited-talk
 ---
-Full Member spoke about containing tool-using agents.
+The talk was about containing tool-using agents.
 
 The talk was recorded.

@@ -7,6 +7,9 @@
     "node": ">=22.12"
   },
   "scripts": {
+    "prepare": "git config core.hooksPath .githooks || true",
+    "preflight": "node tools/preflight.js",
+    "worktree": "node tools/worktree.js",
     "validate": "node tools/validate.js",
     "lint": "eslint --max-warnings 0 .",
     "build": "eleventy",
@@ -17,7 +20,7 @@
     "shots": "node tools/shots.js",
     "add-publication": "node tools/add-publication.js",
     "update-publications": "node tools/update-publications.js",
-    "check": "npm run validate && npm run lint && npm run build -- --quiet && npm run linkcheck && npm test && npm run test:site"
+    "check": "npm run preflight && npm run validate && npm run lint && npm run build -- --quiet && npm run linkcheck && npm test && npm run test:site"
   },
   "devDependencies": {
     "@11ty/eleventy": "^3.1.8",

@@ -33,12 +33,11 @@ export default defineConfig([
       // Blank lines are formatting, which the lint leaves alone.
       'playwright/consistent-spacing-between-blocks': 'off',
     },
-    // Callbacks passed to page.evaluate() run in the browser.
-    languageOptions: { globals: { ...globals.node, ...globals.browser } },
   },
-  // So do those in the helpers the tests share.
+  // Callbacks the tests and their shared helpers pass to page.evaluate() run
+  // in the browser.
   {
-    files: ['tests/support/background.js'],
+    files: ['tests/**/*.js'],
     languageOptions: { globals: { ...globals.node, ...globals.browser } },
   },
 ]);
