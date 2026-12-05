@@ -208,7 +208,7 @@ test('a News item on a Profile shows what it shows on News', async ({ page }) =>
   const talk = news(page).getByRole('article').filter({ hasText: 'Invited Talk at the Example Symposium' });
   await expect(talk.getByText('14 March 2025', { exact: true })).toBeVisible();
   await expect(talk.getByText('Talk', { exact: true })).toBeVisible();
-  await expect(talk.getByText('Full Member spoke about containing tool-using agents.', { exact: true })).toBeVisible();
+  await expect(talk.getByText('The talk was about containing tool-using agents.', { exact: true })).toBeVisible();
   await expect(talk.getByRole('link', { name: 'Recording: Invited Talk at the Example Symposium' }))
     .toHaveAttribute('href', 'https://example.org/video/invited-talk');
   // The Profile's own Member is named without a link to the page the visitor is on.

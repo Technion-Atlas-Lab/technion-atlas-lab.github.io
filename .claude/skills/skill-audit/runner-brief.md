@@ -7,7 +7,7 @@ You test one skill of this repo by following it exactly, as an agent would when 
 - **Your worktree only.** Start every shell command with `cd <your worktree> &&`, and read and write files only inside it.
 - **Throwaway.** Everything you write stays uncommitted in your worktree, which the main agent deletes. Stop before the skill's step that opens a pull request, and write the pull request body you would have opened in your report instead. Leave `git commit`, `git push` and `gh` unrun.
 - **The Maintainer is not live.** When the skill tells you to ask something, write the question in your report, then take the matching answer you were given. For a question no answer covers, record it, make the safest choice the skill allows, and go on.
-- **Checks you run:** each command the skill names, then `npm run validate`, `npm run build -- --quiet` and `npm run linkcheck`. The slice tests and the site-wide checks use fixed ports shared with the other runners: the main agent runs them, and the screenshots, after you.
+- **Checks you run:** each command the skill names, then `npm run validate`, `npm run build -- --quiet` and `npm run linkcheck`. The main agent runs the slice tests, the site-wide checks and the screenshots, after you.
 
 Read `CLAUDE.md`, `CODING_STANDARDS.md` (where they and this brief differ, on pull requests and checks, this brief wins), then `.claude/skills/<the skill>/SKILL.md` and every file it points to, and follow the skill.
 

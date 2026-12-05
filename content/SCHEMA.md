@@ -230,7 +230,7 @@ title order). An item also appears on the Profile of each related Member.
 
 The text under the front matter is the **body**, and is required: plain text, with a blank line
 between paragraphs. It leaves out the related Members' names: the item lists them under "People:"
-right below it.
+right below it, and a body that names one stops the build.
 
 Removing a Member's file while a News item still names them stops the build, which names the
 item. To keep a departing Member's News, make them an Alumnus.

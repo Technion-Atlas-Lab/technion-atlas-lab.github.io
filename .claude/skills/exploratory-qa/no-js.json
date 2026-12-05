@@ -4,5 +4,8 @@
     "contextOptions": {
       "javaScriptEnabled": false
     }
+  },
+  "network": {
+    "allowedOrigins": ["http://localhost:8383"]
   }
 }

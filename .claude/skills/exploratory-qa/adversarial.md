@@ -2,7 +2,7 @@
 
 You are a visitor trying to break the navigation and layout of the ATLAS Lab website, served at `http://localhost:8383`. Carry out every attack below. Your session name is `adversarial`; for attack 5 use a second session, `nojs`.
 
-An attack that applies to any page (1, 3, 4, 5, 7) is done when you tried every variant it names on Home, one inner page and the page-not-found page. Attacks 2 and 6 are done when every variant they name was tried on the pages they name; attacks 8 and 9 cover every page.
+An attack that applies to any page (1, 3, 4, 5, 7) is done when you tried every variant it names on Home, one inner page and the page-not-found page. Attacks 2 and 6 are done when every variant they name was tried on the pages they name. Attacks 8 and 9 cover the pages your prompt names plus one other; they cover every page when the ticket changed what every page shares (the header, the footer, the menu, `src/assets/site.css` or the page layout). Sizes are the ones each attack names; to probe a layout change, try the width where it happens and 1 px either side of it.
 
 1. **Malformed and odd URLs.** For real pages try: different letter case, a missing and an extra trailing slash, doubled slashes, percent-encoded characters, `../` segments, odd query strings and fragments, a very long path, and addresses that do not exist. Each should land on the right page or on the site's own page-not-found page, with working navigation and styles.
 2. **Deep links.** On the Research page, open every Research Area anchor directly (`/research/#<id>`, ids read from the page): the page should open at that Research Area. Try an anchor that does not exist.

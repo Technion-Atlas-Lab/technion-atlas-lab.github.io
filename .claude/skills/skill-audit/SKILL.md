@@ -50,7 +50,7 @@ Done when: every runner has returned a report holding each section the brief nam
 
 ## 3. Check each result
 
-The test servers use fixed ports, so take the worktrees one at a time. In each: `npm run check`, then `npm run shots -- <the changed pages the runner named>`, and read every screenshot at 390, 768 and 1280 px. Compare the result with the request's **Expected** lines.
+In each worktree: `npm run check`, then `npm run shots -- <the changed pages the runner named>`, and read every screenshot at 390, 768 and 1280 px. Compare the result with the request's **Expected** lines.
 
 Done when: each worktree has its `npm run check` outcome, its screenshots read, and each Expected line marked met or missed.
 

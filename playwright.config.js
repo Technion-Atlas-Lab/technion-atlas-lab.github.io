@@ -2,8 +2,9 @@
 // serve the build the way GitHub Pages does, and assert in a real browser.
 // Real content (content/) never affects these tests.
 import { defineConfig, devices } from '@playwright/test';
+import { testPort } from './lib/port.js';
 
-const PORT = 8181;
+const PORT = await testPort('SLICE_TESTS_PORT');
 
 export default defineConfig({
   testDir: 'tests',

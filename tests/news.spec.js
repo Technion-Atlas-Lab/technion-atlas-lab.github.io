@@ -21,8 +21,8 @@ test('a News item shows its date in words, and its body', async ({ page }) => {
   await expect(talk.getByText('14 March 2025', { exact: true })).toBeVisible();
   // A machine reads the same date from the element.
   await expect(talk.getByRole('time')).toHaveAttribute('datetime', '2025-03-14');
-  await expect(talk.getByRole('paragraph').filter({ hasText: 'spoke about' }))
-    .toHaveText('Full Member spoke about containing tool-using agents.');
+  await expect(talk.getByRole('paragraph').filter({ hasText: 'was about' }))
+    .toHaveText('The talk was about containing tool-using agents.');
   await expect(talk.getByRole('paragraph').filter({ hasText: 'recorded' })).toHaveText('The talk was recorded.');
   await expect(item(page, "The Lab's Paper Accepted & Awarded").getByText('5 November 2024', { exact: true })).toBeVisible();
 });

@@ -11,7 +11,7 @@ import { doubleEscaped } from '../support/double-escaped.js';
 // axe's tags for the WCAG 2.0, 2.1 and 2.2 success criteria at levels A and AA.
 const WCAG_22_AA = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22a', 'wcag22aa'];
 
-// A web address on a site other than `own` (an origin such as http://localhost:8282).
+// A web address on a site other than `own` (an origin such as http://localhost:41234).
 const isForeign = (url, own) => (url.protocol === 'http:' || url.protocol === 'https:') && url.origin !== own;
 
 // Any issue page of a repository in the Lab's GitHub organization.
