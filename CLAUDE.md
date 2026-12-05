@@ -25,7 +25,7 @@ A change is finished when each of these has passed, in order:
 1. `npm run check`, which runs every check in order and stops at the first that fails. A diff confined to `.claude/`, `docs/` and the root `*.md` files needs only `npm run validate && npm run lint`; CI still runs everything.
 2. Each changed page's screenshots read at 390, 768 and 1280 px (`npm run shots -- /people/` saves them to `.shots/`). A change in behaviour (menu, focus, keyboard) is also walked in a browser with the `playwright-cli` skill.
 3. For a ticket that changes templates, styles or behaviour: the `exploratory-qa` skill run, and every finding handled as it says.
-4. The `code-review` skill run on the whole diff since `main`, last, so it also reads what exploratory QA changed; every finding fixed or named in the pull request. An edit made after the review re-opens this step.
+4. The `code-review` skill run on the whole diff since `main`, last, so it also reads what exploratory QA changed; every finding fixed or named in the pull request.
 
 A slice is built red → green → refactor (`CODING_STANDARDS.md`, Tests).
 
