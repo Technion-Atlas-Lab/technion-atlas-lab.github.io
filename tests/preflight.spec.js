@@ -46,9 +46,21 @@ test('the check goes on when the installed packages match the lock file', ({}, t
   expect(preflight(project(testInfo, '2.0.0')).status).toBe(0);
 });
 
-test('the check names the commit it runs on', () => {
+test('the check stops on a linked node_modules that is not what the lock file pins, and says to delete the link before installing', ({}, testInfo) => {
+  const dir = project(testInfo, '1.0.0');
+  // A worktree shares the main checkout's packages through a link; npm ci run
+  // through it would empty the main checkout's node_modules.
+  const shared = `${dir}-shared-modules`;
+  fs.rmSync(shared, { recursive: true, force: true });
+  fs.renameSync(path.join(dir, 'node_modules'), shared);
+  fs.symlinkSync(path.resolve(shared), path.join(dir, 'node_modules'));
+  const run = preflight(dir);
+  expect(run.status).not.toBe(0);
+  expect(run.output).toMatch(/link.*rm node_modules.*npm ci/);
+});
+
+test('the check names the commit it runs on, even when it stops', ({}, testInfo) => {
   const head = spawnSync('git', ['rev-parse', '--short', 'HEAD'], { encoding: 'utf8' }).stdout.trim();
-  const run = preflight('.');
-  expect(run.status).toBe(0);
-  expect(run.output).toContain(head);
+  expect(preflight('.').output).toContain(head);
+  expect(preflight(project(testInfo, null)).output).toContain(head);
 });

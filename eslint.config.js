@@ -37,7 +37,7 @@ export default defineConfig([
   // Callbacks the tests and their shared helpers pass to page.evaluate() run
   // in the browser.
   {
-    files: ['tests/**/*.js'],
+    files: ['tests/**/*.spec.js', 'tests/support/**/*.js'],
     languageOptions: { globals: { ...globals.node, ...globals.browser } },
   },
 ]);

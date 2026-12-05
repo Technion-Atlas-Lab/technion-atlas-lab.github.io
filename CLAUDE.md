@@ -10,7 +10,7 @@ The next Maintainer inherits this repo's agent workflow through git, so the work
 
 Commit on a branch and open a pull request, even when a skill says to commit to the current branch. `main` accepts only pull requests whose two checks pass, "Validate, build, check links and test" and "Site-wide checks", with no reviewer; the rule binds admins too.
 
-Sessions run side by side, so each works in a worktree of its own: `npm run worktree -- <branch>` makes `.claude/worktrees/<branch>` from `origin/main`. Edit, commit and run every check there; the main checkout stays on `main`. Once the pull request is merged, `npm run worktree -- --remove <branch>`.
+Sessions run side by side, so each works in a worktree of its own (`npm run worktree -- <branch>`): edit, commit and run every check there, and leave the main checkout on `main`. Once the pull request is merged, `npm run worktree -- --remove <branch>`.
 
 ## Skill protocol
 
