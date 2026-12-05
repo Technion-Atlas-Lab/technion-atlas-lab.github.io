@@ -4,8 +4,9 @@
 // and privacy, at 320 px and at phone, tablet and desktop widths, plus iPhone
 // Safari's engine at phone width.
 import { defineConfig, devices } from '@playwright/test';
+import { testPort } from './lib/port.js';
 
-const PORT = 8282;
+const PORT = await testPort('SITE_CHECKS_PORT');
 
 // Where the build goes; tests/site-wide/ reads the sitemap from here.
 export const CHECKED_BUILD_DIR = '.builds/site-check';
