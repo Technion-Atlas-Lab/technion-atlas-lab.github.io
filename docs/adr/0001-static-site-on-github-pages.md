@@ -1,9 +1,11 @@
-# Static Eleventy site on GitHub Pages, not the CS faculty WordPress
+# Static Eleventy site on GitHub Pages, built on the Adesnik Lab's architecture
 
-The CS faculty hosts lab sites on its shared WordPress server, but ATLAS Lab's site is a static Eleventy site built from a public GitHub repo and served by GitHub Pages at a Technion subdomain through a DNS CNAME, the same setup CS IT runs for the TDK lab (`tdk.cs.technion.ac.il`). We chose it because there is no server, database or plugin to patch; every change is versioned and reviewable; a Maintainer working with a coding agent can keep it current; and hosting is free.
+The CS faculty hosts lab sites on its shared WordPress server, but ATLAS Lab's site is a static Eleventy site built from a public GitHub repo and served by GitHub Pages at a Technion subdomain through a DNS CNAME, the same setup CS IT runs for the TDK lab (`tdk.cs.technion.ac.il`). We chose it because there is no server, database or plugin to patch, a Maintainer working with a coding agent can keep it current, and hosting is free.
+
+The site's architecture and design follow the Adesnik Lab's site (`hadesnik/adesnik-lab-website`, live at `adesnik.berkeley.edu`): one JSON file per collection, one stylesheet, one script, no validation layer, and a push to `main` that CI builds, tests and publishes. We first built on the TDK skeleton with one Markdown file per item, a schema validator, a large Playwright suite and pull requests gated by branch protection; for a lab site of about ten pages that grew to some 250 files that were hard to understand, so we restarted from a proven live site's minimal architecture and grow from there. That repo has no license; we take its architecture and design as inspiration and replace its content, palette, home animation and text with the Lab's own, which the Maintainer judged needs no written permission.
 
 ## Consequences
 
-- GitHub Pages cannot set HTTP response headers, so security policy that would normally be a header must be expressed in the page itself or accepted as a gap.
-- Files are hosted by GitHub in the US, so visitor IP logging and cross-border hosting are disclosed on the Privacy page.
-- The build skeleton is taken, with the TDK maintainer's permission, from `TechnionTDK/techniontdk.github.io`, which has no open-source license.
+- GitHub Pages cannot set HTTP response headers, so the site has no security headers; like TDK's, it has nothing for them to defend (no forms, embeds or third-party loads).
+- Accessibility and privacy follow TDK: the footer links to the Technion-wide accessibility statement and privacy policy, there are no accessibility tests, and the Technion's teams review the finished site at Content approval.
+- A new dependency, build step or file type needs the Maintainer's approval, so the repo does not grow back.

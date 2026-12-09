@@ -1,6 +1,6 @@
 # ATLAS Lab website
 
-The public website of ATLAS Lab at the Technion: who the Lab is, what it researches, and what it publishes.
+The public website of ATLAS Lab at the Technion: who is in the Lab, what it researches and publishes, and which Student Projects it offers.
 
 ## Language
 
@@ -8,90 +8,63 @@ The public website of ATLAS Lab at the Technion: who the Lab is, what it researc
 
 **ATLAS Lab**:
 Prof. Avi Mendelson's research group in the Technion's Faculty of Computer Science, focused on AI agent cybersecurity. Full name: ATLAS Research Laboratory, where ATLAS stands for AI Trust, Learning, Architecture, and Security.
+_Avoid_: the group, ATLAS AI Lab
 
 **PI**:
-The head of ATLAS Lab, Prof. Avi Mendelson.
-
-**Research Area**:
-A long-running research theme of the Lab, such as LLM safety and security. Every Publication and every Student Project belongs to exactly one Research Area.
-
-**Publication**:
-A paper by one or more Members, published in a journal or at a conference, or posted as a **Preprint** before publication.
-
-**Figure**:
-The one picture a Publication may show on its card, with alt text saying what it shows. Like a Member's photo, it is published resized and stripped of embedded metadata.
-
-**Featured Publication**:
-A Publication the Maintainer marked for Home to highlight.
-
-**Student Project**:
-A student project supervised by the Lab, either **Offered** (open for new students to take) or **Completed**. Its **supervisors** are the Members who supervise it; it also appears on the Profile of each of them who is a current Member. A student's name appears only with that student's Consent.
-
-**News item**:
-A dated announcement on the News page, such as a talk, a visit or an accepted Publication. A **talk** is a News item that links to its recording. The Members an item involves are its **related Members**; it also appears on the Profile of each of them who is a current Member.
-
-**Partner**:
-An organization the Lab collaborates with, such as a funding body, a company or another university's lab. The **Collaborating with** page shows each Partner by its logo or its name. An organization, where a Collaborator is a person.
+The head of ATLAS Lab, Prof. Avi Mendelson; the Member whose role is Lab Director.
 
 **Lab mailbox**:
-The Lab's shared email account, held by the PI and the Maintainer and passed on to each successor.
+The Lab's shared email account, the way to reach the Lab when a Member's card gives no email. Held by the PI and the Maintainer and passed on to each successor.
+
+**Research Area**:
+A long-running research theme of the Lab, such as LLM safety and security. A Publication lists zero or more Research Areas; an area appears on the site only while at least one Publication lists it.
+_Avoid_: theme, topic
+
+**Publication**:
+A paper with at least one author from the Lab, published in a journal or at a conference, or posted as a **Preprint** before publication.
+_Avoid_: paper (in code and page text)
+
+**Student Project**:
+A project the Lab currently offers to students, with one or more Project Supervisors. It is removed from the site once it is no longer offered; students' names never appear on it.
+_Avoid_: Offered Student Project, Completed Student Project
+
+**Project Supervisor**:
+A Member who supervises a Student Project and whom students contact about it. Never an Alumnus or anyone outside the Lab.
+_Avoid_: Supervisor, advisor, mentor
+
+**News item**:
+A dated announcement on the News page: a talk, press coverage, an award or a visit. It may link to a recording, an article or an event, and may name the Publication it is about.
+_Avoid_: post, media item
+
+**Partner**:
+An organization the Lab collaborates with, such as a funding body, a company or another university's lab, shown on the Collaborating with page.
+_Avoid_: funder, sponsor, collaborator
 
 ### People
 
 **Member**:
-A person who is in the Lab or used to be in it. A **current Member** is in the Lab now: the PI, research staff, or a current graduate student. Each current Member holds one role: Lab Director (the PI), Postdoctoral Researcher, PhD Student, MSc Student or Research Staff. A Member who has left the Lab is an Alumnus.
+A person in the Lab now, holding one role: Lab Director, Postdoctoral Fellow, PhD Student, MSc Student or Undergraduate Student. A person who has left is an Alumnus, not a Member.
+_Avoid_: current Member, researcher, Postdoctoral Researcher
 
-**Role**:
-A Member's position in the Lab. The People page shows one **role group** per role, in a fixed order; an Alumnus keeps the role they held as their **former role**.
+**Alumnus** (plural **Alumni**):
+A person who used to be a Member.
+_Avoid_: former Member, past researcher
 
 **Initials avatar**:
 The picture shown for a Member or Alumnus with no photo: the first letters of their first and last names.
-
-**Alumnus** (plural **Alumni**):
-A Member who has left the Lab.
-
-**Collaborator**:
-A person outside the Lab who works with it; credited on that work, never a Member.
-
-**Profile**:
-The public information about one Member or Alumnus. Beyond name and role, each field appears only if that person gave Consent for it.
-
-**Consent**:
-A person's agreement to publish specific Profile fields, or a student's agreement to be named on a Student Project, obtained by the Maintainer in any form before the data enters the repository.
 
 ### Running the site
 
 **Maintainer**:
 The Member responsible for the website.
 
-**Site settings**:
-The Lab-wide facts the whole site uses (Lab name, full name, mission, Lab mailbox, the site's address, the Student Project course link, the postal address, the map link, the Positions text, the first year `update-publications` reads new works from), kept in one file.
-
-**Citation**:
-A Publication's details as a **source** outside the site gives them: Crossref for a DOI, arXiv for an arXiv link, or a BibTeX entry. The site's tools turn a citation into a Publication's file.
-
-**ORCID record**:
-The list of works an ORCID iD's owner has claimed, read from ORCID's public API. A work in it may be a Publication the Lab lists, a new one, or one wrongly credited to the Member.
-
-**Exclusion list**:
-The committed list of works an ORCID record credits to a Member that the Lab does not list, each with its reason. Only the Maintainer adds to it.
-
-**Test content set**:
-Fixed content, kept apart from the real content, that the slice tests build the site from, so real content can change without breaking them.
-
-**Slice**:
-One page or feature of the site built end to end in a single ticket: its content, templates, styles and tests.
-
-**Visitor**:
-A person browsing the site. In exploratory QA, also each of the two agents that plays one: the happy-path visitor and the adversarial visitor.
-
 ### Lifecycle
 
-**Design phase**:
-The period when the site shows only placeholder content; it ends with the PI's **Design approval**.
+**Design approval**:
+The PI's approval of the site's design, given while the site still shows placeholder content.
 
-**Content phase**:
-The period when real content is added; it ends with the PI's **Content approval**.
+**Content approval**:
+The approval of the site with its real content: by the PI, and by the Technion's accessibility team and its information-security and data protection officers. It comes before Go-live.
 
 **Go-live**:
 The moment the site starts being served at its Technion subdomain.
