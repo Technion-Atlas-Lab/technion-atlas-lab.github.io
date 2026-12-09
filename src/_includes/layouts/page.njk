@@ -1,11 +1,14 @@
 ---
 layout: layouts/base.njk
 ---
-{#- An inner page: a navy banner with the page's `title` as its heading, then
-    the page's own content. Home has its own banner (pages/index.njk) and does not use this. #}
-<div class="page-banner">
+{#- An inner page: the navy banner with its dot grid, showing the `eyebrow`,
+    `title` and `intro` from the page's own front matter, then the page. #}
+<section class="page-hero">
   <div class="wrap">
+    {% if eyebrow %}<p class="eyebrow">{{ eyebrow }}</p>{% endif %}
     <h1>{{ title }}</h1>
+    {% if intro %}<p class="page-hero__intro">{{ intro }}</p>{% endif %}
   </div>
-</div>
+</section>
+
 {{ content | safe }}

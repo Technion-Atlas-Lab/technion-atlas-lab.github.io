@@ -1,20 +1,41 @@
 <footer class="site-footer">
-  <div class="site-footer__columns wrap">
-    <div>
+  <div class="wrap site-footer__grid">
+    <div class="site-footer__brand">
       <p class="site-footer__name">{{ site.name }}</p>
-      <p>{{ site.full_name }}</p>
+      <p class="site-footer__tagline">{{ site.fullName }}</p>
+      <ul class="site-footer__affil">
+        {%- for affiliation in site.affiliations %}
+        <li><a href="{{ affiliation.url }}">{{ affiliation.name }}</a></li>
+        {%- endfor %}
+      </ul>
     </div>
-    <div>
+
+    <div class="site-footer__contact">
       <h2 class="site-footer__heading">Contact</h2>
-      <p><a href="mailto:{{ site.mailbox }}">{{ site.mailbox }}</a></p>
+      <address>
+        {%- for line in site.address %}
+        {{ line }}<br />
+        {%- endfor %}
+        <a href="mailto:{{ site.mailbox }}">{{ site.mailbox }}</a>
+      </address>
     </div>
-    <nav aria-label="Footer">
-      <h2 class="site-footer__heading">This site</h2>
+
+    <nav class="site-footer__nav" aria-label="Footer">
+      <h2 class="site-footer__heading">Explore</h2>
       <ul>
-        <li><a href="/accessibility/">Accessibility</a></li>
-        <li><a href="/privacy/">Privacy</a></li>
+        {%- for item in site.menu %}
+        <li><a href="{{ item.url }}">{{ item.label }}</a></li>
+        {%- endfor %}
       </ul>
     </nav>
   </div>
-  <p class="site-footer__legal wrap">© {{ site.name }}, Technion</p>
+
+  <div class="wrap site-footer__legal">
+    <p>&copy; {{ site.name }}, Technion.</p>
+    {#- The Technion-wide statements cover this site; the Lab has none of its own (ADR-0001). #}
+    <ul class="site-footer__policies">
+      <li><a href="{{ site.accessibilityStatement }}">Accessibility statement</a></li>
+      <li><a href="{{ site.privacyPolicy }}">Privacy policy</a></li>
+    </ul>
+  </div>
 </footer>

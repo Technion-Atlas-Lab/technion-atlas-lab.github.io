@@ -16,7 +16,7 @@ body:
     attributes:
       label: Page link
       description: The address of the page with the problem, copied from your browser.
-      placeholder: https://technion-atlas-lab.github.io/people/
+      placeholder: https://technion-atlas-lab.github.io/contact/
     validations:
       required: true
   - type: textarea

@@ -1,40 +1,33 @@
-{#- The shell every page shares. Each page sets `title` and `description` in
-    its front matter; Home uses the Lab's name and mission instead. -#}
-{#- Built as a value, not as captured output: captured output is already
-    escaped, and writing it below would escape it again (`&amp;amp;`). -#}
-{%- set pageTitle = (title + " · " + site.name) if title else (site.name + " · Technion") -%}
-{%- set pageDescription = (description or site.mission) | replace(r/\s+/g, " ") | trim -%}
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-{#- Only this site's own files may load: no third-party scripts, styles, fonts
-    or images, even if some were injected. GitHub Pages cannot send this as a
-    header (docs/adr/0001), so it is a meta tag, before anything that loads. #}
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{ pageTitle }}</title>
-<meta name="description" content="{{ pageDescription }}">
-{#- Pages left out of the sitemap (the page-not-found page) have no address of their own. #}
-{%- if not eleventyExcludeFromCollections %}
-{%- set canonicalUrl = site.url + page.url %}
-<link rel="canonical" href="{{ canonicalUrl }}">
-<meta property="og:url" content="{{ canonicalUrl }}">
-{%- endif %}
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="{{ site.name }}">
-<meta property="og:title" content="{{ pageTitle }}">
-<meta property="og:description" content="{{ pageDescription }}">
-<link rel="stylesheet" href="/assets/site.css">
-<script src="/assets/menu.js"></script>
-</head>
-<body>
-<a class="skip-link" href="#main">Skip to main content</a>
-{% include "partials/header.njk" %}
-{#- tabindex lets the skip link move keyboard focus here, not just scroll. #}
-<main id="main" tabindex="-1">
-{{ content | safe }}
-</main>
-{% include "partials/footer.njk" %}
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{% if title %}{{ title }} · {{ site.name }}{% else %}{{ site.name }} · Technion{% endif %}</title>
+    <meta name="description" content="{{ description or site.description }}" />
+
+    <meta property="og:title" content="{% if title %}{{ title }} · {{ site.name }}{% else %}{{ site.name }}{% endif %}" />
+    <meta property="og:description" content="{{ description or site.description }}" />
+    <meta property="og:type" content="website" />
+    {#- The page-not-found page is served at whatever address was asked for, so it has none of its own. #}
+    {%- if page.url != "/404.html" %}
+    <meta property="og:url" content="{{ site.url }}{{ page.url }}" />
+    {%- endif %}
+
+    {# Flag JavaScript before the first paint, so reveal-on-scroll and the
+       folded menu only ever hide content when the script that shows it will run. #}
+    <script>document.documentElement.classList.add("js");</script>
+
+    <link rel="icon" href="/assets/images/favicon.png" />
+    <link rel="apple-touch-icon" href="/assets/images/favicon.png" />
+    <link rel="stylesheet" href="/assets/css/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+    {% include "partials/header.njk" %}
+    {#- tabindex lets the skip link move keyboard focus here, not just scroll. #}
+    <main id="main" tabindex="-1">{{ content | safe }}</main>
+    {% include "partials/footer.njk" %}
+    <script src="/assets/js/main.js" defer></script>
+  </body>
 </html>

@@ -1,78 +1,86 @@
 # ATLAS Lab website
 
-Source for the ATLAS Lab (Technion) website, published with GitHub Pages at
-https://technion-atlas-lab.github.io
+The website of ATLAS Lab at the Technion: a fast, static site built with
+[Eleventy](https://www.11ty.dev/) and published by GitHub Pages at
+https://technion-atlas-lab.github.io. Content lives in plain JSON files; pages are
+rendered from templates at build time. No CMS, no database.
 
-The site is built with [Eleventy 3](https://www.11ty.dev/) from the content in `content/`.
-Changes are committed and pushed straight to `main`. Every push runs the checks (validation, the
-lint, the build, the link check, the slice tests and the site-wide checks) and publishes; if any
-check fails, nothing is published.
+## Editing content (the common case)
 
-## To change X, edit file Y
+Almost every update is an edit to one file. Commit it and push to `main`: GitHub Actions
+builds the site, tests it and publishes it (see [Deployment](#deployment)). You do **not**
+need to run anything locally to publish.
 
 | To change | Edit |
 |---|---|
-| The Lab's name, mission, mailbox, postal address and the site's other settings (each one, and what it changes, is listed under `site.yaml` in `content/SCHEMA.md`) | `content/site.yaml` |
-| The Lab mailbox or the site's address, as GitHub's "New issue" page shows them | The files in `.github/ISSUE_TEMPLATE/`, which repeat them because GitHub cannot read `content/site.yaml`: the Lab mailbox is in all three, the site's address in `config.yml` and `report-a-problem.yml` |
-| What the feedback forms ask | `.github/ISSUE_TEMPLATE/report-a-problem.yml`, `.github/ISSUE_TEMPLATE/suggest-an-idea.yml` |
-| A Member's name, role, place in their group, bio, contact details or links | That Member's file in `content/members/` (add a Member: add a file; remove one: delete it, unless a Publication names them as an author, a News item relates to them or a Student Project names them as a supervisor, in which case make them an Alumnus) |
-| A Member's photo | Put the photo in `content/members/` and name it in the Member's `photo` field. The build resizes it and removes its metadata from the published copy; the committed file keeps whatever it carries. |
-| The Alumni (former role, year, current position) | The Alumnus's file in `content/members/`, with `role: Alumnus` |
-| A Research Area's title, description or place on the Research page | That area's file in `content/research-areas/` (add an area: add a file) |
-| A Publication's title, authors, venue, year, Research Area, Preprint status, links, figure or summary, or whether Home features it (`featured: true`) | That Publication's file in `content/publications/` (add a Publication: `npm run add-publication` writes the file from a DOI, an arXiv link or a BibTeX entry; its figure goes beside it. To find Members' new papers, run `npm run update-publications`, which reads their ORCID records) |
-| A work in a Member's ORCID record that the Lab does not list (a paper by someone of the same name) | `content/excluded-publications.yaml`, the exclusion list |
-| A News item's title, date, type (news or talk), body, related Members or, for a talk, recording link | That item's file in `content/news/` (add a News item: add a file) |
-| A Student Project's title, description, status (Offered or Completed), Research Area, supervisors, year, students' names or links to its report, code and video | That project's file in `content/student-projects/` (add a Student Project: add a file; a student's name goes in only with their Consent) |
-| The text of the "How to take a project" box | `src/pages/projects.njk` |
-| A Partner on the "Collaborating with" page: its name, logo or link | That Partner's file in `content/partners/` (add a Partner: add a file; its logo goes beside it. The build resizes the logo and removes its metadata.) |
-| About: the Lab's story, the Lab Director's introduction, the sentence about where the Lab is | `src/pages/about.njk` (the mission and the address on it come from `content/site.yaml`, the Lab Director's name from `content/members/`) |
-| Positions: how to apply, the note for undergraduates | `src/pages/positions.njk` |
-| Home: its section headings, the "Join the Lab" heading and button | `src/pages/index.njk` (the name, mission and Positions text on it come from `content/site.yaml`; the Research Areas, the 3 latest News items and the featured Publications from their folders in `content/`) |
-| Contact: the wording around the Lab mailbox, the address and the map link | `src/pages/contact.njk` |
-| The accessibility statement: its text, the Technion accessibility coordinator's details | `src/pages/accessibility.njk`, with its "last updated" date at the bottom; `tests/accessibility.spec.js` expects the same details and date |
-| The Privacy page: its text, the Technion data protection officer's address | `src/pages/privacy.njk`, with its "last updated" date at the bottom; `tests/privacy.spec.js` expects the same address and date |
-| The colours, fonts and layout | `src/assets/site.css` (every colour is in `:root` at the top) |
-| The logo | `src/assets/logo.avif` |
-| The menu | `src/_data/menu.js` (each `url` must match its page's `permalink` in `src/pages/`) |
-| The header or the footer | `src/_includes/partials/header.njk`, `src/_includes/partials/footer.njk` |
+| The Lab's name, full name, mission line or description | [`src/_data/site.json`](src/_data/site.json) |
+| The Lab mailbox, the postal address or the map link | [`src/_data/site.json`](src/_data/site.json), and the Lab mailbox also in the files in [`.github/ISSUE_TEMPLATE/`](.github/ISSUE_TEMPLATE/) (see [Feedback from the Lab](#feedback-from-the-lab)). The address's first line is the building: the map tile on Contact shows it. |
+| The menu: which pages it lists, their names and order | `menu` in [`src/_data/site.json`](src/_data/site.json); each `url` must match a page's `permalink` |
+| The affiliations, or the links to the Technion's accessibility statement and privacy policy in the footer | [`src/_data/site.json`](src/_data/site.json) |
+| The site's address (at Go-live) | `url` in [`src/_data/site.json`](src/_data/site.json), and in [`.github/ISSUE_TEMPLATE/config.yml`](.github/ISSUE_TEMPLATE/config.yml) and [`report-a-problem.yml`](.github/ISSUE_TEMPLATE/report-a-problem.yml) |
+| Home: the banner and the About band | [`src/index.njk`](src/index.njk) (the name, full name, mission and description on it come from `site.json`) |
+| Contact: the banner's eyebrow, title and intro, and the page's wording | [`src/contact.njk`](src/contact.njk) |
+| The page-not-found page | [`src/404.njk`](src/404.njk) |
+| An inner page's banner: its eyebrow, title and intro | The `eyebrow`, `title` and `intro` at the top of that page's file in [`src/`](src/) |
+| How a page is described to search engines and in shared links | The `description` at the top of that page's file in [`src/`](src/); a page without one uses `description` in `site.json` |
+| What the feedback forms ask | [`.github/ISSUE_TEMPLATE/report-a-problem.yml`](.github/ISSUE_TEMPLATE/report-a-problem.yml), [`.github/ISSUE_TEMPLATE/suggest-an-idea.yml`](.github/ISSUE_TEMPLATE/suggest-an-idea.yml) |
+| The header or the footer | [`src/_includes/partials/header.njk`](src/_includes/partials/header.njk), [`src/_includes/partials/footer.njk`](src/_includes/partials/footer.njk) |
+| The colours, fonts and layout | [`src/assets/css/styles.css`](src/assets/css/styles.css) (every colour is in `:root` at the top) |
+| The menu button, the sticky header, reveal-on-scroll or how links to other sites open | [`src/assets/js/main.js`](src/assets/js/main.js) |
+| The logo | [`src/assets/images/logo.avif`](src/assets/images/logo.avif) |
+| The browser-tab icon | [`src/assets/images/favicon.png`](src/assets/images/favicon.png), a 180 × 180 copy of the logo |
 
-Each content file's fields are described in `content/SCHEMA.md`. After editing, run
-`npm run validate`.
+## Running it locally (optional: only to preview before you push)
 
-## Commands
-
-Install [Node.js](https://nodejs.org/) 22.12 or newer, then run `npm install` once. It also turns on the git hook in `.githooks/`, which lints before every commit.
+Install [Node.js](https://nodejs.org/) 22.12 or newer, then:
 
 | Command | What it does |
 |---|---|
-| `npm run serve` | Builds the site and serves it at http://localhost:8080, rebuilding on every change. |
-| `npm run build` | Validates the content and builds the site into `_site/`. |
-| `npm run validate` | Checks `content/` against `content/SCHEMA.md` without building. |
-| `npm run lint` | Checks the code for bugs (ESLint), such as an unused variable or a test assertion missing its `await`. Formatting is not checked. |
-| `npm run linkcheck` | Checks that every internal link and file reference in `_site/` leads somewhere. Run `npm run build` first. |
-| `npm test` | Runs the slice tests in a real browser. Run `npx playwright install chromium` once first. |
-| `npm run test:site` | Runs the site-wide checks on every page of the real site. Run `npx playwright install chromium webkit` once first. |
-| `npm install -g "@playwright/cli@$(node -p "require('@playwright/cli/package.json').version")"` | One-time install of the bare `playwright-cli` command the `playwright-cli` skill runs, at the version in `node_modules/`, which the skill describes. Run it again after updating `@playwright/cli`. |
-| `npx playwright-cli install-browser chrome-for-testing` | One-time install of the browser the agent's Playwright CLI opens (its own build, separate from the tests' browsers). `.playwright/cli.config.json` tells the CLI to use it. |
-| `npm run check` | Names the commit it checks and stops if `node_modules` is missing or not what `package-lock.json` pins (run `npm ci`), then runs all six checks above in order (validate, lint, build, link check, slice tests, site-wide checks) and stops at the first that fails. Run it before pushing. |
-| `npm run add-publication -- <source> --area <research-area>` | Writes a Publication's file from a DOI (read from Crossref), an arXiv link (read from arXiv) or a file holding one BibTeX entry, with each author who is a Member or an Alumnus named by their file. Without `--area` it writes nothing and lists the Research Areas. `--name <file-name>` sets the file's name. |
-| `npm run update-publications` | Reads the ORCID record of each current Member who has an ORCID iD, adds to a listed Publication the DOI or arXiv link it lacks, and reports the new works (with the `add-publication` command for each), the works on the exclusion list and those to review. It changes no other field. A work the Lab does not list is skipped when it is older than `publications_since` in `content/site.yaml`, or than `--since <year>` for one run. |
-| `npm run shots` | Saves screenshots of every page at 390, 768 and 1280 px to `.shots/`, for review: each page top to bottom in tiles up to 1800 px tall (`about@390-1.png`, `about@390-2.png`, ...), so none is shrunk past reading. `npm run shots -- /about/` takes just the pages named. |
+| `npm ci` | Installs the packages `package-lock.json` pins. Run it once, and again after they change. |
+| `npm run serve` | Builds the site and serves it at http://localhost:8080 (or the next free port, as it prints), rebuilding on every change. |
+| `npm run build` | Builds the site into `_site/`. |
+| `npm test` | Builds the site, then checks it (below). Run `npx playwright install chromium` once first. |
+| `npm install -g "@playwright/cli@$(node -p "require('@playwright/cli/package.json').version")"` | One-time install of the bare `playwright-cli` command the agent's `playwright-cli` skill runs, at the version in `node_modules/`. Run it again after updating `@playwright/cli`. |
+| `npx playwright-cli install-browser chrome-for-testing` | One-time install of the browser the agent's Playwright CLI opens. `.playwright/cli.config.json` tells the CLI to use it. |
 
-The slice tests never read `content/`. They build the site from the **test content set** in
-`tests/content/`, so real content can change without breaking them. `tests/content-broken/` is
-deliberately invalid: a test checks that the build refuses it. `tests/recorded/` holds recorded
-ORCID, Crossref and arXiv responses: the tests of `npm run add-publication` and
-`npm run update-publications` read those and never touch the network.
+`npm test` builds the site once from the real content, then two checks read it:
 
-The **site-wide checks** (`tests/site-wide/`) do the opposite: they build the site from the real
-`content/` and visit every page in its sitemap, and the page-not-found page, at 320, 390, 768 and 1280 px in Chromium, and at 390 px
-in WebKit (Safari's engine). Every page must have no accessibility violations at WCAG 2.2 AA
-(axe), no sideways scrolling, no request to any other site, no broken internal links, exactly one
-main heading, a skip link that moves focus to the main content, no link to the Lab's issue
-tracker, no cookie and nothing stored in the browser, the Accessibility and Privacy links in its
-footer, no motion when the system asks for reduced motion, and `lang="en"`. They assert
-nothing about what a page says, so any content must pass them.
+- [`tests/check-site.js`](tests/check-site.js) reads the built pages: every menu page was built with a
+  `<title>` and one main heading, every internal link and `#anchor` leads somewhere, and no
+  page loads anything from another site.
+- [`tests/site.spec.js`](tests/site.spec.js) opens every page in a browser at 390, 768, 1024 and
+  1280 px: each loads with no errors and no sideways scroll, and the menu button opens and
+  closes the menu on a phone.
+
+They assert nothing about what a page says, so editing the content never breaks them.
+
+## Deployment
+
+[`.github/workflows/site.yml`](.github/workflows/site.yml) runs on every push to `main`, and
+on a manual run from the Actions tab. It builds the site and runs `npm test`; only if both
+pass does it publish `_site/` to GitHub Pages, a few minutes later. A failing commit is never
+published: the site stays as it was until a later push passes. A red run in the Actions tab
+keeps the test report for 14 days.
+
+In the repo: **Settings → Pages → Build and deployment → Source: GitHub Actions.**
+
+At Go-live the site moves to a Technion subdomain: CS IT points the subdomain at GitHub Pages,
+then the custom domain is set in Settings → Pages and `url` in `site.json` changes to match.
+
+## Project structure
+
+```
+src/
+  _data/site.json   the site settings (edit this)
+  _includes/
+    layouts/        base.njk (the page shell), page.njk (the inner-page banner)
+    partials/       header.njk, footer.njk
+    components/     cards.njk (the card macros)
+  assets/           css/styles.css, js/main.js, images/
+  *.njk             one file per page
+eleventy.config.js  the Eleventy configuration
+tests/              check-site.js, site.spec.js, serve.js (serves _site/ for the spec)
+```
 
 ## Feedback from the Lab
 
@@ -80,8 +88,8 @@ Colleagues report problems and suggest ideas on GitHub's "New issue" page:
 
 https://github.com/Technion-Atlas-Lab/technion-atlas-lab.github.io/issues/new/choose
 
-Share this link with the Lab directly, by email or chat. The public site never links to it (a
-site-wide check enforces this), so that issues come from the Lab only.
+Share this link with the Lab directly, by email or chat. The public site never links to it, so
+that issues come from the Lab only.
 
 The page offers two forms, "Report a problem" and "Suggest an idea". Each new issue is labelled
 `needs-triage`, plus `bug` or `enhancement`. A blank issue cannot be opened. A colleague without
@@ -89,7 +97,7 @@ a GitHub account writes to the Lab mailbox instead.
 
 A request to change or remove someone's personal information never belongs in an issue, because
 issues are public. The page's third entry, "Change or remove your personal information", sends
-such a request to the Lab mailbox. It opens the Privacy page instead of an email, because GitHub
+such a request to the Lab mailbox. It opens the Contact page instead of an email, because GitHub
 hides a contact link whose address is `mailto:`.
 
 ## Working on this site with Claude Code

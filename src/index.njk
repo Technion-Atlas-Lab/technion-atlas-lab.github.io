@@ -1,0 +1,26 @@
+---
+layout: layouts/base.njk
+permalink: /
+---
+{#- Home: who the Lab is, within seconds. The full name says what ATLAS
+    stands for (#118). #}
+<section class="hero">
+  <div class="wrap">
+    <div class="hero__inner">
+      <h1>{{ site.name }}</h1>
+      <p class="hero__fullname">{{ site.fullName }}</p>
+      <p class="hero__sub">{{ site.mission }}</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <p class="eyebrow">About</p>
+      <h2>Our mission</h2>
+      <p class="lead">{{ site.mission }}</p>
+      <p>{{ site.description }}</p>
+    </div>
+  </div>
+</section>

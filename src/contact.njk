@@ -1,0 +1,39 @@
+---
+layout: layouts/page.njk
+permalink: /contact/
+title: Contact
+eyebrow: Get in touch
+intro: Write to the Lab mailbox, or visit us at the Technion in Haifa.
+description: How to reach and visit ATLAS Lab.
+---
+{#- The map is a plain link, never an embedded map, so a visit is not shared
+    with the map's site. #}
+<section class="section">
+  <div class="wrap contact-grid">
+    <div class="contact-block">
+      <h2>{{ site.name }}</h2>
+      <address class="contact-address">
+        {%- for line in site.address %}
+        {{ line }}{% if not loop.last %}<br />{% endif %}
+        {%- endfor %}
+      </address>
+
+      <dl class="contact-dl">
+        <dt>Email</dt>
+        <dd><a href="mailto:{{ site.mailbox }}">{{ site.mailbox }}</a></dd>
+      </dl>
+
+      <h3 class="contact-subhead">Affiliations</h3>
+      <ul class="contact-affil">
+        {%- for affiliation in site.affiliations %}
+        <li><a href="{{ affiliation.url }}">{{ affiliation.name }}</a></li>
+        {%- endfor %}
+      </ul>
+    </div>
+
+    <a class="contact-map" href="{{ site.map }}">
+      <span class="contact-map__pin" aria-hidden="true"></span>
+      <span class="contact-map__label">{{ site.address[0] }}<br /><small>Open the map →</small></span>
+    </a>
+  </div>
+</section>

@@ -1,22 +1,21 @@
-<header class="site-header">
-  <div class="site-header__bar wrap">
-    <a class="site-header__home" href="/" aria-label="{{ site.name }} home"{% if page.url == "/" %} aria-current="page"{% endif %}>
-      <img src="/assets/logo.avif" alt="{{ site.name }} logo" width="136" height="136">
-      <span class="site-header__name">{{ site.name }}</span>
+<header class="site-header" data-header>
+  <div class="wrap site-header__inner">
+    <a class="brand" href="/">
+      <img class="brand__logo" src="{{ site.logo }}" alt="" width="136" height="136" />
+      <span class="brand__name">{{ site.name }}</span>
     </a>
-    {#- Shown below tablet width only, and only with JavaScript (assets/menu.js). #}
-    <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-menu">
-      <span class="menu-button__icon" aria-hidden="true"></span>Menu
+
+    {#- Shown on narrow screens, and only with JavaScript (assets/js/main.js):
+        without it the menu cannot fold, so it stays open. #}
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" data-nav-toggle>
+      <span class="nav-toggle__bar" aria-hidden="true"></span>
+      <span class="visually-hidden">Menu</span>
     </button>
-    <nav class="site-menu" id="site-menu" aria-label="Main">
-      <ul>
-        {%- for item in menu %}
-        {#- A page under a menu item's own (a Profile, under People) marks that
-            item as the section the visitor is in, not as the current page. #}
-        <li><a href="{{ item.url }}"
-          {%- if item.url == page.url %} aria-current="page"
-          {%- elif page.url and page.url.startsWith(item.url) %} aria-current="true"
-          {%- endif %}>{{ item.label }}</a></li>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Primary">
+      <ul class="primary-nav__list">
+        {%- for item in site.menu %}
+        <li><a href="{{ item.url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.label }}</a></li>
         {%- endfor %}
       </ul>
     </nav>

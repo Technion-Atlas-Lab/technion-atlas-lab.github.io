@@ -1,0 +1,13 @@
+{#- The card macros the pages share. Each page that shows cards adds its own here. -#}
+
+{#- An Initials avatar: the first letters of a person's first and last names,
+    or of their only name. -#}
+{%- macro initials(name) -%}
+  {%- set words = name | trim | string | replace(r/\s+/g, " ") -%}
+  {%- set words = words.split(" ") -%}
+  {%- if words.length > 1 -%}
+    {{ (words[0][0] ~ words[words.length - 1][0]) | upper }}
+  {%- else -%}
+    {{ words[0][0] | upper }}
+  {%- endif -%}
+{%- endmacro -%}
