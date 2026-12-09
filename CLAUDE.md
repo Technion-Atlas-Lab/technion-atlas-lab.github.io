@@ -27,6 +27,7 @@ A change is done when each of these holds:
 1. `npm test` passes.
 2. Each changed page has been viewed with the `playwright-cli` skill at 390, 768 and 1280 px wide.
 3. Each change in behaviour (the menu, the search, the sticky header, an animation) has been walked through in the browser with `playwright-cli`.
+4. Each of the ticket's acceptance criteria holds, checked one by one against the change, and its box is ticked in the ticket (`gh issue edit <n> --body-file`), so the commit that closes the ticket closes it complete. When a criterion cannot hold, ask the Maintainer before landing.
 
 ## Rules
 
