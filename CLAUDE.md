@@ -4,7 +4,18 @@ The public website of ATLAS Lab at the Technion: a static Eleventy site that Git
 
 ## Workflow
 
-Commit straight to `main` and push, even when a skill says otherwise. CI builds the site and runs the tests on every push, and publishes only when both pass; a failing commit stays unpublished until a later commit fixes it.
+The Maintainer runs several sessions at once, each on its own issue in a git worktree of its own. Each session lands its work by pushing to `main`, even when a skill says otherwise. CI builds the site and runs the tests on every push to `main`, and publishes only when both pass; a failing commit stays unpublished until a later commit fixes it.
+
+1. **Start in your own worktree.** A session started with `claude -w <name>` is already in one, under `.claude/worktrees/`. A session in the main checkout calls `EnterWorktree` before its first edit, named after its issue (`issue-125`). Then run `npm ci` in the worktree: each worktree has its own `node_modules`.
+2. **Commit on the worktree's branch** until the change is done (below).
+3. **Land it:** `git fetch origin && git rebase origin/main`, run `npm test` again, then `git push origin HEAD:main`. When the push is refused because `main` moved, repeat this step. A rebase conflict keeps both sessions' changes; when it cannot, stop and ask the Maintainer.
+
+### Sharing the machine
+
+- Change only your own worktree and branch. The main checkout and the other folders under `.claude/worktrees/` belong to other sessions: leave their files, branches and worktrees as they are.
+- `main` only moves forward: push fast-forwards, and never `--force`, so no other session's commit is lost.
+- `npm run serve` takes the next free port when another session holds 8080: open the address it prints.
+- Run every `playwright-cli` command in a browser session named after your worktree (`playwright-cli -s=issue-125 open ...`), and close only that one: `close-all` and `kill-all` close other sessions' browsers too.
 
 ## When a change is done
 

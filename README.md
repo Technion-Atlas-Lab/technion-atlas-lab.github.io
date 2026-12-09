@@ -112,3 +112,8 @@ here, so a new Maintainer gets the whole workflow by cloning the repo:
 The usual flow: an idea or issue → `/grill-with-docs` → `/to-spec` → `/to-tickets` → implement
 each ticket (`/implement`) → commit and push to `main`. Colleagues' bug reports and ideas arrive
 as issues and go through `/triage`.
+
+To work on several issues at once, start each session in a worktree of its own:
+`claude -w issue-125` opens one in `.claude/worktrees/issue-125/`, on a new branch from `main`.
+Each session lands its own work on `main` (`CLAUDE.md`, "Workflow"). When you close a session,
+Claude Code asks whether to keep its worktree; remove it once its work is on `main`.
