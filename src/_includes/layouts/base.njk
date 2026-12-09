@@ -14,8 +14,8 @@
     <meta property="og:url" content="{{ site.url }}{{ page.url }}" />
     {%- endif %}
 
-    {# Flag JavaScript before the first paint, so reveal-on-scroll and the
-       folded menu only ever hide content when the script that shows it will run. #}
+    {# Flag JavaScript before the first paint, so reveal-on-scroll only hides
+       content when the script that shows it will run. #}
     <script>document.documentElement.classList.add("js");</script>
 
     <link rel="icon" href="/assets/images/favicon.png" />

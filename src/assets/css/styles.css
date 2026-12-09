@@ -588,20 +588,11 @@ main:focus {
   }
 }
 
-/* The full menu needs about 960px; below that a button folds it away. Only
-   with JavaScript (html.js): without it the button cannot work, so the menu
-   wraps under the logo instead. */
+/* The full menu needs about 960px; below that a button folds it away. As on
+   the Adesnik Lab's site, there is no fallback for a visitor with JavaScript
+   off: the Maintainer chose not to cater for that rare case. */
 @media (max-width: 960px) {
-  .site-header__inner {
-    flex-wrap: wrap;
-  }
-  .primary-nav__list {
-    flex-wrap: wrap;
-  }
-  .js .site-header__inner {
-    flex-wrap: nowrap;
-  }
-  .js .nav-toggle {
+  .nav-toggle {
     display: inline-flex;
     flex-direction: column;
     justify-content: center;
@@ -634,7 +625,7 @@ main:focus {
     transform: translateY(-7px) rotate(-45deg);
   }
   /* Hangs from the header's bottom edge, which moves as the header shrinks. */
-  .js .primary-nav {
+  .primary-nav {
     position: absolute;
     inset: 100% 0 auto;
     background: var(--paper);
@@ -642,18 +633,18 @@ main:focus {
     display: none;
     box-shadow: var(--shadow);
   }
-  .js .primary-nav.is-open {
+  .primary-nav.is-open {
     display: block;
   }
-  .js .primary-nav__list {
+  .primary-nav__list {
     flex-direction: column;
     gap: 0;
     padding: 0.5rem 1.25rem 1.25rem;
   }
-  .js .primary-nav__list li {
+  .primary-nav__list li {
     border-bottom: 1px solid var(--line);
   }
-  .js .primary-nav a {
+  .primary-nav a {
     display: block;
     padding: 0.9rem 0;
     border-bottom: none;

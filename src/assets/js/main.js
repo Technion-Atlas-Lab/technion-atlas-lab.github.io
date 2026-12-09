@@ -1,5 +1,4 @@
-// The site's one script, after the Adesnik Lab's. Each part is a progressive
-// enhancement: with JavaScript off, every page still shows all its content.
+// The site's one script, after the Adesnik Lab's.
 
 // The menu button on narrow screens. The menu also closes when a link is
 // followed, on a tap outside it (#94) and on Escape, so it never stays in the way.
