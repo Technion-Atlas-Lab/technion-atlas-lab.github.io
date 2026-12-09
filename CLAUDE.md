@@ -4,7 +4,7 @@ The public website of ATLAS Lab at the Technion: a static Eleventy site that Git
 
 ## Workflow
 
-Commit straight to `main` and push, even when a skill says otherwise. CI builds the site and runs the tests on every push, and publishes only when both pass; a failing commit stays unpublished until a later commit fixes it.
+Commit straight to `main` and push, even when a skill says to use an integration branch, a worktree or a pull request; only a throwaway prototype or research branch stays off `main`. CI builds the site and runs the tests on every push, and publishes only when both pass; a failing commit stays unpublished until a later commit fixes it.
 
 ## When a change is done
 
