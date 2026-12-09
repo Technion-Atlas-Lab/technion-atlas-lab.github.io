@@ -113,7 +113,7 @@ The usual flow: an idea or issue → `/grill-with-docs` → `/to-spec` → `/to-
 each ticket (`/implement`) → commit and push to `main`. Colleagues' bug reports and ideas arrive
 as issues and go through `/triage`.
 
-To work on several issues at once, start each session in a worktree of its own:
-`claude -w issue-125` opens one in `.claude/worktrees/issue-125/`, on a new branch from `main`.
-Each session lands its own work on `main` (`CLAUDE.md`, "Workflow"). When you close a session,
-Claude Code asks whether to keep its worktree; remove it once its work is on `main`.
+To work on several issues at once, start a Claude Code session per issue as usual. Each session
+makes a git worktree of its own in `.claude/worktrees/` before its first edit, pushes its work to
+`main`, then deletes the worktree (`CLAUDE.md`, "Workflow"). The main checkout stays on `main`
+and falls behind as sessions push; `git pull` there brings it up to date.
