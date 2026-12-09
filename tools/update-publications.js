@@ -1,8 +1,7 @@
 // Brings the Publications up to date with the ORCID records of the current
 // Members (lib/update-publications.js) and prints what it found: new works,
 // for the Maintainer to add with add-publication, Publications it updated,
-// works it excluded, and works for the Maintainer to review. The
-// update-publications skill runs it.
+// works it excluded, and works for the Maintainer to review.
 //
 // Run it with: npm run update-publications (USAGE below says how).
 import { parseArgs } from 'node:util';

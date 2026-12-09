@@ -1,53 +1,42 @@
-## Shared agent workflow
+# ATLAS Lab website
 
-The next Maintainer inherits this repo's agent workflow through git, so the workflow lives entirely in the repo:
+The public website of ATLAS Lab at the Technion: a static Eleventy site that GitHub Pages serves from this repo (ADR-0001). The README gives the commands and, for each thing on the site, the file to edit.
 
-- Commit every agent-facing file in the same pull request as the change that needs it: `CLAUDE.md`, `CODING_STANDARDS.md`, `GLOSSARY.md`, `docs/adr/`, `docs/agents/`, `docs/research/`, `.claude/skills/`, `.claude/settings.json`.
-- Declare every plugin the workflow relies on in `.claude/settings.json`; Claude Code offers to install it when someone trusts the folder.
-- Keep personal preferences in `.claude/settings.local.json` (git-ignored).
+## Workflow
 
-## Branches
+Commit straight to `main` and push, even when a skill says otherwise. CI builds the site and runs the tests on every push, and publishes only when both pass; a failing commit stays unpublished until a later commit fixes it.
 
-Commit on a branch and open a pull request, even when a skill says to commit to the current branch. `main` accepts only pull requests whose two checks pass, "Validate, build, check links and test" and "Site-wide checks", with no reviewer; the rule binds admins too.
+## When a change is done
 
-Sessions run side by side, so each works in a worktree of its own (`npm run worktree -- <branch>`): edit, commit and run every check there, and leave the main checkout on `main`. Once the pull request is merged, `npm run worktree -- --remove <branch>`.
+A change is done when each of these holds:
 
-## Skill protocol
+1. `npm test` passes.
+2. Each changed page has been viewed with the `playwright-cli` skill at 390, 768 and 1280 px wide.
+3. Each change in behaviour (the menu, the search, the sticky header, an animation) has been walked through in the browser with `playwright-cli`.
 
-1. Look for a matching skill first (`.claude/skills/`, then the plugin's). A skill is the Maintainer's settled way to do that task: follow it.
-2. With no matching skill, ask the Maintainer only the judgement calls, in one round, then do the work.
-3. Afterwards, offer in one line to save the workflow as a skill in `.claude/skills/`; write it only when the Maintainer agrees.
+## Rules
 
-## Before you finish any change
+Each rule gives its reason, so you can tell when it bends.
 
-A change is finished when each of these has passed, in order:
+- **Comments explain why, not what**: the code already says what it does; the reason is what the next reader lacks.
+- **Names, messages and page text use the GLOSSARY terms**, so the code and the site speak the Lab's language. A new term goes into `GLOSSARY.md` in the same commit.
+- **A content-check error names the data file, the item and the problem in plain English**, so the Maintainer can fix content without reading code.
+- **A change updates the README's "To change X, edit Y" table** whenever it adds, moves or renames something the Maintainer edits, so the site stays editable without an agent.
+- **No third-party requests**: fonts, scripts, images and styles are the site's own, and videos and maps are plain links, so a visit is never shared with another site.
+- **Stay minimal**: one stylesheet, one script and JSON data, with every colour a custom property in `:root`. A new dependency, build step or file type waits for the Maintainer's approval, so the repo never grows back into the one ADR-0001 replaced.
 
-1. `npm run check`, which runs every check in order and stops at the first that fails. A diff confined to `.claude/`, `docs/` and the root `*.md` files needs only `npm run validate && npm run lint`; CI still runs everything.
-2. Each changed page's screenshots read at 390, 768 and 1280 px (`npm run shots -- /people/` saves them to `.shots/`). A change in behaviour (menu, focus, keyboard) is also walked in a browser with the `playwright-cli` skill.
-3. For a ticket that changes templates, styles or behaviour: the `exploratory-qa` skill run, and every finding handled as it says.
-4. The `code-review` skill run on the whole diff since `main`, last, so it also reads what exploratory QA changed; every finding fixed or named in the pull request.
+## Where to look
 
-A slice is built red → green → refactor (`CODING_STANDARDS.md`, Tests).
+- `GLOSSARY.md`: the Lab's terms.
+- `docs/research/adesnik-inventory.md`: the Adesnik Lab's site, the model for this site's architecture, design and behaviour. Read it before building or restyling a page.
+- `docs/adr/`: why the big decisions were made.
 
 ## Reporting to the Maintainer
 
 End each piece of work with, in plain words:
 
 1. The decisions left to the Maintainer, numbered, each with your recommendation.
-2. One line per code-review or exploratory-QA finding: fixed, filed as #n, or left, with the reason.
-3. Where the change stands: the pull request, its CI, the ticket (`Closes #n` closes it on merge) and when it is live (a few minutes after the merge; `gh run list --branch main -L1` shows the publish).
-
-## Rules
-
-`CODING_STANDARDS.md` is the one home of the rules, with their reasons; read it before the first edit of a session. Three of them decide what may enter the repository at all: no third-party requests, Consent, GLOSSARY terms.
-
-## Content types
-
-A ticket that adds a folder of items under `content/` (Student Projects, Partners): follow `docs/agents/content-type-slice.md`, the list of every place such a slice touches.
-
-## Research
-
-Before work on accessibility, privacy, security or Technion requirements, or when porting a feature from another lab's site, read the matching note in `docs/research/`: `compliance-research.md` (Israeli law and Technion rules, with sources), `tdk-inventory.md` and `adesnik-inventory.md` (the two reference sites), `agent-tooling-survey.md` (other labs' agent setups and publication APIs), `lab-website-report.md` (the wider list of reference lab sites).
+2. Where the change stands: the commit, its CI run (`gh run list --branch main -L1`), the ticket (a commit message ending in `Closes #n` closes it), and when it is live (a few minutes after CI passes).
 
 ## Agent skills
 

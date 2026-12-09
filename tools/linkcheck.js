@@ -4,7 +4,7 @@
 // srcset that points into the site, and the place on the page (#id) it names.
 //
 // Links to other sites are not checked: they break on their own, so they must
-// not block a pull request.
+// not block publishing.
 //
 // Usage: node tools/linkcheck.js [site-dir]   (default: _site, built by npm run build)
 import fs from 'node:fs';

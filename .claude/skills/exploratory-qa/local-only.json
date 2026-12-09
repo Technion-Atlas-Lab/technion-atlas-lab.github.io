@@ -1,8 +1,0 @@
-{
-  "browser": {
-    "browserName": "chromium"
-  },
-  "network": {
-    "allowedOrigins": ["http://localhost:8383"]
-  }
-}

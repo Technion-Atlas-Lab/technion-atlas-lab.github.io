@@ -81,8 +81,8 @@ publications_since: 2020
 One file per person. The file name becomes the address of the Member's Profile page:
 `members/member-name.md` is shown at `/people/member-name/`. An Alumnus has no Profile page.
 
-Add a field only when the Maintainer states that the person gave Consent for it
-(`CODING_STANDARDS.md`). A field that is absent leaves nothing on the page.
+Add a field only when the Maintainer states that the person gave Consent for it.
+A field that is absent leaves nothing on the page.
 
 | Field | Required | What it is |
 |---|---|---|
@@ -103,7 +103,7 @@ The text under the front matter is the **bio**: plain text, with a blank line be
 
 The Alumni row shows only the photo or initials avatar, name, former role, year and current
 position. Validation lets an Alumnus keep the other fields they had as a Member, but nothing
-publishes them, so the `move-to-alumni` skill removes them.
+publishes them, so remove them when a Member becomes an Alumnus.
 
 ```markdown
 ---
@@ -262,7 +262,7 @@ appears on the Profile of each supervisor who is a current Member.
 | `research_area` | yes | The file name of exactly one Research Area in `research-areas/`, without `.md`. |
 | `supervisors` | yes | A YAML list of the supervisors, each written once, as their file name in `members/`, without `.md`. The card names them in this order, each as their file has it, linked to the Profile for a current Member and unlinked for an Alumnus. |
 | `year` | Completed only, yes | The year the project was completed: `2024`. |
-| `students` | no | A YAML list of the names of the students who took the project. Add a name only when the Maintainer states that the student gave Consent for it (`CODING_STANDARDS.md`); without the field, the card names no student. |
+| `students` | no | A YAML list of the names of the students who took the project. Add a name only when the Maintainer states that the student gave Consent for it; without the field, the card names no student. |
 | `report`, `code`, `video` | no | Links to the project's report, code and video, each a web address starting with `https://`. Plain links: the site embeds nothing. |
 
 The text under the front matter is the **description**, and is required: plain text, with a
@@ -328,8 +328,8 @@ link: https://example.org/foundation
 
 The works an ORCID record credits to a Member that the Lab does not list, such as a paper by
 another person of the same name. `npm run update-publications` skips each one, and checks this
-file when it runs: the build does not read it. The `update-publications` skill adds an entry only
-after asking the Maintainer.
+file when it runs: the build does not read it. An entry is added only when the Maintainer asks
+for it.
 
 A YAML list. Each entry names one work by exactly one of `doi`, `arxiv` or `title`, and says why.
 

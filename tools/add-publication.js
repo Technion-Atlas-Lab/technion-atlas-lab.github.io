@@ -1,6 +1,6 @@
 // Adds a Publication to the content set from a DOI (read from Crossref), an
 // arXiv link (read from arXiv) or a file holding one BibTeX entry, and says
-// which authors it matched to Members. The add-publication skill runs it.
+// which authors it matched to Members.
 //
 // Run it with: npm run add-publication (USAGE below says how).
 import fs from 'node:fs';

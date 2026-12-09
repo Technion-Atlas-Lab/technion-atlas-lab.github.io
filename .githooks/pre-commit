@@ -1,5 +1,5 @@
 #!/bin/sh
 # Lints before every commit, so a commit never lands with the lint failing
-# (CI would stop the pull request later, at the cost of a fix-up commit).
+# (CI would refuse to publish it later, at the cost of a fix-up commit).
 # npm install and npm ci switch git to this folder's hooks (package.json, "prepare").
 exec npm run --silent lint

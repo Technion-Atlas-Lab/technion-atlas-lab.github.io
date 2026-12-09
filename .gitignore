@@ -19,5 +19,5 @@ playwright-report/
 test-results-site/
 playwright-report-site/
 
-# Throwaway worktrees made by agents and the skill-audit skill
+# Worktrees made by npm run worktree (tools/worktree.js)
 .claude/worktrees/
