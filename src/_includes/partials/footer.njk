@@ -2,7 +2,9 @@
   <div class="wrap site-footer__grid">
     <div class="site-footer__brand">
       <p class="site-footer__name">{{ site.name }}</p>
-      <p class="site-footer__tagline">{{ site.fullName }}</p>
+      <p class="site-footer__tagline">
+        {%- for line in site.fullName %}{{ line }}{% if not loop.last %}<br />{% endif %}{% endfor -%}
+      </p>
       <ul class="site-footer__affil">
         {%- for affiliation in site.affiliations %}
         <li><a href="{{ affiliation.url }}">{{ affiliation.name }}</a></li>

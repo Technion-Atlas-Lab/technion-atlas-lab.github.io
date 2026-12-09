@@ -8,7 +8,9 @@ permalink: /
   <div class="wrap">
     <div class="hero__inner">
       <h1>{{ site.name }}</h1>
-      <p class="hero__fullname">{{ site.fullName }}</p>
+      <p class="hero__fullname">
+        {%- for line in site.fullName %}{{ line }}{% if not loop.last %}<br />{% endif %}{% endfor -%}
+      </p>
       <p class="hero__sub">{{ site.mission }}</p>
     </div>
   </div>

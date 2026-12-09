@@ -13,7 +13,7 @@ need to run anything locally to publish.
 
 | To change | Edit |
 |---|---|
-| The Lab's name, full name, mission line or description | [`src/_data/site.json`](src/_data/site.json) |
+| The Lab's name, full name, mission line or description. The full name is two lines: the name, then what ATLAS stands for | [`src/_data/site.json`](src/_data/site.json) |
 | The Lab mailbox, the postal address or the map link | [`src/_data/site.json`](src/_data/site.json), and the Lab mailbox also in the files in [`.github/ISSUE_TEMPLATE/`](.github/ISSUE_TEMPLATE/) (see [Feedback from the Lab](#feedback-from-the-lab)). The address's first line is the building: the map tile on Contact shows it. |
 | The menu: which pages it lists, their names and order | `menu` in [`src/_data/site.json`](src/_data/site.json); each `url` must match a page's `permalink` |
 | The affiliations, or the links to the Technion's accessibility statement and privacy policy in the footer | [`src/_data/site.json`](src/_data/site.json) |

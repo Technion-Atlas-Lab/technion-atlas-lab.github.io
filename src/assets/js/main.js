@@ -1,7 +1,7 @@
 // The site's one script, after the Adesnik Lab's.
 
 // The menu button on narrow screens. The menu also closes when a link is
-// followed, on a tap outside it (#94) and on Escape, so it never stays in the way.
+// followed and on a tap outside it (#94), so it never stays in the way.
 (function () {
   const toggle = document.querySelector("[data-nav-toggle]");
   const nav = document.getElementById("primary-nav");
@@ -25,12 +25,6 @@
     if (!nav.classList.contains("is-open")) return;
     if (nav.contains(event.target) || toggle.contains(event.target)) return;
     setOpen(false);
-  });
-
-  document.addEventListener("keydown", function (event) {
-    if (event.key !== "Escape" || !nav.classList.contains("is-open")) return;
-    setOpen(false);
-    toggle.focus();
   });
 })();
 

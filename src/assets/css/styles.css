@@ -362,7 +362,9 @@ main:focus {
   font-weight: 600;
   font-size: clamp(1.1rem, 1rem + 0.8vw, 1.5rem);
   line-height: 1.35;
-  max-width: 36ch;
+  /* Wide enough for "AI Trust, Learning, Architecture, and Security" to stay
+     on one line below the name, where the screen allows. */
+  max-width: 48ch;
   margin-bottom: 1.25rem;
 }
 .hero__sub {
@@ -436,7 +438,6 @@ main:focus {
 }
 .site-footer__tagline {
   color: var(--on-dark-muted);
-  max-width: 34ch;
 }
 .site-footer__heading {
   font-family: var(--font-body);
