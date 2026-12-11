@@ -20,6 +20,9 @@ const eleventyComputed = {
   // intro takes none (CODING_STANDARDS.md).
   intro: (data) => data.area.summary.replace(/\.\s*$/, ""),
   description: (data) => data.area.summary,
+  // The area's image, beside it on Research, is its page's Banner photo, so
+  // the page is recognisably the area's and each area keeps a single picture.
+  bannerPhoto: (data) => data.area.image,
 };
 ---
 {%- from "components/cards.njk" import publicationDetail %}

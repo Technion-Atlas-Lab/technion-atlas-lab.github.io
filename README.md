@@ -41,7 +41,7 @@ person or item, and what to fix. Nothing is published until a later push fixes i
 | The Publications: add, change or remove one (see [Adding a Publication](#adding-a-publication)) | [`src/_data/publications.json`](src/_data/publications.json) |
 | A Publication's Research Areas | Its `researchAreas` in [`src/_data/publications.json`](src/_data/publications.json) (see [Adding a Publication](#adding-a-publication)) |
 | The Research Areas: add, change or remove one, and the intro at the top of Research (see [Adding a Research Area](#adding-a-research-area)) | [`src/_data/research.json`](src/_data/research.json) |
-| A Research Area's image | Commit it to [`src/assets/images/research/`](src/assets/images/research/) and set the area's `image` to `/assets/images/research/<file>` |
+| A Research Area's image, which is also the Banner photo on the area's page | Commit it to [`src/assets/images/research/`](src/assets/images/research/) and set the area's `image` to `/assets/images/research/<file>` |
 | Research: the banner's eyebrow, title and intro, and the heading above the Research Areas | [`src/research.njk`](src/research.njk) |
 | A Research Area's page: the banner's eyebrow, the breadcrumb, the heading and the buttons. Its title and summary come from `research.json` | [`src/research-area.njk`](src/research-area.njk) |
 | How a Research Area's row on Research, its card on Home, or a Publication on an area's page, looks, and the "Publications in this research area" link | `researchAreaRow`, `researchAreaCard` and `publicationDetail` in [`src/_includes/components/cards.njk`](src/_includes/components/cards.njk) |
@@ -53,7 +53,7 @@ person or item, and what to fix. Nothing is published until a later push fixes i
 | How a News item names its related Publication: its title, venue and year | `publicationCitation` in [`src/_includes/components/cards.njk`](src/_includes/components/cards.njk) |
 | What the build checks in the content, and its messages | The content checks in [`eleventy.config.js`](eleventy.config.js) |
 | The page-not-found page | [`src/404.njk`](src/404.njk) |
-| An inner page's banner: its eyebrow, title, intro and photo | The `eyebrow`, `title`, `intro` and `bannerPhoto` at the top of that page's file in [`src/`](src/) (see [Adding a banner photo](#adding-a-banner-photo)). An intro ends without a full stop |
+| An inner page's banner: its eyebrow, title, intro and photo | The `eyebrow`, `title`, `intro` and `bannerPhoto` at the top of that page's file in [`src/`](src/) (see [Adding a banner photo](#adding-a-banner-photo)). An intro ends without a full stop. A Research Area's page shows the area's `image` in [`research.json`](src/_data/research.json) |
 | A banner photo | A file in [`src/assets/images/banners/`](src/assets/images/banners/), named in the page's `bannerPhoto` (see [Adding a banner photo](#adding-a-banner-photo)) |
 | A banner photo's source and license | Its row in the Photo rights, [`docs/photo-rights/README.md`](docs/photo-rights/README.md) (see [Adding a banner photo](#adding-a-banner-photo)) |
 | How a page is described to search engines and in shared links | The `description` at the top of that page's file in [`src/`](src/); a page without one uses `description` in `site.json` |
@@ -120,9 +120,10 @@ next; Home gives each a card, three to a row.
 - Every field is required.
 - `id`: lowercase letters, digits and hyphens, different for each area. The area's page is at
   `/research/agent-security/`, and Publications list it by this id.
-- `image`: the picture beside the area on Research and at the top of its card on Home. A
-  landscape picture of about 1200 × 900 pixels shows best: Research crops it to fill a 4:3
-  frame, and Home a wider 16:10 one, both keeping its middle. Commit it as it is to
+- `image`: the picture beside the area on Research, at the top of its card on Home, and the
+  Banner photo on the area's page. A landscape picture of about 1200 × 900 pixels shows best:
+  Research crops it to fill a 4:3 frame, Home a wider 16:10 one, and the banner a wide strip,
+  all keeping its middle. Commit it as it is to
   [`src/assets/images/research/`](src/assets/images/research/).
 - **An area appears on its own once a Publication lists it** (see
   [Adding a Publication](#adding-a-publication)). Until then it is not on Research or Home and
@@ -277,7 +278,8 @@ Install [Node.js](https://nodejs.org/) 22.12 or newer, then:
   checks that every News item is listed newest first, its title leads to its link, and it
   names its related Publication. It
   follows "Meet our alumni" from Lab Members and checks that it reaches Alumni, showing
-  everyone in `alumni.json`. On each page whose settings name a `bannerPhoto`, it checks that
+  everyone in `alumni.json`. On each page whose settings name a `bannerPhoto`, and on each
+  Research Area's page, whose banner shows the area's image, it checks that
   the photo scrolls more slowly than the page on a wide screen, and with it on a phone and when
   the system asks for reduced motion. On Home, it checks that the banner's two buttons lead to
   Research and Positions, that Home shows a card for each Research Area a Publication lists,

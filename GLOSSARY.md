@@ -69,7 +69,7 @@ The picture shown for a Member or Alumnus with no photo: the first letters of th
 The Member responsible for the website.
 
 **Banner photo**:
-The photo an inner page may show behind its title, darkened under a navy overlay, named in that page's own settings. A page without one shows the navy and its dot grid alone.
+The photo an inner page may show behind its title, darkened under a navy overlay, named in that page's own settings. A Research Area's page shows the area's image. A page without one shows the navy and its dot grid alone.
 _Avoid_: hero image, header image
 
 **Photo rights**:

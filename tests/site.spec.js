@@ -292,7 +292,19 @@ const bannerPages = readdirSync('src')
     path: settings.match(/^permalink:\s*["']?([^"'\s#]+)/m)?.[1],
     photo: settings.match(/^bannerPhoto:\s*["']?([^"'\s#]+)/m)?.[1],
   }))
-  .filter(({ path, photo }) => path && photo);
+  .filter(({ path, photo }) => path && photo)
+  // A Research Area's page names no photo in its file: its banner shows the
+  // area's image, and only the areas a Publication lists have a page.
+  .concat(researchAreaBanners());
+
+function researchAreaBanners() {
+  const { areas } = JSON.parse(readFileSync('src/_data/research.json', 'utf8'));
+  const publications = JSON.parse(readFileSync('src/_data/publications.json', 'utf8'));
+  const all = [...publications.preprints, ...publications.published];
+  return areas
+    .filter((area) => all.some((publication) => publication.researchAreas?.includes(area.id)))
+    .map((area) => ({ path: `/research/${area.id}/`, photo: area.image }));
+}
 
 // How far a page's title and its banner photo move up the window when the
 // visitor scrolls down by `distance` pixels. The header shrinks as the page
