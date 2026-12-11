@@ -42,7 +42,7 @@
     {{- publicationLinksLine(publication) }}
     {%- if publication.researchAreas and publication.researchAreas.length %}
     <p class="pub__areas">
-      <span class="visually-hidden">Research Areas:</span>
+      <span class="visually-hidden">Research areas:</span>
       {%- for area in areas %}{% if area.id in publication.researchAreas %}<a href="/research/{{ area.id }}/">{{ area.title }}</a>{% endif %}{% endfor -%}
     </p>
     {%- endif %}
@@ -83,7 +83,7 @@
   <div class="feature__body">
     <h3><a class="feature__link" href="/research/{{ area.id }}/">{{ area.title }}</a></h3>
     <p>{{ area.summary }}</p>
-    <p class="feature__more"><a href="/research/{{ area.id }}/">Publications in this Research Area <span aria-hidden="true">→</span></a></p>
+    <p class="feature__more"><a href="/research/{{ area.id }}/">Publications in this research area <span aria-hidden="true">→</span></a></p>
   </div>
 </article>
 {%- endmacro -%}

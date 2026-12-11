@@ -4,7 +4,12 @@ The public website of ATLAS Lab at the Technion: who is in the lab, what it rese
 
 ## Language
 
-The terms are capitalized here, and in the code, the README and the build's messages, to mark them as terms. The site's pages write them as ordinary English: lowercase in the middle of a sentence ("contact the listed project supervisor"), capitalized only at the start of a sentence or a label. Names keep their capitals: ATLAS Lab and the pages' names, such as Lab Members.
+The terms are capitalized here, and in the code, the README and the build's messages, to mark them as terms. The site's pages capitalize as English writing does:
+
+- **Headings** are in title case: every word capitalized except short ones such as "with", "of" and "and" ("Lab Members", "Collaborating with", "Our Mission"). The site's name, "ATLAS Lab", is a heading wherever it stands alone: the home banner, the top bar, the footer and the browser tab. The menu, and a link that names a page ("← Lab Members"), read like the heading of the page they open.
+- **Sentences** are ordinary English: a word is capitalized only at the start of a sentence, and only ATLAS keeps its capitals in the middle of one, even before "lab" ("the ATLAS lab", "contact the listed project supervisor").
+- **Labels**, such as the line above a page's title, a button or a link, are capitalized only at the start ("Research area", "All publications", "Project supervisor:").
+- **Names** keep their capitals: people, the Technion and its Faculty of Computer Science.
 
 ### The lab
 

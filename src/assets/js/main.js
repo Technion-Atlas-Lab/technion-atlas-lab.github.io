@@ -39,7 +39,7 @@
   const empty = document.querySelector("[data-pub-empty]");
   const rows = Array.from(document.querySelectorAll(".pub[data-search]"));
   const sections = Array.from(document.querySelectorAll("[data-pub-section]"));
-  const totalLabel = rows.length + (rows.length === 1 ? " Publication" : " Publications");
+  const totalLabel = rows.length + (rows.length === 1 ? " publication" : " publications");
 
   function update() {
     const words = input.value.toLowerCase().split(/\s+/).filter(Boolean);

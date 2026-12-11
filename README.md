@@ -44,7 +44,7 @@ person or item, and what to fix. Nothing is published until a later push fixes i
 | A Research Area's image | Commit it to [`src/assets/images/research/`](src/assets/images/research/) and set the area's `image` to `/assets/images/research/<file>` |
 | Research: the banner's eyebrow, title and intro, and the heading above the Research Areas | [`src/research.njk`](src/research.njk) |
 | A Research Area's page: the banner's eyebrow, the breadcrumb, the heading and the buttons. Its title and summary come from `research.json` | [`src/research-area.njk`](src/research-area.njk) |
-| How a Research Area's row on Research, or a Publication on an area's page, looks, and the "Publications in this Research Area" link | `researchAreaRow` and `publicationDetail` in [`src/_includes/components/cards.njk`](src/_includes/components/cards.njk) |
+| How a Research Area's row on Research, or a Publication on an area's page, looks, and the "Publications in this research area" link | `researchAreaRow` and `publicationDetail` in [`src/_includes/components/cards.njk`](src/_includes/components/cards.njk) |
 | Publications: the banner's eyebrow, title and intro, the section headings and the search box's wording | [`src/publications.njk`](src/publications.njk) |
 | How a Publication's row looks: its year, title, authors, venue, links and Research Areas | `publicationRow` in [`src/_includes/components/cards.njk`](src/_includes/components/cards.njk). The DOI, arXiv and PDF links themselves, which News's "The paper:" line uses too, are `publicationLinks` in [`eleventy.config.js`](eleventy.config.js) |
 | The News items: add, change or remove one (see [Adding a News item](#adding-a-news-item)) | [`src/_data/news.json`](src/_data/news.json) |

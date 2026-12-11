@@ -13,7 +13,7 @@ const pagination = {
   },
 };
 const permalink = (data) => `/research/${data.area.id}/`;
-const eyebrow = "Research Area";
+const eyebrow = "Research area";
 const eleventyComputed = {
   title: (data) => data.area.title,
   intro: (data) => data.area.summary,
@@ -25,7 +25,7 @@ const eleventyComputed = {
     Publication that lists the area, numbered. The banner shows the summary. #}
 <section class="section">
   <div class="wrap measure-wide">
-    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/research/">← All Research Areas</a></nav>
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/research/">← All research areas</a></nav>
 
     <div class="section-head">
       <h2>Publications</h2>
@@ -38,8 +38,8 @@ const eleventyComputed = {
     </ol>
 
     <div class="btn-row">
-      <a class="btn btn--accent" href="/publications/">All Publications</a>
-      <a class="btn btn--outline" href="/research/">Other Research Areas</a>
+      <a class="btn btn--accent" href="/publications/">All publications</a>
+      <a class="btn btn--outline" href="/research/">Other research areas</a>
     </div>
   </div>
 </section>

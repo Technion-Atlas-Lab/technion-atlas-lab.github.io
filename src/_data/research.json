@@ -4,19 +4,19 @@
     {
       "id": "research-area-one",
       "title": "Research Area One",
-      "summary": "Placeholder description. This is not a real Research Area: the text shows where two or three sentences about a Research Area will appear once real content is added. A second placeholder sentence shows how a longer description reads.",
+      "summary": "Placeholder description. This is not a real research area: the text shows where two or three sentences about a research area will appear once real content is added. A second placeholder sentence shows how a longer description reads.",
       "image": "/assets/images/research/placeholder-area.jpg"
     },
     {
       "id": "research-area-two",
       "title": "Research Area Two",
-      "summary": "Placeholder description. This is not a real Research Area: the text shows where two or three sentences about a Research Area will appear once real content is added. A second placeholder sentence shows how a longer description reads.",
+      "summary": "Placeholder description. This is not a real research area: the text shows where two or three sentences about a research area will appear once real content is added. A second placeholder sentence shows how a longer description reads.",
       "image": "/assets/images/research/placeholder-area.jpg"
     },
     {
       "id": "research-area-three",
       "title": "Research Area Three",
-      "summary": "Placeholder description. This is not a real Research Area: the text shows where two or three sentences about a Research Area will appear once real content is added. A second placeholder sentence shows how a longer description reads.",
+      "summary": "Placeholder description. This is not a real research area: the text shows where two or three sentences about a research area will appear once real content is added. A second placeholder sentence shows how a longer description reads.",
       "image": "/assets/images/research/placeholder-area.jpg"
     }
   ]

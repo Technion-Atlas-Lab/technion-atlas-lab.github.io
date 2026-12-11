@@ -1,7 +1,7 @@
 {
   "preprints": [
     {
-      "title": "Example publication one: a placeholder title for a recent Preprint",
+      "title": "Example publication one: a placeholder title for a recent preprint",
       "authors": "Member Name Two, Member Name One, Collaborator Name One",
       "venue": "Example Preprint Server",
       "year": 2026,
@@ -21,7 +21,7 @@
       "researchAreas": ["research-area-one", "research-area-two"]
     },
     {
-      "title": "Example publication three: a placeholder title for an older Publication",
+      "title": "Example publication three: a placeholder title for an older publication",
       "authors": "Member Name Four, Member Name Two",
       "venue": "Example Journal of Placeholder Research",
       "year": 2023,
