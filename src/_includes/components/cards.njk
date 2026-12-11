@@ -15,8 +15,8 @@
 {%- endmacro -%}
 
 {#- A row on the Publications page. Its title leads to the first of its DOI,
-    arXiv page and PDF, its small links to each. data-search holds what the
-    search box matches. -#}
+    arXiv page and PDF, as its small links do, so the Publication is one click
+    away. data-search holds what the search box matches. -#}
 {%- macro publicationRow(publication) -%}
 {%- set links = publication | publicationLinks -%}
 {%- set link = links[0].url if links.length -%}
@@ -32,6 +32,13 @@
     {%- endif %}
   </div>
 </li>
+{%- endmacro -%}
+
+{#- A Publication named on another page, as Adesnik's Media page names one:
+    its title, leading where its row's title does, then its venue and year. -#}
+{%- macro publicationCitation(publication) -%}
+{%- set links = publication | publicationLinks -%}
+{%- if links.length %}<a href="{{ links[0].url }}"><cite>{{ publication.title }}</cite></a>{% else %}<cite>{{ publication.title }}</cite>{% endif %} — {{ publication.venue }}, {{ publication.year }}
 {%- endmacro -%}
 
 {#- A Member's card on Lab Members. Its id is the Member's identifier, so a

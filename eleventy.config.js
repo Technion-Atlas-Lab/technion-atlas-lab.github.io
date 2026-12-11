@@ -188,7 +188,9 @@ function alumniProblems() {
 
 // A content check like those above, for the News items.
 const NEWS = 'src/_data/news.json';
-const NEWS_TYPES = ['talk', 'press', 'award', 'visit'];
+// The News types, each with the label the News page shows for it. A new type
+// is added here, and the check below accepts it.
+const NEWS_TYPES = { talk: 'Talk', press: 'Press', award: 'Award', visit: 'Visit' };
 
 // The Publication with this title, or undefined. Case and spacing are not
 // compared, so a title retyped with a capital letter or a line break still
@@ -222,17 +224,18 @@ function newsProblems() {
   const publications = readData(PUBLICATIONS).data;
   return data.flatMap((entry, index) => {
     const item = entry ?? {};
-    const itemLabel = blank(item.title) ? `News item number ${index + 1} in the list` : `the News item "${item.title}"`;
+    const newsItemLabel = blank(item.title) ? `News item number ${index + 1} in the list` : `the News item "${item.title}"`;
     const problems = [];
     const missing = ['date', 'type', 'title', 'summary'].filter((field) => blank(item[field]));
-    if (missing.length) problems.push(`${NEWS}: ${itemLabel} has no ${missing.map((field) => `"${field}"`).join(' and no ')}.`);
+    if (missing.length) problems.push(`${NEWS}: ${newsItemLabel} has no ${missing.map((field) => `"${field}"`).join(' and no ')}.`);
     const date = blank(item.date) ? null : dateProblem(item.date);
-    if (date) problems.push(`${NEWS}: ${itemLabel} ${date}`);
-    if (!blank(item.type) && !NEWS_TYPES.includes(item.type)) {
-      problems.push(`${NEWS}: ${itemLabel} has the type ${JSON.stringify(item.type)}, which is not one of the four: ${NEWS_TYPES.map((type) => `"${type}"`).join(', ')}.`);
+    if (date) problems.push(`${NEWS}: ${newsItemLabel} ${date}`);
+    if (!blank(item.type) && !Object.hasOwn(NEWS_TYPES, item.type)) {
+      const types = Object.keys(NEWS_TYPES).map((type) => `"${type}"`).join(', ');
+      problems.push(`${NEWS}: ${newsItemLabel} has the type ${JSON.stringify(item.type)}, which is not a News type. It is one of: ${types}.`);
     }
     if (!blank(item.publication) && publications && !publicationByTitle(publications, item.publication)) {
-      problems.push(`${NEWS}: ${itemLabel} names the related Publication "${item.publication}", but no Publication in ${PUBLICATIONS} has that title. Copy the title from there, or remove "publication".`);
+      problems.push(`${NEWS}: ${newsItemLabel} names the related Publication "${item.publication}", but no Publication in ${PUBLICATIONS} has that title. Copy the title from there, or remove "publication".`);
     }
     return problems;
   });
@@ -270,8 +273,10 @@ export default function (eleventyConfig) {
   // no Publication.
   eleventyConfig.addFilter('publicationByTitle', publicationByTitle);
 
+  eleventyConfig.addFilter('newsTypeLabel', (type) => NEWS_TYPES[type]);
+
   // A Publication's links, in the order its row shows them. The first is where
-  // its title leads wherever it is named, so the Publication is one click away.
+  // its title leads, on its row and wherever another page names it.
   eleventyConfig.addFilter('publicationLinks', (publication) =>
     [
       publication.doi && { label: 'DOI', url: `https://doi.org/${publication.doi}` },

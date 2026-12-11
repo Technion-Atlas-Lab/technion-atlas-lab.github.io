@@ -36,7 +36,9 @@ person or item, and what to fix. Nothing is published until a later push fixes i
 | Publications: the banner's eyebrow, title and intro, the section headings and the search box's wording | [`src/publications.njk`](src/publications.njk) |
 | How a Publication's row looks: its year, title, authors, venue and links | `publicationRow` in [`src/_includes/components/cards.njk`](src/_includes/components/cards.njk). The DOI, arXiv and PDF links themselves, which News's "The paper:" line uses too, are `publicationLinks` in [`eleventy.config.js`](eleventy.config.js) |
 | The News items: add, change or remove one (see [Adding a News item](#adding-a-news-item)) | [`src/_data/news.json`](src/_data/news.json) |
-| News: the banner's eyebrow, title and intro, the type labels and how a News item looks | [`src/news.njk`](src/news.njk) |
+| News: the banner's eyebrow, title and intro, and how a News item looks | [`src/news.njk`](src/news.njk) |
+| The News types and the label each shows | `NEWS_TYPES` in [`eleventy.config.js`](eleventy.config.js) |
+| How a News item names its related Publication: its title, venue and year | `publicationCitation` in [`src/_includes/components/cards.njk`](src/_includes/components/cards.njk) |
 | What the build checks in the content, and its messages | The content checks in [`eleventy.config.js`](eleventy.config.js) |
 | The page-not-found page | [`src/404.njk`](src/404.njk) |
 | An inner page's banner: its eyebrow, title and intro | The `eyebrow`, `title` and `intro` at the top of that page's file in [`src/`](src/) |

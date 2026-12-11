@@ -3,6 +3,9 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 
+// Text as a visitor reads it: runs of spaces and line breaks count as one space.
+const squash = (text) => text.replace(/\s+/g, ' ').trim();
+
 test.use({ baseURL: `http://localhost:${process.env.SITE_PORT}` });
 
 // Every built page, as the address a visitor opens (`/contact/`).
@@ -71,7 +74,6 @@ test.describe('the menu on a phone', () => {
 test.describe('the Publications page', () => {
   const publications = JSON.parse(readFileSync('src/_data/publications.json', 'utf8'));
   const lists = ['preprints', 'published'].filter((list) => publications[list].length);
-  const squash = (text) => text.replace(/\s+/g, ' ').trim();
 
   test('lists Preprints, then Published, each newest year first and in file order within a year', async ({ page }) => {
     await page.goto('/publications/');
@@ -144,7 +146,8 @@ test('"Meet our alumni" on Lab Members leads to the Alumni page, which shows eve
 // The News page, read against the data: it holds for any content.
 test('the News page lists every News item newest first, each with its link and its related Publication', async ({ page }) => {
   const news = JSON.parse(readFileSync('src/_data/news.json', 'utf8'));
-  const squash = (text) => text.replace(/\s+/g, ' ').trim();
+  const publications = JSON.parse(readFileSync('src/_data/publications.json', 'utf8'));
+  const allPublications = [...publications.preprints, ...publications.published];
 
   await page.goto('/news/');
   const items = page.getByRole('main').getByRole('listitem');
@@ -162,7 +165,13 @@ test('the News page lists every News item newest first, each with its link and i
     const item = news[index];
     const shown = items.nth(place);
     if (item.link) await expect(shown.getByRole('heading').getByRole('link')).toHaveAttribute('href', item.link);
-    // The related Publication is found by its title whatever its case or spacing.
-    if (item.publication) expect(squash(await shown.innerText()).toLowerCase()).toContain(squash(item.publication).toLowerCase());
+    // The related Publication is found by its title whatever its case or
+    // spacing, and named as it is in publications.json, with its venue.
+    if (item.publication) {
+      const named = squash(item.publication).toLowerCase();
+      const publication = allPublications.find((entry) => squash(entry.title).toLowerCase() === named);
+      const text = squash(await shown.innerText());
+      expect(text, `"${item.title}" names its Publication`).toContain(`${squash(publication.title)} — ${squash(publication.venue)}`);
+    }
   }
 });

@@ -8,7 +8,7 @@ description: ATLAS Lab's talks, press coverage, awards and visits, newest first.
 ---
 {#- Adesnik's Media page. The type label stands where Adesnik shows the press
     outlet, so a talk, an article, an award and a visit read apart at a glance. #}
-{%- set typeLabels = { talk: "Talk", press: "Press", award: "Award", visit: "Visit" } -%}
+{%- from "components/cards.njk" import publicationCitation -%}
 
 <section class="section">
   <div class="wrap measure-wide">
@@ -18,7 +18,7 @@ description: ATLAS Lab's talks, press coverage, awards and visits, newest first.
       {%- for item in news | sort(true, false, "date") %}
       <li class="news-item" data-reveal>
         <p class="news-item__meta">
-          <span class="news-item__type">{{ typeLabels[item.type] }}</span>
+          <span class="news-item__type">{{ item.type | newsTypeLabel }}</span>
           <time datetime="{{ item.date }}">{{ item.date | readableDate }}</time>
         </p>
         <h2 class="news-item__title">
@@ -26,13 +26,7 @@ description: ATLAS Lab's talks, press coverage, awards and visits, newest first.
         </h2>
         <p class="news-item__summary">{{ item.summary }}</p>
         {%- if item.publication %}
-        {%- set publication = publications | publicationByTitle(item.publication) %}
-        {%- set links = publication | publicationLinks %}
-        <p class="news-item__publication">
-          The paper:
-          {% if links.length %}<a href="{{ links[0].url }}"><cite>{{ publication.title }}</cite></a>{% else %}<cite>{{ publication.title }}</cite>{% endif %}
-          — {{ publication.venue }}, {{ publication.year }}
-        </p>
+        <p class="news-item__publication">The paper: {{ publicationCitation(publications | publicationByTitle(item.publication)) }}</p>
         {%- endif %}
       </li>
       {%- else %}
