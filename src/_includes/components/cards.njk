@@ -15,12 +15,11 @@
 {%- endmacro -%}
 
 {#- A row on the Publications page. Its title leads to the first of its DOI,
-    arXiv page and PDF, as its small links do, so the Publication is one click
-    away. data-search holds what the search box matches. -#}
+    arXiv page and PDF, its small links to each. data-search holds what the
+    search box matches. -#}
 {%- macro publicationRow(publication) -%}
-{%- set doi = ("https://doi.org/" ~ publication.doi) if publication.doi -%}
-{%- set arxiv = ("https://arxiv.org/abs/" ~ publication.arxiv) if publication.arxiv -%}
-{%- set link = doi or arxiv or publication.pdf -%}
+{%- set links = publication | publicationLinks -%}
+{%- set link = links[0].url if links.length -%}
 <li class="pub" data-search="{{ [publication.title, publication.authors, publication.venue, publication.year] | join(' ') | lower }}">
   <span class="pub__year">{{ publication.year }}</span>
   <div class="pub__body">
@@ -28,9 +27,7 @@
     <p class="pub__meta">{{ publication.authors }} · <span class="pub__venue">{{ publication.venue }}</span></p>
     {%- if link %}
     <p class="pub__links">
-      {%- if doi %}<a href="{{ doi }}">DOI</a>{% endif %}
-      {%- if arxiv %}<a href="{{ arxiv }}">arXiv</a>{% endif %}
-      {%- if publication.pdf %}<a href="{{ publication.pdf }}">PDF</a>{% endif -%}
+      {%- for item in links %}<a href="{{ item.url }}">{{ item.label }}</a>{% endfor -%}
     </p>
     {%- endif %}
   </div>

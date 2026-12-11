@@ -1,0 +1,43 @@
+---
+layout: layouts/page.njk
+permalink: /news/
+title: News
+eyebrow: Talks, press, awards and visits
+intro: News from ATLAS Lab, newest first.
+description: ATLAS Lab's talks, press coverage, awards and visits, newest first.
+---
+{#- Adesnik's Media page. The type label stands where Adesnik shows the press
+    outlet, so a talk, an article, an award and a visit read apart at a glance. #}
+{%- set typeLabels = { talk: "Talk", press: "Press", award: "Award", visit: "Visit" } -%}
+
+<section class="section">
+  <div class="wrap measure-wide">
+    <ul class="news-list">
+      {#- Dates are year-month-day, so they sort as text. The sort is stable:
+          News items of one day keep the order they have in the file. #}
+      {%- for item in news | sort(true, false, "date") %}
+      <li class="news-item" data-reveal>
+        <p class="news-item__meta">
+          <span class="news-item__type">{{ typeLabels[item.type] }}</span>
+          <time datetime="{{ item.date }}">{{ item.date | readableDate }}</time>
+        </p>
+        <h2 class="news-item__title">
+          {%- if item.link %}<a href="{{ item.link }}">{{ item.title }}</a>{% else %}{{ item.title }}{% endif -%}
+        </h2>
+        <p class="news-item__summary">{{ item.summary }}</p>
+        {%- if item.publication %}
+        {%- set publication = publications | publicationByTitle(item.publication) %}
+        {%- set links = publication | publicationLinks %}
+        <p class="news-item__publication">
+          The paper:
+          {% if links.length %}<a href="{{ links[0].url }}"><cite>{{ publication.title }}</cite></a>{% else %}<cite>{{ publication.title }}</cite>{% endif %}
+          — {{ publication.venue }}, {{ publication.year }}
+        </p>
+        {%- endif %}
+      </li>
+      {%- else %}
+      <li class="news-item">There is no News yet.</li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>

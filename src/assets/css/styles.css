@@ -737,6 +737,58 @@ a.partner__tile:hover {
   color: var(--muted);
 }
 
+/* ---------- News ---------- */
+/* Adesnik's Media page: rows between hairlines, the type label in place of
+   the press outlet. */
+.news-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.news-item {
+  padding: 1.6rem 0;
+  border-top: 1px solid var(--line);
+}
+.news-item:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.news-item__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.3rem 0.8rem;
+  margin: 0 0 0.4rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.news-item__type {
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--navy);
+}
+.news-item__title {
+  margin: 0;
+  font-size: 1.3rem;
+}
+.news-item__title a {
+  text-decoration: none;
+}
+.news-item__title a:hover {
+  text-decoration: underline;
+}
+.news-item__summary {
+  margin: 0.6rem 0 0;
+}
+.news-item__publication {
+  margin: 0.6rem 0 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.news-item__publication cite {
+  font-style: normal;
+}
+
 /* ---------- Lab Members ---------- */
 .people-group {
   margin-bottom: clamp(2.5rem, 6vw, 4rem);

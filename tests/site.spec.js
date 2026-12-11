@@ -140,3 +140,29 @@ test('"Meet our alumni" on Lab Members leads to the Alumni page, which shows eve
     await expect(page.getByRole('main').getByRole('heading', { name: alumnus.name, exact: true })).toBeVisible();
   }
 });
+
+// The News page, read against the data: it holds for any content.
+test('the News page lists every News item newest first, each with its link and its related Publication', async ({ page }) => {
+  const news = JSON.parse(readFileSync('src/_data/news.json', 'utf8'));
+  const squash = (text) => text.replace(/\s+/g, ' ').trim();
+
+  await page.goto('/news/');
+  const items = page.getByRole('main').getByRole('listitem');
+  const titles = (await items.getByRole('heading').allInnerTexts()).map(squash);
+  const order = titles.map((title) => news.findIndex((item) => squash(item.title) === title));
+  expect([...order].sort((a, b) => a - b), 'each News item listed once').toEqual(news.map((_, index) => index));
+
+  for (let i = 1; i < order.length; i++) {
+    const [before, after] = [news[order[i - 1]], news[order[i]]];
+    expect(before.date >= after.date, `"${before.title}" (${before.date}) comes before "${after.title}" (${after.date})`).toBe(true);
+    if (before.date === after.date) expect(order[i - 1], `file order within ${after.date}`).toBeLessThan(order[i]);
+  }
+
+  for (const [place, index] of order.entries()) {
+    const item = news[index];
+    const shown = items.nth(place);
+    if (item.link) await expect(shown.getByRole('heading').getByRole('link')).toHaveAttribute('href', item.link);
+    // The related Publication is found by its title whatever its case or spacing.
+    if (item.publication) expect(squash(await shown.innerText()).toLowerCase()).toContain(squash(item.publication).toLowerCase());
+  }
+});

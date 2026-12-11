@@ -11,6 +11,7 @@
   "menu": [
     { "label": "Lab Members", "url": "/lab-members/" },
     { "label": "Publications", "url": "/publications/" },
+    { "label": "News", "url": "/news/" },
     { "label": "Positions", "url": "/positions/" },
     { "label": "Collaborating with", "url": "/collaborating-with/" },
     { "label": "Contact", "url": "/contact/" }

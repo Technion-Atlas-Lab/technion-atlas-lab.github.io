@@ -1,0 +1,45 @@
+[
+  {
+    "date": "2026-10-12",
+    "type": "press",
+    "title": "Example news one: a placeholder title for press coverage",
+    "summary": "Placeholder summary. This is not real press coverage: the text shows where a sentence or two about an article will appear.",
+    "link": "https://example.org/article/example-news-one",
+    "publication": "Example publication one: a placeholder title for a recent Preprint"
+  },
+  {
+    "date": "2026-09-08",
+    "type": "talk",
+    "title": "Example talk three: a placeholder title for a keynote talk",
+    "summary": "Placeholder summary. This is not a real talk: the text shows where a sentence or two about a talk will appear.",
+    "link": "https://example.org/video/example-talk-three"
+  },
+  {
+    "date": "2026-06-03",
+    "type": "talk",
+    "title": "Example talk one: a placeholder title for an invited talk",
+    "summary": "Placeholder summary. This is not a real talk: the text shows where a sentence or two about a talk will appear.",
+    "link": "https://example.org/video/example-talk-one",
+    "publication": "Example publication two: a placeholder title with every link"
+  },
+  {
+    "date": "2026-03-20",
+    "type": "award",
+    "title": "Example news two: a placeholder title for an award with no link",
+    "summary": "Placeholder summary. This is not a real award: the item has no link, so its title is plain text."
+  },
+  {
+    "date": "2026-01-14",
+    "type": "visit",
+    "title": "Example visit one: a placeholder title for a visit to the lab",
+    "summary": "Placeholder summary. This is not a real visit: the text shows where a sentence or two about a visit will appear.",
+    "link": "https://example.org/event/example-visit-one"
+  },
+  {
+    "date": "2025-11-18",
+    "type": "talk",
+    "title": "Example talk two: a placeholder title for a seminar talk",
+    "summary": "Placeholder summary. This is not a real talk: the text shows where a sentence or two about a talk will appear.",
+    "link": "https://example.org/video/example-talk-two"
+  }
+]

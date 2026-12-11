@@ -34,7 +34,9 @@ person or item, and what to fix. Nothing is published until a later push fixes i
 | Collaborating with: the banner's eyebrow, title and intro | [`src/collaborating-with.njk`](src/collaborating-with.njk) |
 | The Publications: add, change or remove one (see [Adding a Publication](#adding-a-publication)) | [`src/_data/publications.json`](src/_data/publications.json) |
 | Publications: the banner's eyebrow, title and intro, the section headings and the search box's wording | [`src/publications.njk`](src/publications.njk) |
-| How a Publication's row looks: its year, title, authors, venue and links | `publicationRow` in [`src/_includes/components/cards.njk`](src/_includes/components/cards.njk) |
+| How a Publication's row looks: its year, title, authors, venue and links | `publicationRow` in [`src/_includes/components/cards.njk`](src/_includes/components/cards.njk). The DOI, arXiv and PDF links themselves, which News's "The paper:" line uses too, are `publicationLinks` in [`eleventy.config.js`](eleventy.config.js) |
+| The News items: add, change or remove one (see [Adding a News item](#adding-a-news-item)) | [`src/_data/news.json`](src/_data/news.json) |
+| News: the banner's eyebrow, title and intro, the type labels and how a News item looks | [`src/news.njk`](src/news.njk) |
 | What the build checks in the content, and its messages | The content checks in [`eleventy.config.js`](eleventy.config.js) |
 | The page-not-found page | [`src/404.njk`](src/404.njk) |
 | An inner page's banner: its eyebrow, title and intro | The `eyebrow`, `title` and `intro` at the top of that page's file in [`src/`](src/) |
@@ -75,6 +77,35 @@ conference. Add a Publication to the top of its list:
 - The build stops with a message naming the Publication and the problem when a required field is
   empty or a year is not a number. When the file is not valid JSON, often for a missing comma
   between two Publications, the message gives the line to look at.
+
+### Adding a News item
+
+News items live in [`src/_data/news.json`](src/_data/news.json), one list. The News page shows
+them newest first, so an item can go anywhere in the list; items of the same day keep the
+file's order.
+
+```json
+{
+  "date": "2026-03-14",
+  "type": "talk",
+  "title": "Invited talk at the Example Symposium: Containing Tool-Using Agents",
+  "summary": "A sentence or two on what happened.",
+  "link": "https://example.org/video/the-talk",
+  "publication": "The title of the Publication the item is about"
+}
+```
+
+- `date`, `type`, `title` and `summary` are required. `date` is written year-month-day and shown
+  as "14 March 2026". `type` is one of `talk`, `press`, `award` or `visit`, shown as the item's
+  label.
+- `link` is optional: a full link to the recording, the article or the event. The item's title
+  leads there.
+- `publication` is optional: the title of a Publication in
+  [`publications.json`](src/_data/publications.json), copied from there (capitals and spacing
+  may differ). The item then shows "The paper:" with that Publication's title, venue and year.
+- The build stops with a message naming the News item and the problem when a required field is
+  empty, the type is not one of the four, the date is not a day written year-month-day, or no
+  Publication has the `publication` title.
 
 ### Adding a person and their photo
 
@@ -130,7 +161,9 @@ Install [Node.js](https://nodejs.org/) 22.12 or newer, then:
 - [`tests/site.spec.js`](tests/site.spec.js) opens every page in a browser at 390, 768, 1024 and
   1280 px: each loads with no errors and no sideways scroll, and the menu button opens and
   closes the menu on a phone. On Publications, it checks that every Publication in the data is
-  listed, Preprints first and newest year first, and that the search narrows the list. It
+  listed, Preprints first and newest year first, and that the search narrows the list. On
+  News, it checks that every News item is listed newest first, its title leads to its link, and
+  it names its related Publication. It
   follows "Meet our alumni" from Lab Members and checks that it reaches Alumni, showing
   everyone in `alumni.json`.
 
@@ -157,7 +190,7 @@ then the custom domain is set in Settings → Pages and `url` in `site.json` cha
 ```
 src/
   _data/            the content (edit these): site.json (the site settings), members.json,
-                    alumni.json, partners.json, publications.json
+                    alumni.json, partners.json, publications.json, news.json
   _includes/
     layouts/        base.njk (the page shell), page.njk (the inner-page banner)
     partials/       header.njk, footer.njk

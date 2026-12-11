@@ -186,6 +186,58 @@ function alumniProblems() {
   });
 }
 
+// A content check like those above, for the News items.
+const NEWS = 'src/_data/news.json';
+const NEWS_TYPES = ['talk', 'press', 'award', 'visit'];
+
+// The Publication with this title, or undefined. Case and spacing are not
+// compared, so a title retyped with a capital letter or a line break still
+// finds its Publication.
+function publicationByTitle(publications, title) {
+  const squash = (text) => String(text).toLowerCase().replace(/\s+/g, ' ').trim();
+  return [...(publications?.preprints ?? []), ...(publications?.published ?? [])].find(
+    (publication) => squash(publication?.title ?? '') === squash(title),
+  );
+}
+
+// What is wrong with a News item's date, or null when it is a real day
+// written year-month-day, the form the News page sorts by.
+function dateProblem(date) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(String(date))) {
+    return `has the date ${JSON.stringify(date)}; a date is written year-month-day, such as "2026-03-14".`;
+  }
+  const day = new Date(`${date}T00:00:00Z`);
+  if (Number.isNaN(day.getTime()) || !day.toISOString().startsWith(date)) {
+    return `has the date "${date}", which is not a day of the calendar.`;
+  }
+  return null;
+}
+
+function newsProblems() {
+  const { data, problem } = readData(NEWS);
+  if (problem) return [problem];
+  if (!Array.isArray(data)) return [`${NEWS} must be a list of News items, between [ and ].`];
+  // A broken publications.json is reported by its own check; until it is
+  // fixed, no related Publication can be looked up.
+  const publications = readData(PUBLICATIONS).data;
+  return data.flatMap((entry, index) => {
+    const item = entry ?? {};
+    const itemLabel = blank(item.title) ? `News item number ${index + 1} in the list` : `the News item "${item.title}"`;
+    const problems = [];
+    const missing = ['date', 'type', 'title', 'summary'].filter((field) => blank(item[field]));
+    if (missing.length) problems.push(`${NEWS}: ${itemLabel} has no ${missing.map((field) => `"${field}"`).join(' and no ')}.`);
+    const date = blank(item.date) ? null : dateProblem(item.date);
+    if (date) problems.push(`${NEWS}: ${itemLabel} ${date}`);
+    if (!blank(item.type) && !NEWS_TYPES.includes(item.type)) {
+      problems.push(`${NEWS}: ${itemLabel} has the type ${JSON.stringify(item.type)}, which is not one of the four: ${NEWS_TYPES.map((type) => `"${type}"`).join(', ')}.`);
+    }
+    if (!blank(item.publication) && publications && !publicationByTitle(publications, item.publication)) {
+      problems.push(`${NEWS}: ${itemLabel} names the related Publication "${item.publication}", but no Publication in ${PUBLICATIONS} has that title. Copy the title from there, or remove "publication".`);
+    }
+    return problems;
+  });
+}
+
 export default function (eleventyConfig) {
   // Copied, not processed: the site has no bundling or image resizing, so a
   // committed photo is published exactly as committed (ADR-0001).
@@ -202,7 +254,7 @@ export default function (eleventyConfig) {
   // prints the message without a stack trace (skipOriginalStack): the message
   // is the whole story for the Maintainer, and a trace would only bury it.
   eleventyConfig.on('eleventy.before', () => {
-    const problems = [...partnerProblems(), ...publicationProblems(), ...memberProblems(), ...alumniProblems()];
+    const problems = [...partnerProblems(), ...publicationProblems(), ...memberProblems(), ...alumniProblems(), ...newsProblems()];
     if (problems.length) {
       const error = new Error(`The content has ${problems.length} problem(s):\n- ${problems.join('\n- ')}`);
       error.skipOriginalStack = true;
@@ -213,6 +265,26 @@ export default function (eleventyConfig) {
   // Newest year first. The sort is stable, so Publications of the same year
   // keep the order they have in the file.
   eleventyConfig.addFilter('newestFirst', (items) => [...items].sort((a, b) => b.year - a.year));
+
+  // The content check has already stopped the build for a title that finds
+  // no Publication.
+  eleventyConfig.addFilter('publicationByTitle', publicationByTitle);
+
+  // A Publication's links, in the order its row shows them. The first is where
+  // its title leads wherever it is named, so the Publication is one click away.
+  eleventyConfig.addFilter('publicationLinks', (publication) =>
+    [
+      publication.doi && { label: 'DOI', url: `https://doi.org/${publication.doi}` },
+      publication.arxiv && { label: 'arXiv', url: `https://arxiv.org/abs/${publication.arxiv}` },
+      publication.pdf && { label: 'PDF', url: publication.pdf },
+    ].filter(Boolean),
+  );
+
+  // "2026-03-14" → "14 March 2026". Read as UTC, so the day shown is the day
+  // written, wherever the build runs.
+  eleventyConfig.addFilter('readableDate', (date) =>
+    new Date(`${date}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }),
+  );
 
   return {
     dir: { input: 'src', output: '_site', includes: '_includes', data: '_data' },
