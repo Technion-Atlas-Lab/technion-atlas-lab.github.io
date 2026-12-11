@@ -166,6 +166,9 @@ p {
 .measure {
   max-width: 65ch;
 }
+.measure-wide {
+  max-width: 62rem;
+}
 
 .visually-hidden {
   position: absolute !important;
@@ -482,6 +485,61 @@ main:focus {
 }
 .site-footer__policies a {
   color: var(--on-dark-muted);
+}
+
+/* ---------- Positions ---------- */
+.apply-card {
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: clamp(1.5rem, 4vw, 2.25rem);
+  margin-bottom: 2.5rem;
+}
+.apply-card h2 {
+  margin-top: 0;
+}
+.apply-card p {
+  margin: 0;
+}
+.apply-foot {
+  color: var(--muted);
+}
+
+/* ---------- Collaborating with ---------- */
+.partners {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1rem;
+}
+.partner__tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: 96px;
+  height: 100%;
+  padding: 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper);
+  font-weight: 600;
+  color: var(--navy);
+  text-decoration: none;
+  transition: transform 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+a.partner__tile:hover {
+  border-color: var(--violet);
+  color: var(--violet-deep);
+  transform: translateY(-2px);
+}
+.partner__logo {
+  max-height: 52px;
+  max-width: 100%;
+  width: auto;
+  object-fit: contain;
 }
 
 /* ---------- Contact ---------- */

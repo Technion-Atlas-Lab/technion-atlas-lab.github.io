@@ -20,6 +20,10 @@ need to run anything locally to publish.
 | The site's address (at Go-live) | `url` in [`src/_data/site.json`](src/_data/site.json), and in [`.github/ISSUE_TEMPLATE/config.yml`](.github/ISSUE_TEMPLATE/config.yml) and [`report-a-problem.yml`](.github/ISSUE_TEMPLATE/report-a-problem.yml) |
 | Home: the banner and the About band | [`src/index.njk`](src/index.njk) (the name, full name, mission and description on it come from `site.json`) |
 | Contact: the banner's eyebrow, title and intro, and the page's wording | [`src/contact.njk`](src/contact.njk) |
+| Positions: the banner and the text on how to apply. The email address shown is the Lab mailbox in `site.json` | [`src/positions.njk`](src/positions.njk) |
+| The Partners on Collaborating with: each has a `name`, and optionally a `link` to its site and a `logo`. A Partner without a logo is shown by its name. The build stops if a name is empty or a logo file is missing | [`src/_data/partners.json`](src/_data/partners.json) |
+| A Partner's logo | Commit it to [`src/assets/images/partners/`](src/assets/images/partners/) and set the Partner's `logo` to `/assets/images/partners/<file>`. A wide logo on a transparent or white ground shows best; it is drawn up to 52 px tall |
+| Collaborating with: the banner's eyebrow, title and intro | [`src/collaborating-with.njk`](src/collaborating-with.njk) |
 | The page-not-found page | [`src/404.njk`](src/404.njk) |
 | An inner page's banner: its eyebrow, title and intro | The `eyebrow`, `title` and `intro` at the top of that page's file in [`src/`](src/) |
 | How a page is described to search engines and in shared links | The `description` at the top of that page's file in [`src/`](src/); a page without one uses `description` in `site.json` |
@@ -52,7 +56,9 @@ Install [Node.js](https://nodejs.org/) 22.12 or newer, then:
   1280 px: each loads with no errors and no sideways scroll, and the menu button opens and
   closes the menu on a phone.
 
-They assert nothing about what a page says, so editing the content never breaks them.
+They assert nothing about what a page says, so editing the content never breaks them. The build
+itself checks the content: when, say, a Partner's name is empty or its logo file is missing, it stops
+with a line naming the file, the item and the problem.
 
 ## Deployment
 
@@ -71,12 +77,12 @@ then the custom domain is set in Settings → Pages and `url` in `site.json` cha
 
 ```
 src/
-  _data/site.json   the site settings (edit this)
+  _data/            site.json (the site settings), partners.json (edit these)
   _includes/
     layouts/        base.njk (the page shell), page.njk (the inner-page banner)
     partials/       header.njk, footer.njk
     components/     cards.njk (the card macros)
-  assets/           css/styles.css, js/main.js, images/
+  assets/           css/styles.css, js/main.js, images/ (images/partners/: Partners' logos)
   *.njk             one file per page
 eleventy.config.js  the Eleventy configuration
 tests/              check-site.js, site.spec.js, serve.js (serves _site/ for the spec)

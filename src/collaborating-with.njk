@@ -1,0 +1,32 @@
+---
+layout: layouts/page.njk
+permalink: /collaborating-with/
+title: Collaborating with
+eyebrow: Partners
+intro: The organizations we work with, from funding bodies and companies to labs at other universities.
+description: The organizations ATLAS Lab collaborates with.
+---
+{#- Adesnik's funding tiles, one per Partner in the order of partners.json.
+    A Partner without a logo shows its name, so every tile says who it is. #}
+<section class="section">
+  <div class="wrap">
+    <ul class="partners">
+      {%- for partner in partners %}
+      <li>
+        {%- set tileContent -%}
+          {%- if partner.logo -%}
+          <img class="partner__logo" src="{{ partner.logo }}" alt="{{ partner.name }}" loading="lazy" />
+          {%- else -%}
+          {{ partner.name }}
+          {%- endif -%}
+        {%- endset %}
+        {%- if partner.link %}
+        <a class="partner__tile" href="{{ partner.link }}">{{ tileContent | safe }}</a>
+        {%- else %}
+        <span class="partner__tile">{{ tileContent | safe }}</span>
+        {%- endif %}
+      </li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>

@@ -9,6 +9,8 @@
   "url": "https://technion-atlas-lab.github.io",
   "logo": "/assets/images/logo.avif",
   "menu": [
+    { "label": "Positions", "url": "/positions/" },
+    { "label": "Collaborating with", "url": "/collaborating-with/" },
     { "label": "Contact", "url": "/contact/" }
   ],
   "mailbox": "atlaslab.at.technion@gmail.com",

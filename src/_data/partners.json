@@ -1,0 +1,15 @@
+[
+  {
+    "name": "Partner Name One",
+    "link": "https://example.org/partner-name-one",
+    "logo": "/assets/images/partners/placeholder-logo.png"
+  },
+  {
+    "name": "Partner Name Two",
+    "logo": "/assets/images/partners/placeholder-logo.png"
+  },
+  {
+    "name": "Partner Name Three",
+    "link": "https://example.org/partner-name-three"
+  }
+]
