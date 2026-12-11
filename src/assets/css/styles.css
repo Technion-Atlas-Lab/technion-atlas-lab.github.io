@@ -343,26 +343,35 @@ main:focus {
 }
 
 /* ---------- Home banner ---------- */
+/* As on Adesnik's Home, the banner fills the first screen below the header
+   (4.5rem), so the network has room all round the text; the limits keep it
+   sensible on very short and very tall screens. */
 .hero {
   position: relative;
   overflow: hidden;
+  display: grid;
+  align-items: center;
+  min-height: clamp(34rem, calc(100vh - 4.5rem), 56rem);
+  /* svh leaves out a phone's address bar; older browsers keep the line above. */
+  min-height: clamp(34rem, calc(100svh - 4.5rem), 56rem);
   color: var(--on-dark-text);
   background:
     radial-gradient(120% 120% at 88% 8%, var(--glow-violet), transparent 46%),
     radial-gradient(90% 90% at 10% 100%, var(--glow-teal), transparent 50%),
     linear-gradient(100deg, var(--navy-950) 0%, var(--navy-900) 46%, var(--navy-800) 100%);
 }
-/* A soft scrim on the left keeps the text legible over the banner. */
+/* A scrim keeps the text legible: darkest behind the text and fading out
+   around it, so the network stays bright where it surrounds the text. */
 .hero::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: 1;
-  background: linear-gradient(
-    100deg,
+  background: radial-gradient(
+    ellipse 58% 62% at 25% 50%,
     var(--scrim-strong) 0%,
-    var(--scrim-soft) 40%,
-    var(--scrim-clear) 66%
+    var(--scrim-soft) 55%,
+    var(--scrim-clear) 100%
   );
   pointer-events: none;
 }
@@ -386,7 +395,7 @@ main:focus {
 .hero__network .link {
   fill: none;
   stroke: var(--violet);
-  stroke-opacity: 0.18;
+  stroke-opacity: 0.24;
   stroke-width: 1.1;
 }
 .hero__network .agent {
@@ -397,8 +406,20 @@ main:focus {
   stroke: currentColor;
   stroke-opacity: 0.35;
 }
+/* The agent under the mouse, or a finger, pops up (main.js). */
+.hero__network [data-agent] {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.25s var(--ease-out);
+}
+.hero__network .is-pointed {
+  transform: scale(1.8);
+}
+.hero__network .is-pointed .agent__ring {
+  stroke-opacity: 0.9;
+}
 .hero__network .network__far {
-  opacity: 0.45;
+  opacity: 0.55;
 }
 .hero__network .halo,
 .hero__network .message__glow {

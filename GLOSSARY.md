@@ -65,7 +65,7 @@ The photo an inner page may show behind its title, darkened under a navy overlay
 _Avoid_: hero image, header image
 
 **Agent network**:
-The animation behind Home's banner text: AI agents passing messages along the links between them, in place of the Adesnik Lab's neuron field.
+The animation behind and around Home's banner text: AI agents passing messages along the links between them, in place of the Adesnik Lab's neuron field. An agent the visitor points at lights up and messages its neighbours.
 _Avoid_: hero animation, neuron field
 
 ### Lifecycle

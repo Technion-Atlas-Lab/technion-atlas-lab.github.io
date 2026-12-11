@@ -22,8 +22,8 @@ person or item, and what to fix. Nothing is published until a later push fixes i
 | The menu: which pages it lists, their names and order | `menu` in [`src/_data/site.json`](src/_data/site.json); each `url` must match a page's `permalink` |
 | The affiliations, or the links to the Technion's accessibility statement and privacy policy in the footer | [`src/_data/site.json`](src/_data/site.json) |
 | The site's address (at Go-live) | `url` in [`src/_data/site.json`](src/_data/site.json), and in [`.github/ISSUE_TEMPLATE/config.yml`](.github/ISSUE_TEMPLATE/config.yml) and [`report-a-problem.yml`](.github/ISSUE_TEMPLATE/report-a-problem.yml) |
-| Home: the banner and the About band | [`src/index.njk`](src/index.njk) (the name, full name, mission and description on it come from `site.json`) |
-| Home's agent network: how many agents it has and how its messages move | The settings in capitals at the top of the agent network, at the end of [`src/assets/js/main.js`](src/assets/js/main.js); its colours are `.hero__network` in [`src/assets/css/styles.css`](src/assets/css/styles.css) |
+| Home: the banner and the About band | [`src/index.njk`](src/index.njk) (the name, full name, mission and description on it come from `site.json`); the banner's height is `.hero` in [`src/assets/css/styles.css`](src/assets/css/styles.css) |
+| Home's agent network: how many agents it has, how its messages move and what an agent does when pointed at | The settings in capitals at the top of the agent network, at the end of [`src/assets/js/main.js`](src/assets/js/main.js); its colours are `.hero__network` in [`src/assets/css/styles.css`](src/assets/css/styles.css) |
 | Contact: the banner's eyebrow, title and intro, and the page's wording | [`src/contact.njk`](src/contact.njk) |
 | The Members on Lab Members: who is in the lab, their role, photo and email | [`src/_data/members.json`](src/_data/members.json) (see [Adding a person](#adding-a-person-and-their-photo)) |
 | The Alumni and where they are now | [`src/_data/alumni.json`](src/_data/alumni.json) (see [Adding a person](#adding-a-person-and-their-photo)) |
@@ -233,7 +233,8 @@ Install [Node.js](https://nodejs.org/) 22.12 or newer, then:
   everyone in `alumni.json`. On each page whose settings name a `bannerPhoto`, it checks that
   the photo scrolls more slowly than the page on a wide screen, and with it on a phone and when
   the system asks for reduced motion. On Home, it checks that the agent network moves, stops
-  while scrolled out of view, and stands still when the system asks for reduced motion.
+  while scrolled out of view, stands still when the system asks for reduced motion, and that an
+  agent under the mouse pops up until the mouse moves away.
 
 They assert nothing about what a page says, apart from the words "Meet our alumni" on Lab
 Members, so editing the JSON content never breaks them. The build itself checks the content:

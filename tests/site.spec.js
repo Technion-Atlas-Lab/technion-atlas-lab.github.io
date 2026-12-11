@@ -344,6 +344,34 @@ test.describe("the agent network behind Home's banner", () => {
     expect(await drawing(network), 'the network a second later').toEqual(still);
   });
 
+  test('lights up the agent under the mouse until the mouse moves away', async ({ page }) => {
+    await page.goto('/');
+    const network = page.locator('#agent-network');
+    // An agent in view and clear of the banner's text, where a visitor can point at it.
+    const agents = network.locator('[data-agent]');
+    const spot = await agents.evaluateAll((all) => {
+      const hero = document.getElementById('agent-network').parentElement;
+      for (const [index, agent] of all.entries()) {
+        const box = agent.getBoundingClientRect();
+        const [x, y] = [box.x + box.width / 2, box.y + box.height / 2];
+        if (y > 120 && y < innerHeight - 40 && x > 40 && x < innerWidth - 40 && document.elementFromPoint(x, y) === hero) {
+          return { index, x, y };
+        }
+      }
+      return null;
+    });
+    expect(spot, 'an agent clear of the text').not.toBeNull();
+    const agent = agents.nth(spot.index);
+    const size = async () => (await agent.boundingBox()).width;
+    const resting = await size();
+
+    await page.mouse.move(spot.x, spot.y);
+    await expect.poll(size, 'the agent under the mouse').toBeGreaterThan(resting * 1.2);
+
+    await page.mouse.move(5, 300);
+    await expect.poll(size, 'the agent once the mouse has left').toBeLessThan(resting * 1.05);
+  });
+
   test('is a still frame when the system asks for reduced motion', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/');

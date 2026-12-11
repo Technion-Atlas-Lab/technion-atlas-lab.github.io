@@ -182,7 +182,8 @@
 // structure: the network is built once from a fixed seed, so every visit shows
 // the same one; a loop then moves the messages, pausing while the banner is
 // out of view; and the system's reduced-motion setting gets one still frame.
-// The colours are in styles.css (.hero__network).
+// As Adesnik's neurons fire under the mouse, an agent pointed at lights up and
+// messages its neighbours. The colours are in styles.css (.hero__network).
 (function () {
   const svg = document.getElementById("agent-network");
   if (!svg) return;
@@ -190,29 +191,33 @@
   // The settings. Distances are in the viewBox's units: 1200 across, 700 down.
   const WIDTH = 1200;
   const HEIGHT = 700;
-  const AGENTS = 34; // the agents that talk
-  const BACKGROUND_AGENTS = 50; // dim and blurred behind them, for depth
-  const AGENT_SIZE = [3.2, 5.4]; // an agent's radius, at least and at most
-  const HUBS = 4; // the best-connected agents, drawn larger
-  const HUB_SIZE = 6.6;
+  const AGENTS = 64; // the agents that talk
+  const BACKGROUND_AGENTS = 90; // dim and blurred behind them, for depth
+  const AGENT_SIZE = [3.4, 5.8]; // an agent's radius, at least and at most
+  const HUBS = 6; // the best-connected agents, drawn larger
+  const HUB_SIZE = 7;
   const SPEED = 230; // how far a message travels in a second
   const SHORTEST_HOP = 0.55; // seconds, so a message on a short link is still seen
   const TRAIL = 26; // the length of the streak behind a message
   const PULSE = 1.1; // seconds an agent glows after sending or receiving
   const LINK_GLOW = 0.58; // a link's opacity while it carries a message
   const LINK_FADE = 0.8; // seconds a link takes to fade back after one
-  const MIN_TRAVELLING = 3; // messages always on their way, at least
-  const MAX_MESSAGES = 12; // messages on their way at once, at most
-  const NEW_CONVERSATION = [0.6, 1.6]; // seconds between new conversations
+  const MIN_TRAVELLING = 6; // messages always on their way, at least
+  const MAX_MESSAGES = 28; // messages on their way at once, at most
+  const NEW_CONVERSATION = [0.3, 0.9]; // seconds between new conversations
   const ANSWER_DELAY = [0.12, 0.45]; // seconds an agent takes to answer
   const MAX_HOPS = 4; // a conversation passes a message on at most this often
   const RELAY_CHANCE = 0.7; // that a receiver answers or passes the message on
   const REPLY_CHANCE = 0.3; // that it answers the sender rather than another agent
   const BRANCH_CHANCE = 0.15; // that it also copies in a third agent
   const WARM_UP = 3; // seconds run before the first frame, so it opens mid-conversation
+  const HOVER_REACH = 12; // how near the mouse must come to an agent's edge to point at it
+  const TOUCH_REACH = 26; // the same for a finger, which is less precise
+  const HOVER_REPEAT = 0.8; // seconds between an agent's messages while pointed at
+  const TAP_GLOW = 900; // milliseconds a tapped agent stays lit
   // Where the banner's text sits on a wide screen. Few agents go there, so the
-  // network grows to the right of the text rather than under it.
-  const TEXT = { right: 660, top: 140, bottom: 580 };
+  // network surrounds the text rather than running under it.
+  const TEXT = { right: 640, top: 170, bottom: 530 };
 
   // Adesnik's seeded random numbers (mulberry32): one seed always gives the
   // same sequence. The layout and the conversations each have their own, so
@@ -292,7 +297,7 @@
 
   // The background network never changes, so it is drawn once, blurred, as
   // one path for all its links.
-  const background = scatter(BACKGROUND_AGENTS, 40, false, 1);
+  const background = scatter(BACKGROUND_AGENTS, 34, false, 1);
   const backgroundLinks = connect(background, 0.3, 160).map(function ({ a, b }) {
     const [from, to] = [background[a], background[b]];
     return "M" + round(from.x) + "," + round(from.y) + "L" + round(to.x) + "," + round(to.y);
@@ -306,7 +311,7 @@
     "</g>";
 
   // The agents that talk, in front. Only their shapes are ever redrawn.
-  const agents = scatter(AGENTS, 72, true, 0.04).map(function (p) {
+  const agents = scatter(AGENTS, 62, false, 0.06).map(function (p) {
     const r = between(layoutRandom, AGENT_SIZE);
     return { x: p.x, y: p.y, r, tone: tone(), links: new Map(), pulseStart: -Infinity, pulseSize: 0 };
   });
@@ -337,7 +342,7 @@
   markup += "</g><g>";
   agents.forEach(function (agent) {
     const ring = circle(' class="agent__ring"', agent, agent.r + 4);
-    markup += '<g class="agent ' + agent.tone + '">' + ring + circle("", agent, agent.r) + "</g>";
+    markup += '<g class="agent ' + agent.tone + '" data-agent>' + ring + circle("", agent, agent.r) + "</g>";
   });
   markup += "</g><g>";
   for (let i = 0; i < MAX_MESSAGES; i++) {
@@ -355,8 +360,10 @@
   // A glowing link brightens from, and fades back to, its opacity in styles.css.
   const linkRest = parseFloat(getComputedStyle(linkShapes[0]).strokeOpacity) || 0;
   const haloShapes = svg.querySelectorAll(".halo");
+  const agentShapes = svg.querySelectorAll("[data-agent]");
   agents.forEach(function (agent, i) {
     agent.halo = haloShapes[i];
+    agent.shape = agentShapes[i];
   });
   // The message shapes are made once and reused, so a long visit never grows the page.
   const idleShapes = Array.from(svg.querySelectorAll(".message")).map(function (group) {
@@ -371,6 +378,8 @@
   const travelling = []; // messages on their way: { shape, from, to, link, start, duration, hop }
   const waiting = []; // messages an agent is about to send: { from, to, time, hop }
   let nextConversation = 0;
+  let pointed = null; // the agent under the mouse or a finger
+  let lastBurst = -Infinity;
 
   function pulse(agent, now, size) {
     agent.pulseStart = now;
@@ -403,6 +412,15 @@
   }
 
   function step(now) {
+    // The agent pointed at messages every neighbour, and their answers carry
+    // the burst a couple of links further.
+    if (pointed && now - lastBurst >= HOVER_REPEAT) {
+      lastBurst = now;
+      pointed.links.forEach(function (_, neighbour) {
+        send(now, pointed, neighbour, MAX_HOPS - 2);
+      });
+      pulse(pointed, now, 1.4);
+    }
     if (travelling.length + waiting.length < MIN_TRAVELLING || now >= nextConversation) {
       const from = pick(talkRandom, agents);
       send(now, from, pick(talkRandom, Array.from(from.links.keys())), 0);
@@ -491,6 +509,51 @@
     }
   }
   reducedMotion.addEventListener("change", startOrStop);
+
+  // Pointing. The banner listens, not the network, because the text above
+  // the network would catch a pointer first. Under reduced motion the agent
+  // still pops up, but sends nothing, as the loop is stopped.
+  function agentAt(event, reach) {
+    const toNetwork = svg.getScreenCTM();
+    if (!toNetwork) return null;
+    const spot = new DOMPoint(event.clientX, event.clientY).matrixTransform(toNetwork.inverse());
+    let nearest = null;
+    let nearestGap = Infinity;
+    agents.forEach(function (agent) {
+      const gap = Math.hypot(agent.x - spot.x, agent.y - spot.y) - agent.r;
+      if (gap < nearestGap) {
+        nearest = agent;
+        nearestGap = gap;
+      }
+    });
+    return nearestGap <= reach ? nearest : null;
+  }
+  function point(agent) {
+    if (agent === pointed) return;
+    if (pointed) pointed.shape.classList.remove("is-pointed");
+    pointed = agent;
+    lastBurst = -Infinity;
+    if (agent) agent.shape.classList.add("is-pointed");
+  }
+  const banner = svg.parentElement;
+  banner.addEventListener("pointermove", function (event) {
+    if (event.pointerType !== "mouse") return;
+    // The banner's own links and buttons keep the mouse to themselves.
+    point(event.target.closest("a, button") ? null : agentAt(event, HOVER_REACH));
+  });
+  banner.addEventListener("pointerleave", function () {
+    point(null);
+  });
+  // A finger has no hover, so a tap lights the agent for a moment.
+  banner.addEventListener("pointerdown", function (event) {
+    if (event.pointerType === "mouse" || event.target.closest("a, button")) return;
+    const agent = agentAt(event, TOUCH_REACH);
+    if (!agent) return;
+    point(agent);
+    setTimeout(function () {
+      if (pointed === agent) point(null);
+    }, TAP_GLOW);
+  });
   if ("IntersectionObserver" in window) {
     new IntersectionObserver(function (entries) {
       inView = entries[0].isIntersecting;
