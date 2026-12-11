@@ -196,24 +196,24 @@
   const AGENT_SIZE = [3.4, 5.8]; // an agent's radius, at least and at most
   const HUBS = 6; // the best-connected agents, drawn larger
   const HUB_SIZE = 7;
-  const SPEED = 230; // how far a message travels in a second
-  const SHORTEST_HOP = 0.55; // seconds, so a message on a short link is still seen
+  const SPEED = 110; // how far a message travels in a second
+  const SHORTEST_HOP = 1.1; // seconds, so a message on a short link is still seen
   const TRAIL = 26; // the length of the streak behind a message
-  const PULSE = 1.1; // seconds an agent glows after sending or receiving
+  const PULSE = 1.6; // seconds an agent glows after sending or receiving
   const LINK_GLOW = 0.58; // a link's opacity while it carries a message
-  const LINK_FADE = 0.8; // seconds a link takes to fade back after one
-  const MIN_TRAVELLING = 6; // messages always on their way, at least
+  const LINK_FADE = 1.4; // seconds a link takes to fade back after one
+  const MIN_TRAVELLING = 3; // messages always on their way, at least
   const MAX_MESSAGES = 28; // messages on their way at once, at most
-  const NEW_CONVERSATION = [0.3, 0.9]; // seconds between new conversations
-  const ANSWER_DELAY = [0.12, 0.45]; // seconds an agent takes to answer
+  const NEW_CONVERSATION = [1, 2.2]; // seconds between new conversations
+  const ANSWER_DELAY = [0.25, 0.9]; // seconds an agent takes to answer
   const MAX_HOPS = 4; // a conversation passes a message on at most this often
   const RELAY_CHANCE = 0.7; // that a receiver answers or passes the message on
   const REPLY_CHANCE = 0.3; // that it answers the sender rather than another agent
   const BRANCH_CHANCE = 0.15; // that it also copies in a third agent
-  const WARM_UP = 3; // seconds run before the first frame, so it opens mid-conversation
+  const WARM_UP = 6; // seconds run before the first frame, so it opens mid-conversation
   const HOVER_REACH = 12; // how near the mouse must come to an agent's edge to point at it
   const TOUCH_REACH = 26; // the same for a finger, which is less precise
-  const HOVER_REPEAT = 0.8; // seconds between an agent's messages while pointed at
+  const HOVER_REPEAT = 1.5; // seconds between an agent's messages while pointed at
   const TAP_GLOW = 900; // milliseconds a tapped agent stays lit
   // Where the banner's text sits on a wide screen. Few agents go there, so the
   // network surrounds the text rather than running under it.
