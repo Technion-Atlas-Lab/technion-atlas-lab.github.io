@@ -194,8 +194,8 @@ p {
   max-width: 62rem;
 }
 
-/* Home's About band: its text, with a picture beside it (Adesnik's intro
-   split). On a narrow screen the picture goes below the text. */
+/* Home's About band, after Adesnik's intro split. The text column is the
+   wider, as the text is what the band is for. */
 .intro-split {
   display: grid;
   grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);

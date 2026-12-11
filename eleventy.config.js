@@ -278,16 +278,24 @@ function publicationByTitle(publications, title) {
   );
 }
 
+// A News item whose day is not known is dated by its month alone, written
+// year-month ("2025-10").
+const isMonthOnly = (date) => /^\d{4}-\d{2}$/.test(String(date));
+
+// A News item's date as a time, a month counting as its first day. Read as
+// UTC, so the day is the day written, wherever the build runs.
+const newsDateTime = (date) => new Date(`${isMonthOnly(date) ? `${date}-01` : date}T00:00:00Z`);
+
 // What is wrong with a News item's date, or null when it is a real day
-// written year-month-day, or a real month written year-month for a News item
-// whose day is not known: the forms the News page sorts by.
+// written year-month-day or a real month written year-month: the forms the
+// News page sorts by.
 function dateProblem(date) {
   if (!/^\d{4}-\d{2}(-\d{2})?$/.test(String(date))) {
     return `has the date ${JSON.stringify(date)}; a date is written year-month-day, such as "2026-03-14", or year-month when the day is not known, such as "2026-03".`;
   }
-  const day = new Date(`${date.length === 7 ? `${date}-01` : date}T00:00:00Z`);
-  if (Number.isNaN(day.getTime()) || !day.toISOString().startsWith(date)) {
-    return `has the date "${date}", which is not a ${date.length === 7 ? 'month' : 'day'} of the calendar.`;
+  const time = newsDateTime(date);
+  if (Number.isNaN(time.getTime()) || !time.toISOString().startsWith(date)) {
+    return `has the date "${date}", which is not a ${isMonthOnly(date) ? 'month' : 'day'} of the calendar.`;
   }
   return null;
 }
@@ -471,17 +479,15 @@ export default function (eleventyConfig) {
   );
 
   // "2026-03-14" → "14 March 2026", and a month alone, "2025-10" → "October
-  // 2025". Read as UTC, so the day shown is the day written, wherever the
-  // build runs.
-  eleventyConfig.addFilter('readableDate', (date) => {
-    const monthOnly = date.length === 7;
-    return new Date(`${monthOnly ? `${date}-01` : date}T00:00:00Z`).toLocaleDateString('en-GB', {
-      ...(monthOnly ? {} : { day: 'numeric' }),
+  // 2025", so a News item never shows a day nobody knows.
+  eleventyConfig.addFilter('readableDate', (date) =>
+    newsDateTime(date).toLocaleDateString('en-GB', {
+      ...(isMonthOnly(date) ? {} : { day: 'numeric' }),
       month: 'long',
       year: 'numeric',
       timeZone: 'UTC',
-    });
-  });
+    }),
+  );
 
   // A Student Project names its Project Supervisors by their Member ids; the
   // page needs the Members themselves, for their names. The content checks
