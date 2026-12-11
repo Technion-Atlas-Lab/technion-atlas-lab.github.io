@@ -194,6 +194,39 @@ p {
   max-width: 62rem;
 }
 
+/* Home's About band: its text, with a picture beside it (Adesnik's intro
+   split). On a narrow screen the picture goes below the text. */
+.intro-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  gap: clamp(1.75rem, 4vw, 3.5rem);
+  align-items: center;
+}
+.intro-split .section-head {
+  margin-bottom: 0;
+}
+.intro-figure {
+  margin: 0;
+}
+.intro-figure img,
+.intro-figure figcaption {
+  max-width: 440px;
+  margin-inline: auto;
+}
+.intro-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.intro-figure figcaption {
+  margin-top: 0.75rem;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
 .visually-hidden {
   position: absolute !important;
   width: 1px;
@@ -1448,7 +1481,8 @@ a.partner__tile:hover {
 }
 
 @media (max-width: 760px) {
-  .contact-grid {
+  .contact-grid,
+  .intro-split {
     grid-template-columns: 1fr;
   }
   /* One column, the image always above its text. */

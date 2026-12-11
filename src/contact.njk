@@ -22,6 +22,12 @@ bannerPhoto: /assets/images/banners/technion-gate-bridge.jpg
       <dl class="contact-dl">
         <dt>Email</dt>
         <dd><a href="mailto:{{ site.mailbox }}">{{ site.mailbox }}</a></dd>
+        {#- Text, not logo icons, so a new social link is one more entry in
+            site.json and needs no image. #}
+        {%- for link in site.social %}
+        <dt>{{ link.label }}</dt>
+        <dd><a href="{{ link.url }}">{{ site.name }}</a></dd>
+        {%- endfor %}
       </dl>
 
       <h3 class="contact-subhead">Affiliations</h3>

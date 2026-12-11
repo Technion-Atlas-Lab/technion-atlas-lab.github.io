@@ -1,5 +1,5 @@
 {
-  "intro": "Placeholder introduction. This is not the lab's real text: it shows where a short paragraph about the lab's research will appear once real content is added.",
+  "intro": "AI systems now write code, search the web and act on our behalf, often in ways their builders never foresaw. How can we make such systems worthy of the trust we place in them? We work on it from two sides. We break them, probing their limits from hands-on attacks on today's models to theoretical questions about why their safety measures fail. And we build them, designing AI architectures that cost less to run, are secure by design, and give correct answers more often.",
   "areas": [
     {
       "id": "research-area-one",

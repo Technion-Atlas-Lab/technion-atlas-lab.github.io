@@ -31,13 +31,30 @@ permalink: /
   </div>
 </section>
 
+{#- Adesnik's intro split: text of its own beside an old engraving. The
+    banner already shows the mission, so the band leads with the
+    description. The Mechanical Turk, a machine that hid a person, stands
+    for the lab's question of when an AI system can be trusted. The
+    engraving is public domain, from Wikimedia Commons
+    (File:Racknitz_-_The_Turk_3.jpg), scaled down and served from the site. #}
 <section class="section">
   <div class="wrap">
-    <div class="section-head" data-reveal>
-      <p class="eyebrow">About</p>
-      <h2>Our Mission</h2>
-      <p class="lead">{{ site.mission }}</p>
-      <p>{{ site.description }}</p>
+    <div class="intro-split">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow">About</p>
+        <h2>Our Mission</h2>
+        <p class="lead">{{ site.description }}</p>
+      </div>
+      <figure class="intro-figure" data-reveal>
+        <img
+          src="/assets/images/mechanical-turk.jpg"
+          alt="A hand-coloured engraving of the Mechanical Turk: a robed figure sits behind a chess cabinet, drawn cut open to show gears on one side and a man hidden on the other, playing chess by candlelight."
+          width="880"
+          height="801"
+          loading="lazy"
+        />
+        <figcaption>The Mechanical Turk, a chess-playing machine of 1770 with a human player hidden inside, as Joseph Racknitz drew it in 1789.</figcaption>
+      </figure>
     </div>
   </div>
 </section>

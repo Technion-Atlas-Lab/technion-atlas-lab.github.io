@@ -3,7 +3,7 @@
     {
       "title": "Lab Director",
       "people": [
-        { "id": "avi-mendelson", "name": "Prof. Avi Mendelson", "role": "Lab Director", "photo": null }
+        { "id": "avi-mendelson", "name": "Prof. Avi Mendelson", "role": "Lab Director", "photo": "/assets/images/people/avi-mendelson.jpg", "email": "avi.mendelson@technion.ac.il" }
       ]
     },
     {

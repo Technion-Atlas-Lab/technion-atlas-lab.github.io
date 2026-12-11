@@ -10,12 +10,12 @@ The terms are capitalized here, and in the code, the README and the build's mess
 - **Sentences** are ordinary English: a word is capitalized only at the start of a sentence, and only ATLAS keeps its capitals in the middle of one, even before "lab" ("the ATLAS lab", "contact the listed project supervisor").
 - **Buttons** are in title case, as headings are ("Explore Our Research", "All Publications", "Join the Lab").
 - **Labels**, such as the line above a page's title or a link, are capitalized only at the start ("Research area", "Meet our alumni", "Project supervisor:"). A Member's role under their name, and an Alumnus's position, are capitalized as a job title is ("PhD Student", "Lab Director").
-- **Names** keep their capitals: people, the Technion and its Faculty of Computer Science.
+- **Names** keep their capitals: people, the Technion and its Taub Faculty of Computer Science.
 
 ### The lab
 
 **ATLAS Lab**:
-Prof. Avi Mendelson's research group in the Technion's Faculty of Computer Science, focused on AI agent cybersecurity. Full name: ATLAS Research Laboratory, where ATLAS stands for AI Trust, Learning, Architecture, and Security.
+Prof. Avi Mendelson's research group in the Technion's Taub Faculty of Computer Science, focused on the security, trustworthiness and architecture of AI systems, from language models to the agents built on them. Full name: ATLAS Research Laboratory, where ATLAS stands for AI Trust, Learning, Architecture, and Security.
 _Avoid_: the group, ATLAS AI Lab
 
 **PI**:

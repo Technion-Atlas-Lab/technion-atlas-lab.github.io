@@ -4,8 +4,8 @@
     "ATLAS Research Laboratory",
     "AI Trust, Learning, Architecture, and Security"
   ],
-  "mission": "We research how to make AI agents secure and trustworthy.",
-  "description": "The ATLAS lab is Prof. Avi Mendelson's research group in the Faculty of Computer Science at the Technion, working on the security of AI agents.",
+  "mission": "We study how AI systems, from large language models to the agents built on them, can be made secure and trustworthy. We probe them the way an attacker would, to find their weaknesses before adversaries do.",
+  "description": "We are the ATLAS lab at the Technion's Taub Faculty of Computer Science. Our research spans technical security challenges and broader questions of AI safety: how AI systems learn, how they are built, how they can be attacked, and when they can be trusted.",
   "url": "https://technion-atlas-lab.github.io",
   "logo": "/assets/images/logo.svg",
   "menu": [
@@ -19,14 +19,17 @@
     { "label": "Contact", "url": "/contact/" }
   ],
   "mailbox": "atlaslab.at.technion@gmail.com",
-  "address": [
-    "Taub Building (Computer Science), Room 000",
-    "Technion City, Haifa 3200003, Israel"
+  "social": [
+    { "label": "LinkedIn", "url": "https://www.linkedin.com/company/atlas-lab-technion/" }
   ],
-  "map": "https://www.google.com/maps/search/?api=1&query=Taub+Building+Technion",
+  "address": [
+    "Taub Building, Room 643",
+    "Technion, Haifa 3200003, Israel"
+  ],
+  "map": "https://www.google.com/maps/search/?api=1&query=32.77769,35.02152",
   "affiliations": [
     { "name": "Technion – Israel Institute of Technology", "url": "https://www.technion.ac.il/" },
-    { "name": "Faculty of Computer Science", "url": "https://www.cs.technion.ac.il/" }
+    { "name": "Taub Faculty of Computer Science", "url": "https://www.cs.technion.ac.il/" }
   ],
   "accessibilityStatement": "https://www.technion.ac.il/en/accessibility-statement/",
   "privacyPolicy": "https://www.technion.ac.il/en/privacy-policy/"
