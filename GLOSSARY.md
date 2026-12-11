@@ -8,7 +8,8 @@ The terms are capitalized here, and in the code, the README and the build's mess
 
 - **Headings** are in title case: every word capitalized except short ones such as "with", "of" and "and" ("Lab Members", "Collaborating with", "Our Mission"). The site's name, "ATLAS Lab", is a heading wherever it stands alone: the home banner, the top bar, the footer and the browser tab. The menu, and a link that names a page ("← Lab Members"), read like the heading of the page they open.
 - **Sentences** are ordinary English: a word is capitalized only at the start of a sentence, and only ATLAS keeps its capitals in the middle of one, even before "lab" ("the ATLAS lab", "contact the listed project supervisor").
-- **Labels**, such as the line above a page's title, a button or a link, are capitalized only at the start ("Research area", "All publications", "Project supervisor:"). A Member's role under their name, and an Alumnus's position, are capitalized as a job title is ("PhD Student", "Lab Director").
+- **Buttons** are in title case, as headings are ("Explore Our Research", "All Publications", "Join the Lab").
+- **Labels**, such as the line above a page's title or a link, are capitalized only at the start ("Research area", "Meet our alumni", "Project supervisor:"). A Member's role under their name, and an Alumnus's position, are capitalized as a job title is ("PhD Student", "Lab Director").
 - **Names** keep their capitals: people, the Technion and its Faculty of Computer Science.
 
 ### The lab
