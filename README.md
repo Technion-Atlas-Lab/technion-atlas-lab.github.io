@@ -149,16 +149,17 @@ file's order.
 ```
 
 - `date`, `type`, `title` and `summary` are required. `date` is written year-month-day and shown
-  as "14 March 2026". `type` is one of `talk`, `press`, `award` or `visit`, shown as the item's
-  label.
+  as "14 March 2026". When the day is not known, write the month alone, year-month: `"2025-10"`
+  is shown as "October 2025", after the items dated by day in that month. `type` is one of
+  `talk`, `press`, `award` or `visit`, shown as the item's label.
 - `link` is optional: a full link to the recording, the article or the event. The item's title
   leads there.
 - `publication` is optional: the title of a Publication in
   [`publications.json`](src/_data/publications.json), copied from there (capitals and spacing
   may differ). The item then shows "The paper:" with that Publication's title, venue and year.
 - The build stops with a message naming the News item and the problem when a required field is
-  empty, the type is not one of the four, the date is not a day written year-month-day, or no
-  Publication has the `publication` title.
+  empty, the type is not one of the four, the date is not a real day written year-month-day or a
+  real month written year-month, or no Publication has the `publication` title.
 
 ### Adding a Student Project
 
@@ -275,8 +276,8 @@ Install [Node.js](https://nodejs.org/) 22.12 or newer, then:
   listed, Preprints first and newest year first, that the search narrows the list, and that each
   row links to its Research Areas. Research shows each Research Area a Publication lists, and
   each area's page lists exactly the Publications that list it, read from the data. On News, it
-  checks that every News item is listed newest first, its title leads to its link, and it
-  names its related Publication. It
+  checks that every News item is listed newest first, shows its date in words, as a day or a
+  month, its title leads to its link, and it names its related Publication. It
   follows "Meet our alumni" from Lab Members and checks that it reaches Alumni, showing
   everyone in `alumni.json`. On each page whose settings name a `bannerPhoto`, and on each
   Research Area's page, whose banner shows the area's image, it checks that

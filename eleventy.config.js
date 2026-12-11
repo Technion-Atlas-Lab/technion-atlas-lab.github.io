@@ -279,14 +279,15 @@ function publicationByTitle(publications, title) {
 }
 
 // What is wrong with a News item's date, or null when it is a real day
-// written year-month-day, the form the News page sorts by.
+// written year-month-day, or a real month written year-month for a News item
+// whose day is not known: the forms the News page sorts by.
 function dateProblem(date) {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(String(date))) {
-    return `has the date ${JSON.stringify(date)}; a date is written year-month-day, such as "2026-03-14".`;
+  if (!/^\d{4}-\d{2}(-\d{2})?$/.test(String(date))) {
+    return `has the date ${JSON.stringify(date)}; a date is written year-month-day, such as "2026-03-14", or year-month when the day is not known, such as "2026-03".`;
   }
-  const day = new Date(`${date}T00:00:00Z`);
+  const day = new Date(`${date.length === 7 ? `${date}-01` : date}T00:00:00Z`);
   if (Number.isNaN(day.getTime()) || !day.toISOString().startsWith(date)) {
-    return `has the date "${date}", which is not a day of the calendar.`;
+    return `has the date "${date}", which is not a ${date.length === 7 ? 'month' : 'day'} of the calendar.`;
   }
   return null;
 }
@@ -469,11 +470,18 @@ export default function (eleventyConfig) {
     ].filter(Boolean),
   );
 
-  // "2026-03-14" → "14 March 2026". Read as UTC, so the day shown is the day
-  // written, wherever the build runs.
-  eleventyConfig.addFilter('readableDate', (date) =>
-    new Date(`${date}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }),
-  );
+  // "2026-03-14" → "14 March 2026", and a month alone, "2025-10" → "October
+  // 2025". Read as UTC, so the day shown is the day written, wherever the
+  // build runs.
+  eleventyConfig.addFilter('readableDate', (date) => {
+    const monthOnly = date.length === 7;
+    return new Date(`${monthOnly ? `${date}-01` : date}T00:00:00Z`).toLocaleDateString('en-GB', {
+      ...(monthOnly ? {} : { day: 'numeric' }),
+      month: 'long',
+      year: 'numeric',
+      timeZone: 'UTC',
+    });
+  });
 
   // A Student Project names its Project Supervisors by their Member ids; the
   // page needs the Members themselves, for their names. The content checks

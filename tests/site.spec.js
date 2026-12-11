@@ -250,8 +250,16 @@ test('"Meet our alumni" on Lab Members leads to the Alumni page, which shows eve
   }
 });
 
+// A News item's date as the News page writes it: "2026-03-14" is "14 March
+// 2026", and "2025-10", a News item dated by month only, is "October 2025".
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const dateInWords = (date) => {
+  const [year, month, day] = date.split('-');
+  return [day && Number(day), MONTHS[Number(month) - 1], year].filter(Boolean).join(' ');
+};
+
 // The News page, read against the data: it holds for any content.
-test('the News page lists every News item newest first, each with its link and its related Publication', async ({ page }) => {
+test('the News page lists every News item newest first, each with its date, its link and its related Publication', async ({ page }) => {
   const news = JSON.parse(readFileSync('src/_data/news.json', 'utf8'));
   const publications = JSON.parse(readFileSync('src/_data/publications.json', 'utf8'));
   const allPublications = [...publications.preprints, ...publications.published];
@@ -271,6 +279,9 @@ test('the News page lists every News item newest first, each with its link and i
   for (const [place, index] of order.entries()) {
     const item = news[index];
     const shown = items.nth(place);
+    const time = shown.locator('time');
+    await expect(time, `"${item.title}" keeps its date as written`).toHaveAttribute('datetime', item.date);
+    await expect(time, `"${item.title}" shows its date in words`).toHaveText(dateInWords(item.date));
     if (item.link) await expect(shown.getByRole('heading').getByRole('link')).toHaveAttribute('href', item.link);
     // The related Publication is found by its title whatever its case or
     // spacing, and named as it is in publications.json, with its venue.

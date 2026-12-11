@@ -14,8 +14,10 @@ bannerPhoto: /assets/images/banners/conference-audience.jpg
 <section class="section">
   <div class="wrap measure-wide">
     <ul class="news-list">
-      {#- Dates are year-month-day, so they sort as text. The sort is stable:
-          News items of one day keep the order they have in the file. #}
+      {#- Dates are year-month-day, or year-month when the day is not known,
+          so they sort as text: a month alone comes after the days of that
+          month. The sort is stable: News items of one day keep the order
+          they have in the file. #}
       {%- for item in news | sort(true, false, "date") %}
       <li class="news-item" data-reveal>
         <p class="news-item__meta">
