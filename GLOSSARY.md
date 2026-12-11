@@ -73,7 +73,7 @@ The photo an inner page may show behind its title, darkened under a navy overlay
 _Avoid_: hero image, header image
 
 **Photo rights**:
-The record, in `docs/photo-rights/`, of where each banner photo came from and the licence that lets the site show it.
+The record, in `docs/photo-rights/`, of where each Banner photo came from and the license that lets the site show it.
 _Avoid_: credits, attributions
 
 **Agent network**:

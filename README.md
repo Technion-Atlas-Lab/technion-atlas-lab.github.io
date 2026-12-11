@@ -55,7 +55,7 @@ person or item, and what to fix. Nothing is published until a later push fixes i
 | The page-not-found page | [`src/404.njk`](src/404.njk) |
 | An inner page's banner: its eyebrow, title, intro and photo | The `eyebrow`, `title`, `intro` and `bannerPhoto` at the top of that page's file in [`src/`](src/) (see [Adding a banner photo](#adding-a-banner-photo)). An intro ends without a full stop |
 | A banner photo | A file in [`src/assets/images/banners/`](src/assets/images/banners/), named in the page's `bannerPhoto` (see [Adding a banner photo](#adding-a-banner-photo)) |
-| A banner photo's source and licence | Its row in [`docs/photo-rights/README.md`](docs/photo-rights/README.md), the photo rights (see [Adding a banner photo](#adding-a-banner-photo)) |
+| A banner photo's source and license | Its row in the Photo rights, [`docs/photo-rights/README.md`](docs/photo-rights/README.md) (see [Adding a banner photo](#adding-a-banner-photo)) |
 | How a page is described to search engines and in shared links | The `description` at the top of that page's file in [`src/`](src/); a page without one uses `description` in `site.json` |
 | What the feedback forms ask | [`.github/ISSUE_TEMPLATE/report-a-problem.yml`](.github/ISSUE_TEMPLATE/report-a-problem.yml), [`.github/ISSUE_TEMPLATE/suggest-an-idea.yml`](.github/ISSUE_TEMPLATE/suggest-an-idea.yml) |
 | The header or the footer. The footer's Explore list is the menu, then Alumni | [`src/_includes/partials/header.njk`](src/_includes/partials/header.njk), [`src/_includes/partials/footer.njk`](src/_includes/partials/footer.njk) |
@@ -235,16 +235,16 @@ An inner page's banner shows a dot grid, or a photo named in the settings at the
 page's file in [`src/`](src/):
 
 ```yaml
-bannerPhoto: /assets/images/banners/taub-building.jpg
+bannerPhoto: /assets/images/banners/technion-gate-bridge.jpg
 ```
 
 - Commit the photo to [`src/assets/images/banners/`](src/assets/images/banners/). A wide
   landscape photo of about 1920 × 800 pixels works best: the banner crops it to fit each screen
   and always shows its middle. The site publishes the file unchanged, so remove its location
   first (most phones record where a photo was taken).
-- Use a photo the lab took, or one whose licence allows it on a public website with no credit
-  (public domain, CC0, or the Unsplash or Pexels licence). Record where it came from and its
-  licence in the photo rights, [`docs/photo-rights/README.md`](docs/photo-rights/README.md), in
+- Use a photo the lab took, or one whose license allows it on a public website with no credit
+  (public domain, CC0, or the Unsplash or Pexels license). Record where it came from and its
+  license in the Photo rights, [`docs/photo-rights/README.md`](docs/photo-rights/README.md), in
   the same commit.
 - A photo showing people goes in only once everyone in it has agreed: the repository is public,
   and it keeps every file it has ever held.
