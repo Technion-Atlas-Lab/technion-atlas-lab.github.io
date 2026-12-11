@@ -246,8 +246,6 @@ bannerPhoto: /assets/images/banners/technion-gate-bridge.jpg
   (public domain, CC0, or the Unsplash or Pexels license). Record where it came from and its
   license in the Photo rights, [`docs/photo-rights/README.md`](docs/photo-rights/README.md), in
   the same commit.
-- A photo showing people goes in only once everyone in it has agreed: the repository is public,
-  and it keeps every file it has ever held.
 - The photo shows darkened under a navy overlay, so the page's title stays readable over any
   photo. On a wide screen it scrolls more slowly than the page.
 - The build stops if the file is missing. Remove `bannerPhoto` to go back to the dot grid alone.
