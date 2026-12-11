@@ -74,7 +74,7 @@ test.describe('the menu on a phone', () => {
   });
 });
 
-test("the header's logo is drawn on a see-through ground, so it can sit on any colour", async ({ page }) => {
+test("the header's logo is drawn on a transparent ground", async ({ page }) => {
   await page.goto('/');
   // decode() fails unless the browser can draw the file, as it can't when
   // the server sends it with the wrong type.

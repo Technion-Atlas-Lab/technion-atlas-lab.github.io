@@ -60,8 +60,8 @@ person or item, and what to fix. Nothing is published until a later push fixes i
 | The header or the footer. The footer's Explore list is the menu, then Alumni | [`src/_includes/partials/header.njk`](src/_includes/partials/header.njk), [`src/_includes/partials/footer.njk`](src/_includes/partials/footer.njk) |
 | The colours, fonts and layout | [`src/assets/css/styles.css`](src/assets/css/styles.css) (every colour is in `:root` at the top) |
 | The menu button, the sticky header, reveal-on-scroll, the banner photos' parallax, the Publications search or how links to other sites open | [`src/assets/js/main.js`](src/assets/js/main.js) |
-| The logo | [`src/assets/images/logo.svg`](src/assets/images/logo.svg), a vector drawing on a see-through ground |
-| The browser-tab icon | [`src/assets/images/favicon.png`](src/assets/images/favicon.png), a 180 × 180 copy of the logo on white: iOS puts a see-through icon on black, which would hide the black lettering |
+| The logo | [`src/assets/images/logo.svg`](src/assets/images/logo.svg), a vector drawing on a transparent ground. A new logo also needs its width and height set in [`src/_includes/partials/header.njk`](src/_includes/partials/header.njk), and the browser-tab icon redrawn from it |
+| The browser-tab icon | [`src/assets/images/favicon.png`](src/assets/images/favicon.png), a 180 × 180 copy of the logo on white: iOS puts a transparent icon on black, which would hide the black lettering |
 
 ### Adding a Publication
 
