@@ -16,7 +16,7 @@ description: ATLAS Lab's Preprints and published Publications, each with a link 
   <h2 class="pub-section__title">{{ heading }}</h2>
   <ul class="pub-list">
     {%- for publication in publications[list] | newestFirst %}
-    {{ publicationRow(publication) }}
+    {{ publicationRow(publication, research.areas) }}
     {%- endfor %}
   </ul>
 </div>

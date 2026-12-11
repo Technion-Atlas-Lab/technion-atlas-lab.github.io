@@ -128,6 +128,9 @@ p {
 .section {
   padding-block: var(--section-y);
 }
+.section--paper {
+  background: var(--paper-2);
+}
 .eyebrow {
   font-family: var(--font-body);
   font-weight: 600;
@@ -238,6 +241,15 @@ main:focus {
 .btn--accent:hover {
   background: var(--violet-bright);
   color: var(--navy-900);
+}
+/* For light grounds: a hairline that takes the accent on hover. */
+.btn--outline {
+  border-color: var(--line);
+  color: var(--navy);
+}
+.btn--outline:hover {
+  border-color: var(--violet-deep);
+  color: var(--violet-deep);
 }
 .btn-row {
   display: flex;
@@ -736,6 +748,160 @@ a.partner__tile:hover {
 .pub-empty {
   color: var(--muted);
 }
+/* A row's Research Areas: small pills, apart from its DOI, arXiv and PDF links. */
+.pub__areas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.6rem 0 0;
+}
+.pub__areas a {
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.3;
+  padding: 0.2rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--paper-2);
+  color: var(--violet-deep);
+  text-decoration: none;
+}
+.pub__areas a:hover {
+  border-color: var(--violet-deep);
+}
+
+/* ---------- Research ---------- */
+.grid {
+  display: grid;
+  gap: clamp(1.25rem, 3vw, 2rem);
+}
+.grid--3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+.card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+}
+/* A Research Area's card. Its title's link covers the whole card (below), so
+   the card leads to the area's page wherever it is clicked. */
+.area-card {
+  position: relative;
+  transition: box-shadow 0.35s var(--ease-out);
+}
+.area-card__media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: linear-gradient(150deg, var(--navy-700), var(--navy-900));
+}
+.area-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s var(--ease-out);
+}
+/* Adesnik's dot grid over the image. */
+.area-card__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(var(--dot) 1.1px, transparent 1.3px);
+  background-size: 18px 18px;
+  opacity: 0.5;
+}
+/* Only the image moves: the card itself carries reveal-on-scroll, whose
+   transform would override Adesnik's hover lift. */
+.area-card:hover {
+  box-shadow: var(--shadow-lift);
+}
+.area-card:hover .area-card__media img {
+  transform: scale(1.045);
+}
+.area-card__body {
+  padding: 1.5rem 1.5rem 1.75rem;
+}
+.area-card__body h3 {
+  font-size: 1.4rem;
+  margin-bottom: 0.5rem;
+}
+.area-card__link {
+  color: inherit;
+  text-decoration: none;
+}
+.area-card__link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.area-card:hover .area-card__link {
+  color: var(--navy);
+  text-decoration: underline;
+  text-decoration-color: var(--violet);
+}
+.area-card__body p {
+  color: var(--muted);
+  margin: 0;
+  font-size: 0.98rem;
+}
+
+/* A Research Area's page: a breadcrumb, then its Publications, numbered. */
+.breadcrumb {
+  margin: 0 0 2rem;
+  font-size: 0.95rem;
+}
+.breadcrumb a {
+  color: var(--muted);
+  text-decoration: none;
+}
+.breadcrumb a:hover {
+  color: var(--violet-deep);
+}
+.pub-detail-list {
+  list-style: none;
+  margin: 2rem 0 3rem;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+.pub-detail {
+  display: grid;
+  grid-template-columns: 4.5rem 1fr;
+  gap: 1.25rem;
+  padding: 2rem 0;
+  border-top: 1px solid var(--line);
+}
+.pub-detail__num {
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  line-height: 1;
+  color: var(--violet-deep);
+}
+/* min-width: 0 lets a long title wrap inside its column instead of widening the page. */
+.pub-detail__body {
+  min-width: 0;
+}
+.pub-detail__title {
+  font-size: clamp(1.15rem, 1rem + 0.5vw, 1.4rem);
+  line-height: 1.3;
+  margin: 0 0 0.45rem;
+}
+.pub-detail__title a {
+  color: inherit;
+  text-decoration: none;
+}
+.pub-detail__title a:hover {
+  color: var(--violet-deep);
+}
+.pub-detail__meta {
+  margin: 0 0 0.9rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
 
 /* ---------- News ---------- */
 /* Adesnik's Media page: rows between hairlines, the type label in place of
@@ -955,6 +1121,9 @@ a.partner__tile:hover {
 
 /* ---------- Responsive ---------- */
 @media (max-width: 860px) {
+  .grid--3 {
+    grid-template-columns: 1fr;
+  }
   .site-footer__grid {
     grid-template-columns: 1fr;
     gap: 2rem;
@@ -1034,6 +1203,13 @@ a.partner__tile:hover {
   }
   .people-grid--lead .person__media {
     width: 100%;
+  }
+}
+
+@media (max-width: 640px) {
+  .pub-detail {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
   }
 }
 

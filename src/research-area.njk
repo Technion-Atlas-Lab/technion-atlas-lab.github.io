@@ -1,0 +1,45 @@
+---js
+// One page per Research Area that at least one Publication lists, at
+// /research/<id>/. Front matter in JavaScript, as only a function can pick
+// those areas (withPublications, in eleventy.config.js) before the pages are
+// made, so an area no Publication lists gets no page.
+const layout = "layouts/page.njk";
+const pagination = {
+  data: "research.areas",
+  size: 1,
+  alias: "area",
+  before(areas, data) {
+    return this.withPublications(areas, data.publications);
+  },
+};
+const permalink = (data) => `/research/${data.area.id}/`;
+const eyebrow = "Research Area";
+const eleventyComputed = {
+  title: (data) => data.area.title,
+  intro: (data) => data.area.summary,
+  description: (data) => data.area.summary,
+};
+---
+{%- from "components/cards.njk" import publicationDetail %}
+{#- Adesnik's research-theme page: a breadcrumb back to Research, then every
+    Publication that lists the area, numbered. The banner shows the summary. #}
+<section class="section">
+  <div class="wrap measure-wide">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/research/">← All Research Areas</a></nav>
+
+    <div class="section-head">
+      <h2>Publications</h2>
+    </div>
+
+    <ol class="pub-detail-list">
+      {%- for publication in area.publications %}
+      {{ publicationDetail(publication, loop.index) }}
+      {%- endfor %}
+    </ol>
+
+    <div class="btn-row">
+      <a class="btn btn--accent" href="/publications/">All Publications</a>
+      <a class="btn btn--outline" href="/research/">Other Research Areas</a>
+    </div>
+  </div>
+</section>

@@ -5,7 +5,8 @@
       "authors": "Member Name Two, Member Name One, Collaborator Name One",
       "venue": "Example Preprint Server",
       "year": 2026,
-      "arxiv": "2601.99901"
+      "arxiv": "2601.99901",
+      "researchAreas": ["research-area-one"]
     }
   ],
   "published": [
@@ -16,13 +17,15 @@
       "year": 2025,
       "doi": "10.5555/example-publication-two",
       "arxiv": "2502.99902",
-      "pdf": "https://example.org/pdf/example-publication-two"
+      "pdf": "https://example.org/pdf/example-publication-two",
+      "researchAreas": ["research-area-one", "research-area-two"]
     },
     {
       "title": "Example publication three: a placeholder title for an older Publication",
       "authors": "Member Name Four, Member Name Two",
       "venue": "Example Journal of Placeholder Research",
-      "year": 2023
+      "year": 2023,
+      "researchAreas": ["research-area-three"]
     },
     {
       "title": "Example publication four: a placeholder title",
@@ -30,7 +33,8 @@
       "venue": "Example Symposium on Placeholder Systems",
       "year": 2025,
       "doi": "10.5555/example-publication-four",
-      "pdf": "https://example.org/pdf/example-publication-four"
+      "pdf": "https://example.org/pdf/example-publication-four",
+      "researchAreas": ["research-area-two"]
     },
     {
       "title": "Example publication five: a placeholder title",
@@ -42,13 +46,15 @@
       "title": "Example publication six: a placeholder title",
       "authors": "Member Name Seven, Member Name Three, Collaborator Name Two",
       "venue": "Example Conference on Placeholder Topics",
-      "year": 2024
+      "year": 2024,
+      "researchAreas": ["research-area-one", "research-area-three"]
     },
     {
       "title": "Example publication seven: a placeholder title",
       "authors": "Member Name Three, Alumnus Name One, Collaborator Name Two",
       "venue": "Example Conference on Placeholder Security",
-      "year": 2026
+      "year": 2026,
+      "researchAreas": ["research-area-two"]
     }
   ]
 }

@@ -131,6 +131,62 @@ test.describe('the Publications page', () => {
   });
 });
 
+// The Research Areas, read against the data: an area is on the site only
+// while a Publication lists it, and its page lists exactly those Publications.
+test.describe('the Research Areas', () => {
+  const { areas } = JSON.parse(readFileSync('src/_data/research.json', 'utf8'));
+  const publications = JSON.parse(readFileSync('src/_data/publications.json', 'utf8'));
+  const all = [...publications.preprints, ...publications.published];
+  const listing = (area) => all.filter((publication) => (publication.researchAreas ?? []).includes(area.id));
+  const squash = (text) => text.replace(/\s+/g, ' ').trim();
+
+  test('each Research Area page lists exactly the Publications that list that area', async ({ page }) => {
+    for (const area of areas) {
+      const response = await page.goto(`/research/${area.id}/`);
+      if (!listing(area).length) {
+        expect(response.status(), `${area.id}, which no Publication lists, has no page`).toBe(404);
+        continue;
+      }
+      expect(response.status(), `${area.id} has a page`).toBe(200);
+      const titles = await page.getByRole('main').getByRole('heading', { level: 3 }).allInnerTexts();
+      expect(titles.map(squash).sort(), `the Publications on ${area.id}`).toEqual(listing(area).map((publication) => squash(publication.title)).sort());
+    }
+  });
+
+  test('a Publication with two Research Areas appears on both areas\' pages', async ({ page }) => {
+    const twoAreas = all.find((publication) => publication.researchAreas?.length >= 2);
+    test.skip(!twoAreas, 'no Publication lists two Research Areas');
+    for (const id of twoAreas.researchAreas) {
+      await page.goto(`/research/${id}/`);
+      await expect(page.getByRole('main').getByRole('heading', { level: 3, name: squash(twoAreas.title) })).toBeVisible();
+    }
+  });
+
+  test('Research shows a card for each Research Area a Publication lists, leading to its page', async ({ page }) => {
+    await page.goto('/research/');
+    const cards = page.getByRole('main').getByRole('heading', { level: 3 });
+    const shown = areas.filter((area) => listing(area).length);
+    expect((await cards.allInnerTexts()).map(squash), 'the cards, in the order of research.json').toEqual(shown.map((area) => squash(area.title)));
+
+    await page.getByRole('main').getByRole('link', { name: squash(shown[0].title), exact: true }).click();
+    await expect(page).toHaveURL(`/research/${shown[0].id}/`);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(squash(shown[0].title));
+  });
+
+  test('each Publication row links to its Research Areas\' pages', async ({ page }) => {
+    await page.goto('/publications/');
+    for (const publication of all) {
+      const row = page.getByRole('main').getByRole('listitem').filter({ hasText: squash(publication.title) });
+      const expected = areas.filter((area) => publication.researchAreas?.includes(area.id));
+      for (const area of expected) {
+        await expect(row.getByRole('link', { name: squash(area.title), exact: true }), `"${publication.title}" links to ${area.id}`).toHaveAttribute('href', `/research/${area.id}/`);
+      }
+      const areaLinks = row.locator('a[href^="/research/"]');
+      await expect(areaLinks, `"${publication.title}" links to its Research Areas only`).toHaveCount(expected.length);
+    }
+  });
+});
+
 test('"Meet our alumni" on Lab Members leads to the Alumni page, which shows every Alumnus', async ({ page }) => {
   const { people } = JSON.parse(readFileSync('src/_data/alumni.json', 'utf8'));
 

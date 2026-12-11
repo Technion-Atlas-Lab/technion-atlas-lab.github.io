@@ -14,20 +14,36 @@
   {%- endif -%}
 {%- endmacro -%}
 
-{#- A row on the Publications page. Its title leads to the first of its DOI,
-    arXiv page and PDF, as its small links do, so the Publication is one click
-    away. data-search holds what the search box matches. -#}
-{%- macro publicationRow(publication) -%}
+{#- A Publication's title, leading to the first of its DOI, arXiv page and
+    PDF, and those small links below it, so the Publication is one click away. -#}
+{%- macro publicationTitle(publication) -%}
 {%- set links = publication | publicationLinks -%}
-{%- set link = links[0].url if links.length -%}
+{%- if links.length %}<a href="{{ links[0].url }}">{{ publication.title }}</a>{% else %}{{ publication.title }}{% endif -%}
+{%- endmacro -%}
+
+{%- macro publicationLinksLine(publication) -%}
+{%- set links = publication | publicationLinks -%}
+{%- if links.length %}
+<p class="pub__links">
+  {%- for link in links %}<a href="{{ link.url }}">{{ link.label }}</a>{% endfor -%}
+</p>
+{%- endif %}
+{%- endmacro -%}
+
+{#- A row on the Publications page, with its Research Areas as links to their
+    pages, in the order of research.json. `areas` is that list. data-search
+    holds what the search box matches. -#}
+{%- macro publicationRow(publication, areas) -%}
 <li class="pub" data-search="{{ [publication.title, publication.authors, publication.venue, publication.year] | join(' ') | lower }}">
   <span class="pub__year">{{ publication.year }}</span>
   <div class="pub__body">
-    <p class="pub__title">{% if link %}<a href="{{ link }}">{{ publication.title }}</a>{% else %}{{ publication.title }}{% endif %}</p>
+    <p class="pub__title">{{ publicationTitle(publication) }}</p>
     <p class="pub__meta">{{ publication.authors }} · <span class="pub__venue">{{ publication.venue }}</span></p>
-    {%- if link %}
-    <p class="pub__links">
-      {%- for item in links %}<a href="{{ item.url }}">{{ item.label }}</a>{% endfor -%}
+    {{- publicationLinksLine(publication) }}
+    {%- if publication.researchAreas and publication.researchAreas.length %}
+    <p class="pub__areas">
+      <span class="visually-hidden">Research Areas:</span>
+      {%- for area in areas %}{% if area.id in publication.researchAreas %}<a href="/research/{{ area.id }}/">{{ area.title }}</a>{% endif %}{% endfor -%}
     </p>
     {%- endif %}
   </div>
@@ -39,6 +55,33 @@
 {%- macro publicationCitation(publication) -%}
 {%- set links = publication | publicationLinks -%}
 {%- if links.length %}<a href="{{ links[0].url }}"><cite>{{ publication.title }}</cite></a>{% else %}<cite>{{ publication.title }}</cite>{% endif %} — {{ publication.venue }}, {{ publication.year }}
+{%- endmacro -%}
+
+{#- A Publication on a Research Area page, in Adesnik's numbered style: 01,
+    02... The number is decoration; the list itself gives the order. -#}
+{%- macro publicationDetail(publication, number) -%}
+<li class="pub-detail" data-reveal>
+  <span class="pub-detail__num" aria-hidden="true">{{ ("0" ~ number).slice(-2) }}</span>
+  <div class="pub-detail__body">
+    <h3 class="pub-detail__title">{{ publicationTitle(publication) }}</h3>
+    <p class="pub-detail__meta">{{ publication.authors }} · <span class="pub__venue">{{ publication.venue }}</span> · {{ publication.year }}</p>
+    {{- publicationLinksLine(publication) }}
+  </div>
+</li>
+{%- endmacro -%}
+
+{#- A Research Area's card on the Research page. The whole card leads to the
+    area's page; its image is decoration, as the title says what it shows. -#}
+{%- macro researchAreaCard(area) -%}
+<article class="card area-card" data-reveal>
+  <div class="area-card__media">
+    <img src="{{ area.image }}" alt="" loading="lazy" />
+  </div>
+  <div class="area-card__body">
+    <h3><a class="area-card__link" href="/research/{{ area.id }}/">{{ area.title }}</a></h3>
+    <p>{{ area.summary }}</p>
+  </div>
+</article>
 {%- endmacro -%}
 
 {#- A Member's card on Lab Members. Its id is the Member's identifier, so a

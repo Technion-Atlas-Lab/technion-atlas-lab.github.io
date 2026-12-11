@@ -9,6 +9,7 @@
   "url": "https://technion-atlas-lab.github.io",
   "logo": "/assets/images/logo.avif",
   "menu": [
+    { "label": "Research", "url": "/research/" },
     { "label": "Lab Members", "url": "/lab-members/" },
     { "label": "Publications", "url": "/publications/" },
     { "label": "News", "url": "/news/" },

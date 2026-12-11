@@ -33,8 +33,14 @@ person or item, and what to fix. Nothing is published until a later push fixes i
 | A Partner's logo | Commit it to [`src/assets/images/partners/`](src/assets/images/partners/) and set the Partner's `logo` to `/assets/images/partners/<file>`. A wide logo on a transparent or white ground shows best; it is drawn up to 52 px tall |
 | Collaborating with: the banner's eyebrow, title and intro | [`src/collaborating-with.njk`](src/collaborating-with.njk) |
 | The Publications: add, change or remove one (see [Adding a Publication](#adding-a-publication)) | [`src/_data/publications.json`](src/_data/publications.json) |
+| A Publication's Research Areas | Its `researchAreas` in [`src/_data/publications.json`](src/_data/publications.json) (see [Adding a Publication](#adding-a-publication)) |
+| The Research Areas: add, change or remove one, and the intro at the top of Research (see [Adding a Research Area](#adding-a-research-area)) | [`src/_data/research.json`](src/_data/research.json) |
+| A Research Area's card image | Commit it to [`src/assets/images/research/`](src/assets/images/research/) and set the area's `image` to `/assets/images/research/<file>` |
+| Research: the banner's eyebrow, title and intro, and the heading above the cards | [`src/research.njk`](src/research.njk) |
+| A Research Area's page: the banner's eyebrow, the breadcrumb, the heading and the buttons. Its title and summary come from `research.json` | [`src/research-area.njk`](src/research-area.njk) |
+| How a Research Area's card, or a Publication on an area's page, looks | `researchAreaCard` and `publicationDetail` in [`src/_includes/components/cards.njk`](src/_includes/components/cards.njk) |
 | Publications: the banner's eyebrow, title and intro, the section headings and the search box's wording | [`src/publications.njk`](src/publications.njk) |
-| How a Publication's row looks: its year, title, authors, venue and links | `publicationRow` in [`src/_includes/components/cards.njk`](src/_includes/components/cards.njk). The DOI, arXiv and PDF links themselves, which News's "The paper:" line uses too, are `publicationLinks` in [`eleventy.config.js`](eleventy.config.js) |
+| How a Publication's row looks: its year, title, authors, venue, links and Research Areas | `publicationRow` in [`src/_includes/components/cards.njk`](src/_includes/components/cards.njk). The DOI, arXiv and PDF links themselves, which News's "The paper:" line uses too, are `publicationLinks` in [`eleventy.config.js`](eleventy.config.js) |
 | The News items: add, change or remove one (see [Adding a News item](#adding-a-news-item)) | [`src/_data/news.json`](src/_data/news.json) |
 | News: the banner's eyebrow, title and intro, and how a News item looks | [`src/news.njk`](src/news.njk) |
 | The News types and the label each shows | `NEWS_TYPES` in [`eleventy.config.js`](eleventy.config.js) |
@@ -64,7 +70,8 @@ conference. Add a Publication to the top of its list:
   "year": 2026,
   "doi": "10.1234/example",
   "arxiv": "2601.01234",
-  "pdf": "https://example.org/the-paper.pdf"
+  "pdf": "https://example.org/the-paper.pdf",
+  "researchAreas": ["agent-security"]
 }
 ```
 
@@ -73,12 +80,44 @@ conference. Add a Publication to the top of its list:
 - `doi`, `arxiv` and `pdf` are optional: leave out any the Publication does not have. `doi` is
   the DOI alone, without `https://doi.org/`; `arxiv` is the arXiv identifier alone, such as
   `2601.01234`; `pdf` is a full link to the PDF.
+- `researchAreas` tags the Publication with its Research Areas: the `id` of each, from
+  [`src/_data/research.json`](src/_data/research.json). The Publication then appears on each
+  area's page, and its row on Publications links to them. Leave it out, or write `[]`, for a
+  Publication in no Research Area.
 - The page lists each list newest year first, so the place in the file matters only within a
   year: there, the file's order is kept. When a Preprint is published, move it from `preprints`
   to `published` and update its venue and year.
 - The build stops with a message naming the Publication and the problem when a required field is
-  empty or a year is not a number. When the file is not valid JSON, often for a missing comma
+  empty, a year is not a number, or `researchAreas` names a Research Area that is not in
+  `research.json`. When the file is not valid JSON, often for a missing comma
   between two Publications, the message gives the line to look at.
+
+### Adding a Research Area
+
+Research Areas live in [`src/_data/research.json`](src/_data/research.json): first `intro`, the
+paragraph at the top of the Research page, then the `areas`, in the order Research shows their
+cards.
+
+```json
+{
+  "id": "agent-security",
+  "title": "Agent security",
+  "summary": "Two or three sentences on the theme, shown on its card and at the top of its page.",
+  "image": "/assets/images/research/agent-security.jpg"
+}
+```
+
+- Every field is required.
+- `id`: lowercase letters, digits and hyphens, different for each area. The area's page is at
+  `/research/agent-security/`, and Publications list it by this id.
+- `image`: the picture on the area's card. A landscape picture of about 1200 × 750 pixels shows
+  best: the card crops it to fill a 16:10 frame. Commit it as it is to
+  [`src/assets/images/research/`](src/assets/images/research/).
+- **An area appears on its own once a Publication lists it** (see
+  [Adding a Publication](#adding-a-publication)). Until then it has no card and no page, so an
+  area is never shown empty.
+- The build stops with a message naming the area and the problem when a field is empty, an id is
+  repeated or malformed, or the image file is missing.
 
 ### Adding a News item
 
@@ -163,7 +202,9 @@ Install [Node.js](https://nodejs.org/) 22.12 or newer, then:
 - [`tests/site.spec.js`](tests/site.spec.js) opens every page in a browser at 390, 768, 1024 and
   1280 px: each loads with no errors and no sideways scroll, and the menu button opens and
   closes the menu on a phone. On Publications, it checks that every Publication in the data is
-  listed, Preprints first and newest year first, and that the search narrows the list. On
+  listed, Preprints first and newest year first, that the search narrows the list, and that each
+  row links to its Research Areas. Research shows a card for each Research Area a Publication
+  lists, and each area's page lists exactly the Publications that list it, read from the data. On
   News, it checks that every News item is listed newest first, its title leads to its link, and
   it names its related Publication. It
   follows "Meet our alumni" from Lab Members and checks that it reaches Alumni, showing
@@ -192,14 +233,15 @@ then the custom domain is set in Settings → Pages and `url` in `site.json` cha
 ```
 src/
   _data/            the content (edit these): site.json (the site settings), members.json,
-                    alumni.json, partners.json, publications.json, news.json
+                    alumni.json, partners.json, publications.json, news.json, research.json
   _includes/
     layouts/        base.njk (the page shell), page.njk (the inner-page banner)
     partials/       header.njk, footer.njk
     components/     cards.njk (the card macros)
   assets/           css/styles.css, js/main.js, images/ (images/people/: Members' and
-                    Alumni's photos; images/partners/: Partners' logos)
-  *.njk             one file per page
+                    Alumni's photos; images/partners/: Partners' logos; images/research/:
+                    the Research Areas' card images)
+  *.njk             one file per page; research-area.njk makes one page per Research Area
 eleventy.config.js  the Eleventy configuration and the content checks
 tests/              check-site.js, site.spec.js, serve.js (serves _site/ for the spec)
 ```

@@ -42,12 +42,14 @@ function partnerProblems() {
   });
 }
 
-// A content check like the one above, for the Publications.
+// A content check like the one above, for the Publications. `areaIds` are the
+// Research Areas' ids, or null when research.json could not be read, which
+// already has its own problem.
 const PUBLICATIONS = 'src/_data/publications.json';
 
 const blank = (value) => value === undefined || value === null || String(value).trim() === '';
 
-function publicationProblems() {
+function publicationProblems(areaIds) {
   let publications;
   try {
     publications = JSON.parse(readFileSync(PUBLICATIONS, 'utf8'));
@@ -77,9 +79,80 @@ function publicationProblems() {
       if (!blank(publication.year) && !Number.isInteger(publication.year)) {
         problems.push(`${PUBLICATIONS}: ${publicationName} has the year ${JSON.stringify(publication.year)}; a year is a number, such as 2025, written without quotes.`);
       }
+      problems.push(...researchAreaListProblems(publication.researchAreas, publicationName, areaIds));
     });
   }
   return problems;
+}
+
+// What is wrong with a Publication's list of Research Areas. An unknown id
+// would silently drop the Publication from the area it was meant for.
+function researchAreaListProblems(listed, publicationName, areaIds) {
+  if (listed === undefined) return [];
+  const example = 'It is a list of Research Area ids, such as "researchAreas": ["research-area-one"], or [] for none.';
+  if (!Array.isArray(listed)) {
+    return [`${PUBLICATIONS}: ${publicationName} has "researchAreas": ${JSON.stringify(listed)}. ${example}`];
+  }
+  const problems = [];
+  listed.forEach((id, index) => {
+    if (listed.indexOf(id) !== index) {
+      problems.push(`${PUBLICATIONS}: ${publicationName} lists the Research Area "${id}" twice.`);
+    } else if (areaIds && !areaIds.includes(id)) {
+      const known = areaIds.length ? `The Research Areas are: ${areaIds.join(', ')}.` : 'It has no Research Areas yet.';
+      problems.push(`${PUBLICATIONS}: ${publicationName} lists the Research Area "${id}", which is not in ${RESEARCH}. ${known}`);
+    }
+  });
+  return problems;
+}
+
+// A content check like those above, for the Research Areas. It returns the
+// areas' ids too, which the Publications' check needs.
+const RESEARCH = 'src/_data/research.json';
+const IMAGE_EXAMPLE = 'An image is written like /assets/images/research/name.jpg, for a file committed at src/assets/images/research/name.jpg.';
+
+function researchProblems() {
+  const { data, problem } = readData(RESEARCH);
+  if (problem) return { problems: [problem], areaIds: null };
+  const problems = [];
+  if (blank(data?.intro)) problems.push(`${RESEARCH} has an empty intro, the paragraph at the top of the Research page.`);
+  if (!Array.isArray(data?.areas)) {
+    problems.push(`${RESEARCH} must have an "areas" list of Research Areas, between [ and ].`);
+    return { problems, areaIds: null };
+  }
+  const areaIds = [];
+  data.areas.forEach((entry, index) => {
+    const area = entry ?? {};
+    const areaLabel = blank(area.title) ? `Research Area number ${index + 1} in the list` : `the Research Area "${area.title}"`;
+    for (const [field, use] of [
+      ['title', 'the heading of its card and page'],
+      ['summary', 'the text on its card and at the top of its page'],
+    ]) {
+      if (blank(area[field])) problems.push(`${RESEARCH}: ${areaLabel} has an empty ${field}, ${use}.`);
+    }
+
+    const id = blank(area.id) ? '' : String(area.id);
+    if (!id) {
+      problems.push(`${RESEARCH}: ${areaLabel} has an empty id. The id ends the address of its page, as in /research/research-area-one/, and Publications list it.`);
+    } else if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(id)) {
+      problems.push(`${RESEARCH}: ${areaLabel} has the id "${id}"; an id may use only lowercase letters, digits and single hyphens, such as "research-area-one".`);
+    } else if (areaIds.includes(id)) {
+      problems.push(`${RESEARCH}: ${areaLabel} has the id "${id}", which another Research Area has too; each needs its own.`);
+    } else {
+      areaIds.push(id);
+    }
+
+    // Only files under src/assets/ are published, at /assets/.
+    const image = blank(area.image) ? '' : String(area.image);
+    const file = join('src', image);
+    if (!image) {
+      problems.push(`${RESEARCH}: ${areaLabel} has an empty image, the picture on its card. ${IMAGE_EXAMPLE}`);
+    } else if (!image.startsWith('/assets/')) {
+      problems.push(`${RESEARCH}: ${areaLabel} names the image "${image}", which is not under /assets/. ${IMAGE_EXAMPLE}`);
+    } else if (!(existsSync(file) && statSync(file).isFile())) {
+      problems.push(`${RESEARCH}: ${areaLabel} names the image "${image}", but there is no file at ${file}. Add it there or correct the path.`);
+    }
+  });
+  return { problems, areaIds };
 }
 
 // Content checks like those above, for the Members and the Alumni.
@@ -257,7 +330,15 @@ export default function (eleventyConfig) {
   // prints the message without a stack trace (skipOriginalStack): the message
   // is the whole story for the Maintainer, and a trace would only bury it.
   eleventyConfig.on('eleventy.before', () => {
-    const problems = [...partnerProblems(), ...publicationProblems(), ...memberProblems(), ...alumniProblems(), ...newsProblems()];
+    const research = researchProblems();
+    const problems = [
+      ...partnerProblems(),
+      ...research.problems,
+      ...publicationProblems(research.areaIds),
+      ...memberProblems(),
+      ...alumniProblems(),
+      ...newsProblems(),
+    ];
     if (problems.length) {
       const error = new Error(`The content has ${problems.length} problem(s):\n- ${problems.join('\n- ')}`);
       error.skipOriginalStack = true;
@@ -267,7 +348,19 @@ export default function (eleventyConfig) {
 
   // Newest year first. The sort is stable, so Publications of the same year
   // keep the order they have in the file.
-  eleventyConfig.addFilter('newestFirst', (items) => [...items].sort((a, b) => b.year - a.year));
+  const newestFirst = (items) => [...items].sort((a, b) => b.year - a.year);
+  eleventyConfig.addFilter('newestFirst', newestFirst);
+
+  // The Research Areas the site shows: those at least one Publication lists,
+  // in the order of research.json, each with its Publications in the order of
+  // the Publications page. The Research page and the area pages both use it,
+  // so a card never leads to a page that was not built.
+  eleventyConfig.addFilter('withPublications', (areas, publications) => {
+    const ordered = [...newestFirst(publications.preprints), ...newestFirst(publications.published)];
+    return areas
+      .map((area) => ({ ...area, publications: ordered.filter((publication) => publication.researchAreas?.includes(area.id)) }))
+      .filter((area) => area.publications.length);
+  });
 
   // The content check has already stopped the build for a title that finds
   // no Publication.
