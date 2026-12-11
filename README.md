@@ -22,7 +22,7 @@ person or item, and what to fix. Nothing is published until a later push fixes i
 | The menu: which pages it lists, their names and order | `menu` in [`src/_data/site.json`](src/_data/site.json); each `url` must match a page's `permalink` |
 | The affiliations, or the links to the Technion's accessibility statement and privacy policy in the footer | [`src/_data/site.json`](src/_data/site.json) |
 | The site's address (at Go-live) | `url` in [`src/_data/site.json`](src/_data/site.json), and in [`.github/ISSUE_TEMPLATE/config.yml`](.github/ISSUE_TEMPLATE/config.yml) and [`report-a-problem.yml`](.github/ISSUE_TEMPLATE/report-a-problem.yml) |
-| Home: the banner and its buttons, the About band, and the eyebrows, headings and buttons of the Research Areas and the Recent Work band | [`src/index.njk`](src/index.njk) (the name, full name, mission and description on it come from `site.json`, the Research Area cards from `research.json` and the latest three published Publications from `publications.json`); the banner's height is `.hero` in [`src/assets/css/styles.css`](src/assets/css/styles.css) |
+| Home: the banner and its buttons, the About band, and the eyebrows, headings and buttons of the Research Areas and the Recent Work band | [`src/index.njk`](src/index.njk) (the name, full name, mission and description on it come from `site.json`, the Research Area cards from `research.json` and the latest four published Publications from `publications.json`, where the 4 in `slice(0, 4)` sets how many); the banner's height is `.hero` in [`src/assets/css/styles.css`](src/assets/css/styles.css) |
 | Home's agent network: how many agents it has, how its messages move and what an agent does when pointed at | The settings in capitals at the top of the agent network, at the end of [`src/assets/js/main.js`](src/assets/js/main.js); its colours are `.hero__network` in [`src/assets/css/styles.css`](src/assets/css/styles.css) |
 | Contact: the banner's eyebrow, title and intro, and the page's wording | [`src/contact.njk`](src/contact.njk) |
 | The Members on Lab Members: who is in the lab, their role, photo and email | [`src/_data/members.json`](src/_data/members.json) (see [Adding a person](#adding-a-person-and-their-photo)) |
@@ -92,7 +92,7 @@ conference. Add a Publication to the top of its list:
   area's page, and its row on Publications links to them. Leave it out, or write `[]`, for a
   Publication in no Research Area.
 - The page lists each list newest year first, so the place in the file matters only within a
-  year: there, the file's order is kept. Home's Recent Work band shows the first three
+  year: there, the file's order is kept. Home's Recent Work band shows the first four
   published Publications as Publications lists them; it never shows a Preprint. When a Preprint is published, move it from `preprints`
   to `published` and update its venue and year.
 - The build stops with a message naming the Publication and the problem when a required field is
@@ -279,7 +279,7 @@ Install [Node.js](https://nodejs.org/) 22.12 or newer, then:
   the photo scrolls more slowly than the page on a wide screen, and with it on a phone and when
   the system asks for reduced motion. On Home, it checks that the banner's two buttons lead to
   Research and Positions, that Home shows a card for each Research Area a Publication lists,
-  leading to its page, and the latest three published Publications, newest first, with a link
+  leading to its page, and the latest four published Publications, newest first, with a link
   to Publications, read from the data; and that the agent network moves, stops
   while scrolled out of view, stands still when the system asks for reduced motion, and that an
   agent under the mouse pops up until the mouse moves away. On Projects, it follows each Project

@@ -374,13 +374,13 @@ test.describe('Home', () => {
     }
   });
 
-  test('shows the latest three published Publications, never a Preprint, then leads to Publications', async ({ page }) => {
+  test('shows the latest four published Publications, never a Preprint, then leads to Publications', async ({ page }) => {
     const { published } = publications;
     test.skip(!published.length, 'no Publication is published');
     await page.goto('/');
     const main = page.getByRole('main');
     const rows = (await main.getByRole('listitem').allInnerTexts()).map(squash);
-    expect(rows.length, 'rows').toBe(Math.min(3, published.length));
+    expect(rows.length, 'rows').toBe(Math.min(4, published.length));
     const order = placesIn(published, rows);
     for (const [place, index] of order.entries()) {
       expect(index, `row ${place + 1} is a published Publication: "${rows[place]}"`).toBeDefined();

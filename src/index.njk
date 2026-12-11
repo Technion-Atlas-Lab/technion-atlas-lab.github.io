@@ -65,11 +65,11 @@ permalink: /
 </section>
 {%- endif %}
 
-{#- Adesnik's navy "Recent work" band: the latest three published
-    Publications, the first three of the Published list on Publications.
+{#- Adesnik's navy "Recent work" band: the latest four published
+    Publications, the first four of the Published list on Publications.
     Preprints stay there, in a section of their own, so none is mistaken for
     peer-reviewed work. #}
-{%- set latest = (publications.published | newestFirst).slice(0, 3) %}
+{%- set latest = (publications.published | newestFirst).slice(0, 4) %}
 {%- if latest.length %}
 <section class="section section--navy">
   <div class="wrap">
