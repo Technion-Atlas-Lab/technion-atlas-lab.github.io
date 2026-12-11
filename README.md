@@ -92,8 +92,8 @@ conference. Add a Publication to the top of its list:
   area's page, and its row on Publications links to them. Leave it out, or write `[]`, for a
   Publication in no Research Area.
 - The page lists each list newest year first, so the place in the file matters only within a
-  year: there, the file's order is kept. Home's Recent Work band shows the first three of the
-  published list, in that order; it never shows a Preprint. When a Preprint is published, move it from `preprints`
+  year: there, the file's order is kept. Home's Recent Work band shows the first three
+  published Publications as Publications lists them; it never shows a Preprint. When a Preprint is published, move it from `preprints`
   to `published` and update its venue and year.
 - The build stops with a message naming the Publication and the problem when a required field is
   empty, a year is not a number, or `researchAreas` names a Research Area that is not in

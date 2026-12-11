@@ -6,6 +6,14 @@ import { expect, test } from '@playwright/test';
 // Text as a visitor reads it: runs of spaces and line breaks count as one space.
 const squash = (text) => text.replace(/\s+/g, ' ').trim();
 
+// Each row's place in `entries`, a list from the data: the longest title the
+// row contains, so a title that begins another is not mistaken for it.
+const placesIn = (entries, rows) =>
+  rows.map((row) => {
+    const matches = entries.map((entry, index) => ({ index, title: squash(entry.title) })).filter(({ title }) => row.includes(title));
+    return matches.sort((a, b) => b.title.length - a.title.length)[0]?.index;
+  });
+
 test.use({ baseURL: `http://localhost:${process.env.SITE_PORT}` });
 
 // Every built page, as the address a visitor opens (`/contact/`).
@@ -105,12 +113,7 @@ test.describe('the Publications page', () => {
     for (const list of lists) {
       const entries = publications[list];
       const rows = (await page.locator(`#${list}`).getByRole('listitem').allInnerTexts()).map(squash);
-      // Each row's place in the file: the longest title it contains, so a
-      // title that begins another is not mistaken for it.
-      const order = rows.map((row) => {
-        const matches = entries.map((entry, index) => ({ index, title: squash(entry.title) })).filter(({ title }) => row.includes(title));
-        return matches.sort((a, b) => b.title.length - a.title.length)[0]?.index;
-      });
+      const order = placesIn(entries, rows);
       expect([...order].sort((a, b) => a - b), `each of ${list} listed once`).toEqual(entries.map((_, index) => index));
       for (let i = 1; i < order.length; i++) {
         const [before, after] = [entries[order[i - 1]], entries[order[i]]];
@@ -378,13 +381,7 @@ test.describe('Home', () => {
     const main = page.getByRole('main');
     const rows = (await main.getByRole('listitem').allInnerTexts()).map(squash);
     expect(rows.length, 'rows').toBe(Math.min(3, published.length));
-
-    // Each row's place in the published list: the longest title it contains,
-    // so a title that begins another is not mistaken for it.
-    const order = rows.map((row) => {
-      const matches = published.map((entry, index) => ({ index, title: squash(entry.title) })).filter(({ title }) => row.includes(title));
-      return matches.sort((a, b) => b.title.length - a.title.length)[0]?.index;
-    });
+    const order = placesIn(published, rows);
     for (const [place, index] of order.entries()) {
       expect(index, `row ${place + 1} is a published Publication: "${rows[place]}"`).toBeDefined();
       const { year, title, authors, venue } = published[index];
