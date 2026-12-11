@@ -70,17 +70,20 @@
 </li>
 {%- endmacro -%}
 
-{#- A Research Area's card on the Research page. As on Adesnik's cards, the
-    title is the link, so the summary stays selectable (#117); the image is
-    decoration, as the title says what it shows. -#}
-{%- macro researchAreaCard(area) -%}
-<article class="card area-card" data-reveal>
-  <div class="area-card__media">
+{#- A Research Area's row on the Research page, after Adesnik's "Areas of
+    focus": the image on one side and the title, summary and a link on the
+    other, the sides swapping from row to row (`reverse`). The image is a link
+    for the mouse only: the title already leads to the same page, so keyboards
+    and screen readers are not sent there twice. -#}
+{%- macro researchAreaRow(area, reverse) -%}
+<article class="feature{% if reverse %} feature--reverse{% endif %}" data-reveal>
+  <a class="feature__media" href="/research/{{ area.id }}/" tabindex="-1" aria-hidden="true">
     <img src="{{ area.image }}" alt="" loading="lazy" />
-  </div>
-  <div class="area-card__body">
-    <h3><a class="area-card__link" href="/research/{{ area.id }}/">{{ area.title }}</a></h3>
+  </a>
+  <div class="feature__body">
+    <h3><a class="feature__link" href="/research/{{ area.id }}/">{{ area.title }}</a></h3>
     <p>{{ area.summary }}</p>
+    <p class="feature__more"><a href="/research/{{ area.id }}/">Publications in this Research Area <span aria-hidden="true">→</span></a></p>
   </div>
 </article>
 {%- endmacro -%}

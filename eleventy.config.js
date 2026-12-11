@@ -124,8 +124,8 @@ function researchProblems() {
     const area = entry ?? {};
     const areaLabel = blank(area.title) ? `Research Area number ${index + 1} in the list` : `the Research Area "${area.title}"`;
     for (const [field, use] of [
-      ['title', 'the heading of its card and page'],
-      ['summary', 'the text on its card and at the top of its page'],
+      ['title', 'its heading on Research and on its own page'],
+      ['summary', 'its text on Research and at the top of its own page'],
     ]) {
       if (blank(area[field])) problems.push(`${RESEARCH}: ${areaLabel} has an empty ${field}, ${use}.`);
     }
@@ -145,7 +145,7 @@ function researchProblems() {
     const image = blank(area.image) ? '' : String(area.image);
     const file = join('src', image);
     if (!image) {
-      problems.push(`${RESEARCH}: ${areaLabel} has an empty image, the picture on its card. ${IMAGE_EXAMPLE}`);
+      problems.push(`${RESEARCH}: ${areaLabel} has an empty image, the picture beside it on Research. ${IMAGE_EXAMPLE}`);
     } else if (!image.startsWith('/assets/')) {
       problems.push(`${RESEARCH}: ${areaLabel} names the image "${image}", which is not under /assets/. ${IMAGE_EXAMPLE}`);
     } else if (!(existsSync(file) && statSync(file).isFile())) {

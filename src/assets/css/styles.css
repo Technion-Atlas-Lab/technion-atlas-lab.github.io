@@ -773,74 +773,71 @@ a.partner__tile:hover {
 }
 
 /* ---------- Research ---------- */
-.grid {
+/* Adesnik's "Areas of focus": a row per Research Area, the image swapping
+   sides from row to row. */
+.features {
   display: grid;
-  gap: clamp(1.25rem, 3vw, 2rem);
+  gap: clamp(2rem, 5vw, 3.5rem);
 }
-.grid--3 {
-  grid-template-columns: repeat(3, 1fr);
+.feature {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(1.5rem, 4vw, 3rem);
+  align-items: center;
 }
-.card {
-  background: var(--paper);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  overflow: hidden;
-  box-shadow: var(--shadow);
-  display: flex;
-  flex-direction: column;
+.feature--reverse .feature__media {
+  order: 2;
 }
-.area-card {
-  transition: box-shadow 0.35s var(--ease-out);
-}
-.area-card__media {
+.feature__media {
   position: relative;
-  aspect-ratio: 16 / 10;
   overflow: hidden;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius);
   background: linear-gradient(150deg, var(--navy-700), var(--navy-900));
+  box-shadow: var(--shadow);
+  transition: transform 0.4s var(--ease-out), box-shadow 0.4s var(--ease-out);
 }
-.area-card__media img {
+.feature__media img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.5s var(--ease-out);
 }
-/* Adesnik's dot grid over the image. */
-.area-card__media::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image: radial-gradient(var(--dot) 1.1px, transparent 1.3px);
-  background-size: 18px 18px;
-  opacity: 0.5;
-}
-/* Only the image moves: the card itself carries reveal-on-scroll, whose
-   transform would override Adesnik's hover lift. */
-.area-card:hover {
+/* The image, not the row, pops out: the row carries reveal-on-scroll, whose
+   transform would override this one. */
+.feature:hover .feature__media {
+  transform: scale(1.02);
   box-shadow: var(--shadow-lift);
 }
-.area-card:hover .area-card__media img {
-  transform: scale(1.045);
+.feature__body h3 {
+  font-size: clamp(1.5rem, 1.2rem + 1vw, 2.1rem);
+  margin-bottom: 0.6rem;
 }
-.area-card__body {
-  padding: 1.5rem 1.5rem 1.75rem;
+.feature__body p {
+  color: var(--muted);
+  font-size: 1.05rem;
+  margin: 0;
 }
-.area-card__body h3 {
-  font-size: 1.4rem;
-  margin-bottom: 0.5rem;
-}
-.area-card__link {
+.feature__link {
   color: inherit;
   text-decoration: none;
 }
-.area-card__link:hover {
-  color: var(--navy);
+.feature__link:hover {
+  color: inherit;
   text-decoration: underline;
   text-decoration-color: var(--violet);
+  text-underline-offset: 4px;
 }
-.area-card__body p {
-  color: var(--muted);
-  margin: 0;
+.feature__more a {
+  font-weight: 600;
   font-size: 0.98rem;
+  color: var(--navy);
+  text-decoration: none;
+  border-bottom: 2px solid var(--violet);
+  padding-bottom: 2px;
+}
+.feature__more a:hover {
+  color: var(--violet-deep);
+  border-bottom-color: var(--violet-deep);
 }
 
 /* A Research Area's page: a breadcrumb, then its Publications, numbered. */
@@ -1115,9 +1112,6 @@ a.partner__tile:hover {
 
 /* ---------- Responsive ---------- */
 @media (max-width: 860px) {
-  .grid--3 {
-    grid-template-columns: 1fr;
-  }
   .site-footer__grid {
     grid-template-columns: 1fr;
     gap: 2rem;
@@ -1190,6 +1184,13 @@ a.partner__tile:hover {
 @media (max-width: 760px) {
   .contact-grid {
     grid-template-columns: 1fr;
+  }
+  /* One column, the image always above its text. */
+  .feature {
+    grid-template-columns: 1fr;
+  }
+  .feature--reverse .feature__media {
+    order: 0;
   }
   .people-grid--lead .person {
     flex-direction: column;

@@ -162,12 +162,12 @@ test.describe('the Research Areas', () => {
     }
   });
 
-  test('Research shows a card for each Research Area a Publication lists, leading to its page', async ({ page }) => {
+  test('Research shows each Research Area a Publication lists, leading to its page', async ({ page }) => {
     await page.goto('/research/');
-    const cards = page.getByRole('main').getByRole('heading', { level: 3 });
+    const titles = page.getByRole('main').getByRole('heading', { level: 3 });
     const shown = areas.filter((area) => publicationsListing(area).length);
     test.skip(!shown.length, 'no Publication lists a Research Area');
-    expect((await cards.allInnerTexts()).map(squash), 'the cards, in the order of research.json').toEqual(shown.map((area) => squash(area.title)));
+    expect((await titles.allInnerTexts()).map(squash), 'the Research Areas, in the order of research.json').toEqual(shown.map((area) => squash(area.title)));
 
     await page.getByRole('main').getByRole('link', { name: squash(shown[0].title), exact: true }).click();
     await expect(page).toHaveURL(`/research/${shown[0].id}/`);
