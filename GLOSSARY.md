@@ -22,7 +22,6 @@ _Avoid_: theme, topic
 
 **Publication**:
 A paper with at least one author from the lab, published in a journal or at a conference, or posted as a **Preprint** before publication.
-_Avoid_: paper (in code and page text)
 
 **Venue**:
 Where a Publication appeared: its journal or conference, or, for a Preprint, its preprint server, such as arXiv.
