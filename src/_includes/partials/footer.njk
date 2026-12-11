@@ -28,6 +28,8 @@
         {%- for item in site.menu %}
         <li><a href="{{ item.url }}">{{ item.label }}</a></li>
         {%- endfor %}
+        {#- Alumni is not in the menu, so the footer is where every page links to it. #}
+        <li><a href="/alumni/">Alumni</a></li>
       </ul>
     </nav>
   </div>

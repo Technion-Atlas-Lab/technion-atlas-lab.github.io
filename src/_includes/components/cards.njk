@@ -1,9 +1,11 @@
 {#- The card macros the pages share. Each page that shows cards adds its own here. -#}
 
 {#- An Initials avatar: the first letters of a person's first and last names,
-    or of their only name. -#}
+    or of their only name. A title before the name is not part of it: Prof.
+    Avi Mendelson is AM. Only these titles are dropped, so an initial stays:
+    J. Doe is JD. -#}
 {%- macro initials(name) -%}
-  {%- set words = name | trim | string | replace(r/\s+/g, " ") -%}
+  {%- set words = name | trim | string | replace(r/\s+/g, " ") | replace(r/^((Prof|Dr|Mr|Mrs|Ms)\. )+(?=\S)/, "") -%}
   {%- set words = words.split(" ") -%}
   {%- if words.length > 1 -%}
     {{ (words[0][0] ~ words[words.length - 1][0]) | upper }}
@@ -33,4 +35,43 @@
     {%- endif %}
   </div>
 </li>
+{%- endmacro -%}
+
+{#- A Member's card on Lab Members. Its id is the Member's identifier, so a
+    link to /lab-members/#<identifier> lands on it. -#}
+{%- macro memberCard(person) -%}
+<article class="person" id="{{ person.id }}" data-reveal>
+  <div class="person__media">
+    {%- if person.photo %}
+    <img src="{{ person.photo }}" alt="Portrait of {{ person.name }}" loading="lazy" width="600" height="600" />
+    {%- else %}
+    <span class="person__avatar" aria-hidden="true">{{ initials(person.name) }}</span>
+    {%- endif %}
+  </div>
+  <div class="person__body">
+    <h3 class="person__name">{{ person.name }}</h3>
+    <p class="person__role">{{ person.role }}</p>
+    {%- if person.email %}
+    {#- <wbr> lets a long address break after the @ rather than mid-word. #}
+    {%- set at = person.email.indexOf("@") + 1 %}
+    <p class="person__email"><a href="mailto:{{ person.email }}">{{ person.email.slice(0, at) }}<wbr />{{ person.email.slice(at) }}</a></p>
+    {%- endif %}
+  </div>
+</article>
+{%- endmacro -%}
+
+{#- An Alumnus's row on Alumni. The avatar is hidden from screen readers:
+    the name beside it already says who this is. -#}
+{%- macro alumnusCard(person) -%}
+<article class="alum" data-reveal>
+  <span class="alum__avatar" aria-hidden="true">
+    {%- if person.photo %}<img src="{{ person.photo }}" alt="" loading="lazy" width="600" height="600" />{% else %}{{ initials(person.name) }}{% endif -%}
+  </span>
+  <div>
+    <h2 class="alum__name">
+      {%- if person.link %}<a href="{{ person.link }}">{{ person.name }}</a>{% else %}{{ person.name }}{% endif -%}
+    </h2>
+    <p class="alum__current">{{ person.currentPosition }}</p>
+  </div>
+</article>
 {%- endmacro -%}

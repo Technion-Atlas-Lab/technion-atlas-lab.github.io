@@ -11,6 +11,10 @@ Almost every update is an edit to one file. Commit it and push to `main`: GitHub
 builds the site, tests it and publishes it (see [Deployment](#deployment)). You do **not**
 need to run anything locally to publish.
 
+The build checks the content first. When something is wrong, such as a photo that is not
+there or a name left empty, it stops and lists each problem in plain English: the file, the
+person or item, and what to fix. Nothing is published until a later push fixes it.
+
 | To change | Edit |
 |---|---|
 | The Lab's name, full name, mission line or description. The full name is two lines: the name, then what ATLAS stands for | [`src/_data/site.json`](src/_data/site.json) |
@@ -20,6 +24,10 @@ need to run anything locally to publish.
 | The site's address (at Go-live) | `url` in [`src/_data/site.json`](src/_data/site.json), and in [`.github/ISSUE_TEMPLATE/config.yml`](.github/ISSUE_TEMPLATE/config.yml) and [`report-a-problem.yml`](.github/ISSUE_TEMPLATE/report-a-problem.yml) |
 | Home: the banner and the About band | [`src/index.njk`](src/index.njk) (the name, full name, mission and description on it come from `site.json`) |
 | Contact: the banner's eyebrow, title and intro, and the page's wording | [`src/contact.njk`](src/contact.njk) |
+| The Members on Lab Members: who is in the Lab, their role, photo and email | [`src/_data/members.json`](src/_data/members.json) (see [Adding a person](#adding-a-person-and-their-photo)) |
+| The Alumni and where they are now | [`src/_data/alumni.json`](src/_data/alumni.json) (see [Adding a person](#adding-a-person-and-their-photo)) |
+| A Member's or Alumnus's photo | A file in [`src/assets/images/people/`](src/assets/images/people/), named in their entry (see [Adding a person](#adding-a-person-and-their-photo)) |
+| Lab Members' and Alumni's wording: the banners and the links between the two pages | [`src/lab-members.njk`](src/lab-members.njk), [`src/alumni.njk`](src/alumni.njk) |
 | Positions: the banner and the text on how to apply. The email address shown is the Lab mailbox in `site.json` | [`src/positions.njk`](src/positions.njk) |
 | The Partners on Collaborating with: each has a `name`, and optionally a `link` to its site and a `logo`. A Partner without a logo is shown by its name. The build stops if a name is empty or a logo file is missing | [`src/_data/partners.json`](src/_data/partners.json) |
 | A Partner's logo | Commit it to [`src/assets/images/partners/`](src/assets/images/partners/) and set the Partner's `logo` to `/assets/images/partners/<file>`. A wide logo on a transparent or white ground shows best; it is drawn up to 52 px tall |
@@ -27,11 +35,12 @@ need to run anything locally to publish.
 | The Publications: add, change or remove one (see [Adding a Publication](#adding-a-publication)) | [`src/_data/publications.json`](src/_data/publications.json) |
 | Publications: the banner's eyebrow, title and intro, the section headings and the search box's wording | [`src/publications.njk`](src/publications.njk) |
 | How a Publication's row looks: its year, title, authors, venue and links | `publicationRow` in [`src/_includes/components/cards.njk`](src/_includes/components/cards.njk) |
+| What the build checks in the content, and its messages | The content checks in [`eleventy.config.js`](eleventy.config.js) |
 | The page-not-found page | [`src/404.njk`](src/404.njk) |
 | An inner page's banner: its eyebrow, title and intro | The `eyebrow`, `title` and `intro` at the top of that page's file in [`src/`](src/) |
 | How a page is described to search engines and in shared links | The `description` at the top of that page's file in [`src/`](src/); a page without one uses `description` in `site.json` |
 | What the feedback forms ask | [`.github/ISSUE_TEMPLATE/report-a-problem.yml`](.github/ISSUE_TEMPLATE/report-a-problem.yml), [`.github/ISSUE_TEMPLATE/suggest-an-idea.yml`](.github/ISSUE_TEMPLATE/suggest-an-idea.yml) |
-| The header or the footer | [`src/_includes/partials/header.njk`](src/_includes/partials/header.njk), [`src/_includes/partials/footer.njk`](src/_includes/partials/footer.njk) |
+| The header or the footer. The footer's Explore list is the menu, then Alumni | [`src/_includes/partials/header.njk`](src/_includes/partials/header.njk), [`src/_includes/partials/footer.njk`](src/_includes/partials/footer.njk) |
 | The colours, fonts and layout | [`src/assets/css/styles.css`](src/assets/css/styles.css) (every colour is in `:root` at the top) |
 | The menu button, the sticky header, reveal-on-scroll, the Publications search or how links to other sites open | [`src/assets/js/main.js`](src/assets/js/main.js) |
 | The logo | [`src/assets/images/logo.avif`](src/assets/images/logo.avif) |
@@ -67,6 +76,39 @@ conference. Add a Publication to the top of its list:
   empty or a year is not a number. When the file is not valid JSON, often for a missing comma
   between two Publications, the message gives the line to look at.
 
+### Adding a person and their photo
+
+A Member goes in [`src/_data/members.json`](src/_data/members.json), in the group for their
+role. Each group holds one role, and the groups stay in this order: Lab Director,
+Postdoctoral Fellows, PhD Students, MSc Students, Undergraduate Students. Within a group,
+people appear in the order of the file.
+
+```json
+{ "id": "jane-doe", "name": "Jane Doe", "role": "PhD Student", "photo": "/assets/images/people/jane-doe.jpg", "email": "jane.doe@campus.technion.ac.il" }
+```
+
+- `id`: lowercase letters, digits and hyphens, different for each Member. Their card's
+  address is `/lab-members/#jane-doe`.
+- `role`: one of Lab Director, Postdoctoral Fellow, PhD Student, MSc Student or Undergraduate
+  Student.
+- `photo`: `null` for no photo; the card then shows their initials (an Initials avatar).
+- `email`: optional. Leave it out and the card shows no email.
+
+**A photo** is a square headshot of about 600 × 600 pixels. Commit it as it is to
+[`src/assets/images/people/`](src/assets/images/people/), named after the person
+(`jane-doe.jpg`), and give its address in `photo`: `/assets/images/people/jane-doe.jpg`. The site
+publishes the file unchanged, so crop it square before committing it.
+
+**When someone leaves the Lab,** move their entry to
+[`src/_data/alumni.json`](src/_data/alumni.json), keeping `name` and `photo`, and replace the
+rest with where they are now:
+
+```json
+{ "name": "Jane Doe", "currentPosition": "Research Scientist, Example Company", "photo": "/assets/images/people/jane-doe.jpg", "link": "https://example.org/" }
+```
+
+`photo` and `link` are optional; with a `link`, their name on Alumni leads there.
+
 ## Running it locally (optional: only to preview before you push)
 
 Install [Node.js](https://nodejs.org/) 22.12 or newer, then:
@@ -88,11 +130,14 @@ Install [Node.js](https://nodejs.org/) 22.12 or newer, then:
 - [`tests/site.spec.js`](tests/site.spec.js) opens every page in a browser at 390, 768, 1024 and
   1280 px: each loads with no errors and no sideways scroll, and the menu button opens and
   closes the menu on a phone. On Publications, it checks that every Publication in the data is
-  listed, Preprints first and newest year first, and that the search narrows the list.
+  listed, Preprints first and newest year first, and that the search narrows the list. It
+  follows "Meet our alumni" from Lab Members and checks that it reaches Alumni, showing
+  everyone in `alumni.json`.
 
-They assert nothing about what a page says, so editing the content never breaks them. The build
-itself checks the content: when, say, a Partner's name is empty or its logo file is missing, it stops
-with a line naming the file, the item and the problem.
+They assert nothing about what a page says, apart from the words "Meet our alumni" on Lab
+Members, so editing the JSON content never breaks them. The build itself checks the content:
+when, say, a Partner's name is empty or a photo file is missing, it stops with a line naming
+the file, the item and the problem.
 
 ## Deployment
 
@@ -111,13 +156,14 @@ then the custom domain is set in Settings → Pages and `url` in `site.json` cha
 
 ```
 src/
-  _data/            the content (edit these): site.json (the site settings), partners.json,
-                    publications.json
+  _data/            the content (edit these): site.json (the site settings), members.json,
+                    alumni.json, partners.json, publications.json
   _includes/
     layouts/        base.njk (the page shell), page.njk (the inner-page banner)
     partials/       header.njk, footer.njk
     components/     cards.njk (the card macros)
-  assets/           css/styles.css, js/main.js, images/ (images/partners/: Partners' logos)
+  assets/           css/styles.css, js/main.js, images/ (images/people/: Members' and
+                    Alumni's photos; images/partners/: Partners' logos)
   *.njk             one file per page
 eleventy.config.js  the Eleventy configuration and the content checks
 tests/              check-site.js, site.spec.js, serve.js (serves _site/ for the spec)

@@ -128,3 +128,15 @@ test.describe('the Publications page', () => {
     await expect(rows.filter({ visible: true })).toHaveCount(total);
   });
 });
+
+test('"Meet our alumni" on Lab Members leads to the Alumni page, which shows every Alumnus', async ({ page }) => {
+  const { people } = JSON.parse(readFileSync('src/_data/alumni.json', 'utf8'));
+
+  await page.goto('/lab-members/');
+  await page.getByRole('main').getByRole('link', { name: 'Meet our alumni' }).click();
+
+  await expect(page).toHaveURL('/alumni/');
+  for (const alumnus of people) {
+    await expect(page.getByRole('main').getByRole('heading', { name: alumnus.name, exact: true })).toBeVisible();
+  }
+});

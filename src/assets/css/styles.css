@@ -40,6 +40,7 @@
   /* Decoration: glows, scrims and the dot grid */
   --glow-violet: rgba(132, 135, 240, 0.16);
   --glow-teal: rgba(122, 211, 197, 0.08);
+  --glow-photo: rgba(132, 135, 240, 0.55); /* a Member's photo on hover */
   --scrim-strong: rgba(5, 10, 28, 0.72);
   --scrim-soft: rgba(5, 10, 28, 0.4);
   --scrim-clear: rgba(5, 10, 28, 0);
@@ -736,6 +737,170 @@ a.partner__tile:hover {
   color: var(--muted);
 }
 
+/* ---------- Lab Members ---------- */
+.people-group {
+  margin-bottom: clamp(2.5rem, 6vw, 4rem);
+}
+.people-group__title {
+  font-size: 1.5rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 2px solid var(--violet);
+  margin-bottom: 1.75rem;
+}
+.people-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: clamp(1.1rem, 2.5vw, 1.75rem);
+}
+.people-grid--lead {
+  grid-template-columns: 1fr;
+}
+.people-grid--lead .person {
+  flex-direction: row;
+  max-width: 520px;
+}
+.people-grid--lead .person__media {
+  width: 190px;
+  flex: none;
+}
+.person {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  /* A link to a card (#<identifier>) stops below the sticky header. */
+  scroll-margin-top: 7.5rem;
+}
+.person__media {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: linear-gradient(150deg, var(--navy-700), var(--navy-900));
+  display: grid;
+  place-items: center;
+}
+.person__media img,
+.person__avatar {
+  transition: transform 0.5s var(--ease-out), filter 0.5s var(--ease-out);
+}
+.person__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.person__avatar {
+  font-family: var(--font-display);
+  font-size: 2.4rem;
+  letter-spacing: 0.04em;
+  color: var(--violet);
+}
+/* The hover glow: violet light at the photo's edges, laid over the photo so
+   it shows on a photo and an Initials avatar alike. */
+.person__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 0 2px var(--violet), inset 0 0 48px var(--glow-photo);
+  opacity: 0;
+  transition: opacity 0.5s var(--ease-out);
+  pointer-events: none;
+}
+/* Only the photo moves: the card itself carries reveal-on-scroll, whose
+   transform would override a hover lift. */
+.person:hover .person__media img,
+.person:hover .person__avatar {
+  transform: scale(1.06);
+  filter: brightness(1.08);
+}
+.person:hover .person__media::after {
+  opacity: 1;
+}
+.person__body {
+  padding: 1rem 1.1rem 1.25rem;
+}
+.person__name {
+  font-size: 1.12rem;
+  margin: 0 0 0.2rem;
+}
+.person__role {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.person__email {
+  margin: 0.6rem 0 0;
+  font-size: 0.85rem;
+  overflow-wrap: anywhere; /* a long address wraps inside a narrow card */
+}
+.people-foot {
+  margin-top: 1rem;
+  font-size: 1.05rem;
+}
+
+/* ---------- Alumni ---------- */
+.alum-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+.alum {
+  display: flex;
+  gap: 0.9rem;
+  align-items: center;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper);
+}
+.alum__avatar {
+  width: 52px;
+  height: 52px;
+  flex: none;
+  border-radius: 50%;
+  overflow: hidden;
+  background: linear-gradient(150deg, var(--navy-700), var(--navy-900));
+  color: var(--violet);
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  transition: box-shadow 0.35s var(--ease-out);
+}
+.alum:hover .alum__avatar {
+  box-shadow: 0 0 0 3px var(--violet);
+}
+.alum__avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s var(--ease-out);
+}
+.alum:hover .alum__avatar img {
+  transform: scale(1.09);
+}
+.alum__name {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 1rem;
+  margin: 0;
+}
+.alum__name a {
+  color: inherit;
+  text-decoration: none;
+}
+.alum__name a:hover {
+  color: var(--violet-deep);
+}
+.alum__current {
+  margin: 0.15rem 0 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
 /* ---------- Responsive ---------- */
 @media (max-width: 860px) {
   .site-footer__grid {
@@ -810,6 +975,30 @@ a.partner__tile:hover {
 @media (max-width: 760px) {
   .contact-grid {
     grid-template-columns: 1fr;
+  }
+  .people-grid--lead .person {
+    flex-direction: column;
+    max-width: 280px;
+  }
+  .people-grid--lead .person__media {
+    width: 100%;
+  }
+}
+
+/* Member cards stay two to a row on a phone, so a photo is never screen-wide. */
+@media (max-width: 560px) {
+  .people-grid:not(.people-grid--lead) {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.9rem;
+  }
+  .person__avatar {
+    font-size: 1.9rem;
+  }
+  .person__body {
+    padding: 0.75rem 0.85rem 1rem;
+  }
+  .person__name {
+    font-size: 1rem;
   }
 }
 

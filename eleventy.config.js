@@ -82,6 +82,110 @@ function publicationProblems() {
   return problems;
 }
 
+// Content checks like those above, for the Members and the Alumni.
+const MEMBERS = 'src/_data/members.json';
+const ALUMNI = 'src/_data/alumni.json';
+const PHOTO_EXAMPLE = 'A photo is written like /assets/images/people/jane-doe.jpg, for a file committed at src/assets/images/people/jane-doe.jpg.';
+
+// The Lab's roles, in the order Lab Members lists them (GLOSSARY, "Member").
+const ROLES = ['Lab Director', 'Postdoctoral Fellow', 'PhD Student', 'MSc Student', 'Undergraduate Student'];
+const ROLE_ORDER = `Keep one group per role, in this order: ${ROLES.join(', ')}.`;
+
+// The data in a JSON file, or the problem naming the file when it cannot be read.
+function readData(file) {
+  try {
+    return { data: JSON.parse(readFileSync(file, 'utf8')) };
+  } catch (error) {
+    return { problem: `${file} could not be read as JSON (${error.message}). Look for a missing or extra comma, quote or bracket there.` };
+  }
+}
+
+// What is wrong with a person's photo, or null when it is fine or there is
+// none. Only files under src/assets/ are published, at /assets/. `otherwise`
+// is how to do without the photo.
+function photoProblem(file, personLabel, photo, otherwise) {
+  if (!photo) return null;
+  const path = join('src', String(photo));
+  if (!String(photo).startsWith('/assets/')) {
+    return `${file}: ${personLabel} names the photo "${photo}", which is not under /assets/. ${PHOTO_EXAMPLE}`;
+  }
+  if (!(existsSync(path) && statSync(path).isFile())) {
+    return `${file}: ${personLabel} names the photo "${photo}", but there is no file at ${path}. Add it there, correct the path, or ${otherwise}.`;
+  }
+  return null;
+}
+
+function memberProblems() {
+  const { data, problem } = readData(MEMBERS);
+  if (problem) return [problem];
+  if (!Array.isArray(data?.groups)) return [`${MEMBERS} must have a "groups" list, one group per role.`];
+  const problems = [];
+  // Who has each id so far. An id is the address of a Member's card, so two
+  // Members with one id would send a link to the wrong card.
+  const idOwners = new Map();
+  // The place in ROLES of the last group's role, as the groups follow the
+  // fixed role order.
+  let previousRank = -1;
+
+  data.groups.forEach((group, g) => {
+    const groupLabel = blank(group?.title) ? `group number ${g + 1}` : `the group "${group.title}"`;
+    if (blank(group?.title)) problems.push(`${MEMBERS}: ${groupLabel} has an empty title, the heading shown above it.`);
+    const people = Array.isArray(group?.people) ? group.people : [];
+
+    people.forEach((entry, p) => {
+      const person = entry ?? {};
+      const memberLabel = blank(person.name) ? `Member number ${p + 1} in ${groupLabel}` : `the Member "${person.name}"`;
+      if (blank(person.name)) problems.push(`${MEMBERS}: ${memberLabel} has an empty name.`);
+
+      const id = blank(person.id) ? '' : String(person.id);
+      if (!id) {
+        problems.push(`${MEMBERS}: ${memberLabel} has an empty id. The id ends the address of their card, as in /lab-members/#jane-doe.`);
+      } else if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(id)) {
+        problems.push(`${MEMBERS}: ${memberLabel} has the id "${id}"; an id may use only lowercase letters, digits and single hyphens, such as "jane-doe".`);
+      } else if (idOwners.has(id)) {
+        problems.push(`${MEMBERS}: ${memberLabel} has the id "${id}", which ${idOwners.get(id)} has too; each Member needs their own.`);
+      } else {
+        idOwners.set(id, memberLabel);
+      }
+
+      if (blank(person.role)) {
+        problems.push(`${MEMBERS}: ${memberLabel} has an empty role. It is one of: ${ROLES.join(', ')}.`);
+      } else if (!ROLES.includes(person.role)) {
+        problems.push(`${MEMBERS}: ${memberLabel} has the role "${person.role}", which is not one of the Lab's roles: ${ROLES.join(', ')}.`);
+      }
+
+      const photo = photoProblem(MEMBERS, memberLabel, person.photo, 'set "photo" to null to show their initials');
+      if (photo) problems.push(photo);
+    });
+
+    const roles = [...new Set(people.map((person) => person?.role).filter((role) => ROLES.includes(role)))];
+    const ranks = roles.map((role) => ROLES.indexOf(role));
+    if (roles.length > 1) {
+      problems.push(`${MEMBERS}: ${groupLabel} mixes ${roles.map((role) => `${role}s`).join(' and ')}. ${ROLE_ORDER}`);
+    } else if (roles.length === 1 && ranks[0] <= previousRank) {
+      problems.push(`${MEMBERS}: ${groupLabel} holds ${roles[0]}s but comes after the group of ${ROLES[previousRank]}s. ${ROLE_ORDER}`);
+    }
+    previousRank = Math.max(previousRank, ...ranks);
+  });
+  return problems;
+}
+
+function alumniProblems() {
+  const { data, problem } = readData(ALUMNI);
+  if (problem) return [problem];
+  if (!Array.isArray(data?.people)) return [`${ALUMNI} must have a "people" list of Alumni.`];
+  return data.people.flatMap((entry, index) => {
+    const person = entry ?? {};
+    const alumnusLabel = blank(person.name) ? `Alumnus number ${index + 1} in the list` : `the Alumnus "${person.name}"`;
+    const problems = [];
+    if (blank(person.name)) problems.push(`${ALUMNI}: ${alumnusLabel} has an empty name.`);
+    if (blank(person.currentPosition)) problems.push(`${ALUMNI}: ${alumnusLabel} has an empty currentPosition, where they are now.`);
+    const photo = photoProblem(ALUMNI, alumnusLabel, person.photo, 'remove "photo" to show their initials');
+    if (photo) problems.push(photo);
+    return problems;
+  });
+}
+
 export default function (eleventyConfig) {
   // Copied, not processed: the site has no bundling or image resizing, so a
   // committed photo is published exactly as committed (ADR-0001).
@@ -94,10 +198,16 @@ export default function (eleventyConfig) {
     if (runMode === 'build') rmSync(directories.output, { recursive: true, force: true });
   });
 
-  // Inconsistent content stops the build, so it is never published.
+  // Inconsistent content stops the build, so it is never published. Eleventy
+  // prints the message without a stack trace (skipOriginalStack): the message
+  // is the whole story for the Maintainer, and a trace would only bury it.
   eleventyConfig.on('eleventy.before', () => {
-    const problems = [...partnerProblems(), ...publicationProblems()];
-    if (problems.length) throw new Error(`The content has ${problems.length} problem(s):\n- ${problems.join('\n- ')}`);
+    const problems = [...partnerProblems(), ...publicationProblems(), ...memberProblems(), ...alumniProblems()];
+    if (problems.length) {
+      const error = new Error(`The content has ${problems.length} problem(s):\n- ${problems.join('\n- ')}`);
+      error.skipOriginalStack = true;
+      throw error;
+    }
   });
 
   // Newest year first. The sort is stable, so Publications of the same year

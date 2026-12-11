@@ -1,0 +1,8 @@
+{
+  "people": [
+    { "name": "Alumnus Name One", "currentPosition": "Placeholder Position, Organization Name", "photo": "/assets/images/people/placeholder-photo.jpg", "link": "https://example.org/" },
+    { "name": "Alumnus Name Two", "currentPosition": "Placeholder Position, Organization Name" },
+    { "name": "Alumnus Name Three", "currentPosition": "Placeholder Position, Organization Name" },
+    { "name": "Alumnus Name Four", "currentPosition": "Placeholder Position, Organization Name" }
+  ]
+}

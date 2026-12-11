@@ -1,0 +1,20 @@
+---
+layout: layouts/page.njk
+permalink: /alumni/
+title: Alumni
+eyebrow: Where they are now
+intro: The Alumni of ATLAS Lab, and where their work has taken them.
+description: The Alumni of ATLAS Lab at the Technion and where they are now.
+---
+{#- Not in the menu: Lab Members and the footer link here. #}
+{%- from "components/cards.njk" import alumnusCard %}
+<section class="section">
+  <div class="wrap">
+    <div class="alum-grid">
+      {%- for person in alumni.people %}
+      {{ alumnusCard(person) }}
+      {%- endfor %}
+    </div>
+    <p class="people-foot"><a href="/lab-members/">← Lab Members</a></p>
+  </div>
+</section>

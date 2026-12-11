@@ -1,0 +1,37 @@
+{
+  "groups": [
+    {
+      "title": "Lab Director",
+      "people": [
+        { "id": "avi-mendelson", "name": "Prof. Avi Mendelson", "role": "Lab Director", "photo": null }
+      ]
+    },
+    {
+      "title": "Postdoctoral Fellows",
+      "people": [
+        { "id": "member-name-one", "name": "Member Name One", "role": "Postdoctoral Fellow", "photo": "/assets/images/people/placeholder-photo.jpg", "email": "member.name.one@example.org" }
+      ]
+    },
+    {
+      "title": "PhD Students",
+      "people": [
+        { "id": "member-name-two", "name": "Member Name Two", "role": "PhD Student", "photo": "/assets/images/people/placeholder-photo.jpg", "email": "member.name.two@example.org" },
+        { "id": "member-name-three", "name": "Member Name Three", "role": "PhD Student", "photo": null },
+        { "id": "member-name-eight", "name": "Member Name Eight", "role": "PhD Student", "photo": null, "email": "member.name.eight@example.org" }
+      ]
+    },
+    {
+      "title": "MSc Students",
+      "people": [
+        { "id": "member-name-five", "name": "Member Name Five", "role": "MSc Student", "photo": null, "email": "member.name.five@example.org" },
+        { "id": "member-name-six", "name": "Member Name Six", "role": "MSc Student", "photo": null }
+      ]
+    },
+    {
+      "title": "Undergraduate Students",
+      "people": [
+        { "id": "member-name-seven", "name": "Member Name Seven", "role": "Undergraduate Student", "photo": null }
+      ]
+    }
+  ]
+}
