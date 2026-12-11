@@ -44,6 +44,7 @@ Each rule gives its reason, so you can tell when it bends.
 ## Where to look
 
 - `GLOSSARY.md`: the lab's terms.
+- `CODING_STANDARDS.md`: the standards a change's code and page text meet. Read it before writing either.
 - `docs/research/adesnik-inventory.md`: the Adesnik Lab's site, the model for this site's architecture, design and behaviour. Read it before building or restyling a page.
 - `docs/adr/`: why the big decisions were made.
 
