@@ -3,7 +3,7 @@ layout: layouts/page.njk
 permalink: /projects/
 title: Projects
 eyebrow: For students
-intro: The following projects are proposed for graduate (M.Sc., Ph.D.) and undergraduate students in the faculty. For more details or to register, contact the listed project supervisor by email
+intro: Proposed projects for graduate (M.Sc., Ph.D.) and undergraduate students in the faculty
 description: The student projects the ATLAS lab offers to graduate and undergraduate students, and the project supervisor to contact about each.
 bannerPhoto: /assets/images/banners/code-on-a-laptop.jpg
 ---
@@ -13,6 +13,7 @@ bannerPhoto: /assets/images/banners/code-on-a-laptop.jpg
     is deleted from the file, so there is no list of past ones. #}
 <section class="section">
   <div class="wrap">
+    <p class="lead measure projects-lead">For more details, or to register, contact the listed project supervisor by email.</p>
     {%- for project in projects %}
     {{ studentProjectCard(project, members) }}
     {%- endfor %}

@@ -649,6 +649,10 @@ main:focus {
 
 /* ---------- Projects ---------- */
 /* After Adesnik's opening cards. Its links share the Publications' style below. */
+/* As far above the first card as each card is above the next, so it reads as the cards' heading. */
+.projects-lead {
+  margin-bottom: 1.5rem;
+}
 .project {
   display: flex;
   align-items: flex-start;

@@ -36,7 +36,7 @@ person or item, and what to fix. Nothing is published until a later push fixes i
 | The Student Projects on Projects: add, change or delete one. Delete a project once it is no longer offered (see [Adding a Student Project](#adding-a-student-project)) | [`src/_data/projects.json`](src/_data/projects.json) |
 | A Student Project's PDF | Commit it to [`src/assets/projects/`](src/assets/projects/) and set the project's `pdf` to `/assets/projects/<file>.pdf` |
 | A Student Project's image | Commit it to [`src/assets/images/projects/`](src/assets/images/projects/) and set the project's `image` to `/assets/images/projects/<file>` (see [Adding a Student Project](#adding-a-student-project)) |
-| Projects: the banner's eyebrow, title and intro | [`src/projects.njk`](src/projects.njk) |
+| Projects: the banner's eyebrow, title and intro, and the line above the Student Projects | [`src/projects.njk`](src/projects.njk) |
 | How a Student Project looks: its title, Project Supervisors, description, PDF link and image | `studentProjectCard` in [`src/_includes/components/cards.njk`](src/_includes/components/cards.njk) |
 | The Publications: add, change or remove one (see [Adding a Publication](#adding-a-publication)) | [`src/_data/publications.json`](src/_data/publications.json) |
 | A Publication's Research Areas | Its `researchAreas` in [`src/_data/publications.json`](src/_data/publications.json) (see [Adding a Publication](#adding-a-publication)) |
