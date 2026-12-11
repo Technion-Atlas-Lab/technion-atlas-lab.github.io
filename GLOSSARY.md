@@ -24,6 +24,9 @@ _Avoid_: theme, topic
 A paper with at least one author from the Lab, published in a journal or at a conference, or posted as a **Preprint** before publication.
 _Avoid_: paper (in code and page text)
 
+**Venue**:
+Where a Publication appeared: its journal or conference, or, for a Preprint, its preprint server, such as arXiv.
+
 **Student Project**:
 A project the Lab currently offers to students, with one or more Project Supervisors. It is removed from the site once it is no longer offered; students' names never appear on it.
 _Avoid_: Offered Student Project, Completed Student Project

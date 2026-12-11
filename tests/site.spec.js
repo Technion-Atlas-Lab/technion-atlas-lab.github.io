@@ -1,6 +1,6 @@
 // Checks the built site in a browser, as a visitor would meet it. `npm test`
 // builds _site/ first, and tests/serve.js serves it.
-import { readdirSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 
 test.use({ baseURL: `http://localhost:${process.env.SITE_PORT}` });
@@ -64,5 +64,67 @@ test.describe('the menu on a phone', () => {
     await firstItem.click();
     await expect(page).toHaveURL(address);
     await expect(menu.getByRole('link').first()).toBeHidden();
+  });
+});
+
+// The Publications page, read against the data: it holds for any content.
+test.describe('the Publications page', () => {
+  const publications = JSON.parse(readFileSync('src/_data/publications.json', 'utf8'));
+  const lists = ['preprints', 'published'].filter((list) => publications[list].length);
+  const squash = (text) => text.replace(/\s+/g, ' ').trim();
+
+  test('lists Preprints, then Published, each newest year first and in file order within a year', async ({ page }) => {
+    await page.goto('/publications/');
+
+    const sections = await page.locator('#preprints, #published').evaluateAll((found) => found.map((section) => section.id));
+    expect(sections, 'the sections, in page order').toEqual(lists);
+
+    for (const list of lists) {
+      const entries = publications[list];
+      const rows = (await page.locator(`#${list}`).getByRole('listitem').allInnerTexts()).map(squash);
+      // Each row's place in the file: the longest title it contains, so a
+      // title that begins another is not mistaken for it.
+      const order = rows.map((row) => {
+        const matches = entries.map((entry, index) => ({ index, title: squash(entry.title) })).filter(({ title }) => row.includes(title));
+        return matches.sort((a, b) => b.title.length - a.title.length)[0]?.index;
+      });
+      expect([...order].sort((a, b) => a - b), `each of ${list} listed once`).toEqual(entries.map((_, index) => index));
+      for (let i = 1; i < order.length; i++) {
+        const [before, after] = [entries[order[i - 1]], entries[order[i]]];
+        expect(before.year, `${list}: "${before.title}" comes before "${after.title}"`).toBeGreaterThanOrEqual(after.year);
+        if (before.year === after.year) expect(order[i - 1], `${list}: file order within ${after.year}`).toBeLessThan(order[i]);
+      }
+    }
+  });
+
+  test('the search narrows the list as you type, hides empty sections and counts the matches', async ({ page }) => {
+    const total = lists.reduce((sum, list) => sum + publications[list].length, 0);
+    await page.goto('/publications/');
+    const search = page.getByRole('searchbox');
+    const count = page.getByRole('status');
+    const rows = page.getByRole('main').getByRole('listitem');
+
+    // A search for one Publication's title finds it, and every row still
+    // shown has each word typed, in any case.
+    const wanted = publications[lists.at(-1)][0];
+    await search.fill(wanted.title.toUpperCase());
+    await expect(rows.filter({ hasText: wanted.title }).first()).toBeVisible();
+    const shown = rows.filter({ visible: true });
+    for (const text of await shown.allInnerTexts()) {
+      for (const word of squash(wanted.title).toLowerCase().split(' ')) expect(text.toLowerCase()).toContain(word);
+    }
+    await expect(count).toHaveText(new RegExp(`\\b${await shown.count()} of ${total}\\b`));
+    for (const list of lists) {
+      const matches = await page.locator(`#${list}`).getByRole('listitem').filter({ visible: true }).count();
+      await expect(page.locator(`#${list}`), `${list} is shown only while it has a match`).toBeVisible({ visible: matches > 0 });
+    }
+
+    await search.fill('no publication has this in it');
+    await expect(rows.filter({ visible: true })).toHaveCount(0);
+    for (const list of lists) await expect(page.locator(`#${list}`)).toBeHidden();
+    await expect(count).toHaveText(new RegExp(`\\b0 of ${total}\\b`));
+
+    await search.fill('');
+    await expect(rows.filter({ visible: true })).toHaveCount(total);
   });
 });

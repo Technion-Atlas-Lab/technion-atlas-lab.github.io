@@ -28,6 +28,42 @@
   });
 })();
 
+// The Publications search. The page lists every Publication without
+// JavaScript; this shows the search box and narrows the list as the visitor
+// types. A row matches when each typed word is in its title, authors, venue or
+// year, so "smith 2024" finds Smith's Publications of 2024.
+(function () {
+  const filter = document.querySelector("[data-pub-filter]");
+  if (!filter) return;
+  const input = filter.querySelector("input");
+  const count = filter.querySelector("[data-pub-count]");
+  const empty = document.querySelector("[data-pub-empty]");
+  const rows = Array.from(document.querySelectorAll(".pub[data-search]"));
+  const sections = Array.from(document.querySelectorAll("[data-pub-section]"));
+  const totalLabel = rows.length + (rows.length === 1 ? " Publication" : " Publications");
+
+  function update() {
+    const words = input.value.toLowerCase().split(/\s+/).filter(Boolean);
+    let shown = 0;
+    rows.forEach(function (row) {
+      const match = words.every(function (word) {
+        return row.dataset.search.includes(word);
+      });
+      row.hidden = !match;
+      if (match) shown++;
+    });
+    sections.forEach(function (section) {
+      section.hidden = !section.querySelector(".pub:not([hidden])");
+    });
+    empty.hidden = shown > 0;
+    count.textContent = words.length ? shown + " of " + totalLabel : totalLabel;
+  }
+
+  input.addEventListener("input", update);
+  update();
+  filter.hidden = false;
+})();
+
 // Reveal-on-scroll. Elements tagged [data-reveal] start hidden in CSS (only
 // with html.js and motion allowed) and fade in as they enter the window, with
 // a small stagger so a row of them cascades.

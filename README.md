@@ -24,15 +24,48 @@ need to run anything locally to publish.
 | The Partners on Collaborating with: each has a `name`, and optionally a `link` to its site and a `logo`. A Partner without a logo is shown by its name. The build stops if a name is empty or a logo file is missing | [`src/_data/partners.json`](src/_data/partners.json) |
 | A Partner's logo | Commit it to [`src/assets/images/partners/`](src/assets/images/partners/) and set the Partner's `logo` to `/assets/images/partners/<file>`. A wide logo on a transparent or white ground shows best; it is drawn up to 52 px tall |
 | Collaborating with: the banner's eyebrow, title and intro | [`src/collaborating-with.njk`](src/collaborating-with.njk) |
+| The Publications: add, change or remove one (see [Adding a Publication](#adding-a-publication)) | [`src/_data/publications.json`](src/_data/publications.json) |
+| Publications: the banner's eyebrow, title and intro, the section headings and the search box's wording | [`src/publications.njk`](src/publications.njk) |
+| How a Publication's row looks: its year, title, authors, venue and links | `publicationRow` in [`src/_includes/components/cards.njk`](src/_includes/components/cards.njk) |
 | The page-not-found page | [`src/404.njk`](src/404.njk) |
 | An inner page's banner: its eyebrow, title and intro | The `eyebrow`, `title` and `intro` at the top of that page's file in [`src/`](src/) |
 | How a page is described to search engines and in shared links | The `description` at the top of that page's file in [`src/`](src/); a page without one uses `description` in `site.json` |
 | What the feedback forms ask | [`.github/ISSUE_TEMPLATE/report-a-problem.yml`](.github/ISSUE_TEMPLATE/report-a-problem.yml), [`.github/ISSUE_TEMPLATE/suggest-an-idea.yml`](.github/ISSUE_TEMPLATE/suggest-an-idea.yml) |
 | The header or the footer | [`src/_includes/partials/header.njk`](src/_includes/partials/header.njk), [`src/_includes/partials/footer.njk`](src/_includes/partials/footer.njk) |
 | The colours, fonts and layout | [`src/assets/css/styles.css`](src/assets/css/styles.css) (every colour is in `:root` at the top) |
-| The menu button, the sticky header, reveal-on-scroll or how links to other sites open | [`src/assets/js/main.js`](src/assets/js/main.js) |
+| The menu button, the sticky header, reveal-on-scroll, the Publications search or how links to other sites open | [`src/assets/js/main.js`](src/assets/js/main.js) |
 | The logo | [`src/assets/images/logo.avif`](src/assets/images/logo.avif) |
 | The browser-tab icon | [`src/assets/images/favicon.png`](src/assets/images/favicon.png), a 180 × 180 copy of the logo |
+
+### Adding a Publication
+
+Publications live in [`src/_data/publications.json`](src/_data/publications.json), in two
+lists: `preprints` for Preprints and `published` for those published in a journal or at a
+conference. Add a Publication to the top of its list:
+
+```json
+{
+  "title": "The Publication's title",
+  "authors": "First Author, Second Author, Third Author",
+  "venue": "The journal, conference or preprint server",
+  "year": 2026,
+  "doi": "10.1234/example",
+  "arxiv": "2601.01234",
+  "pdf": "https://example.org/the-paper.pdf"
+}
+```
+
+- `title`, `authors`, `venue` and `year` are required. `authors` is one line, written as it
+  should appear; `year` is a number, without quotes.
+- `doi`, `arxiv` and `pdf` are optional: leave out any the Publication does not have. `doi` is
+  the DOI alone, without `https://doi.org/`; `arxiv` is the arXiv identifier alone, such as
+  `2601.01234`; `pdf` is a full link to the PDF.
+- The page lists each list newest year first, so the place in the file matters only within a
+  year: there, the file's order is kept. When a Preprint is published, move it from `preprints`
+  to `published` and update its venue and year.
+- The build stops with a message naming the Publication and the problem when a required field is
+  empty or a year is not a number. When the file is not valid JSON, often for a missing comma
+  between two Publications, the message gives the line to look at.
 
 ## Running it locally (optional: only to preview before you push)
 
@@ -54,7 +87,8 @@ Install [Node.js](https://nodejs.org/) 22.12 or newer, then:
   page loads anything from another site.
 - [`tests/site.spec.js`](tests/site.spec.js) opens every page in a browser at 390, 768, 1024 and
   1280 px: each loads with no errors and no sideways scroll, and the menu button opens and
-  closes the menu on a phone.
+  closes the menu on a phone. On Publications, it checks that every Publication in the data is
+  listed, Preprints first and newest year first, and that the search narrows the list.
 
 They assert nothing about what a page says, so editing the content never breaks them. The build
 itself checks the content: when, say, a Partner's name is empty or its logo file is missing, it stops
@@ -77,14 +111,15 @@ then the custom domain is set in Settings → Pages and `url` in `site.json` cha
 
 ```
 src/
-  _data/            site.json (the site settings), partners.json (edit these)
+  _data/            the content (edit these): site.json (the site settings), partners.json,
+                    publications.json
   _includes/
     layouts/        base.njk (the page shell), page.njk (the inner-page banner)
     partials/       header.njk, footer.njk
     components/     cards.njk (the card macros)
   assets/           css/styles.css, js/main.js, images/ (images/partners/: Partners' logos)
   *.njk             one file per page
-eleventy.config.js  the Eleventy configuration
+eleventy.config.js  the Eleventy configuration and the content checks
 tests/              check-site.js, site.spec.js, serve.js (serves _site/ for the spec)
 ```
 

@@ -1,0 +1,54 @@
+{
+  "preprints": [
+    {
+      "title": "Example publication one: a placeholder title for a recent Preprint",
+      "authors": "Member Name Two, Member Name One, Collaborator Name One",
+      "venue": "Example Preprint Server",
+      "year": 2026,
+      "arxiv": "2601.99901"
+    }
+  ],
+  "published": [
+    {
+      "title": "Example publication two: a placeholder title with every link",
+      "authors": "Member Name Three, Alumnus Name One, Collaborator Name Two, Member Name One",
+      "venue": "Example Conference on Placeholder Topics",
+      "year": 2025,
+      "doi": "10.5555/example-publication-two",
+      "arxiv": "2502.99902",
+      "pdf": "https://example.org/pdf/example-publication-two"
+    },
+    {
+      "title": "Example publication three: a placeholder title for an older Publication",
+      "authors": "Member Name Four, Member Name Two",
+      "venue": "Example Journal of Placeholder Research",
+      "year": 2023
+    },
+    {
+      "title": "Example publication four: a placeholder title",
+      "authors": "Member Name Five, Collaborator Name One, Member Name One",
+      "venue": "Example Symposium on Placeholder Systems",
+      "year": 2025,
+      "doi": "10.5555/example-publication-four",
+      "pdf": "https://example.org/pdf/example-publication-four"
+    },
+    {
+      "title": "Example publication five: a placeholder title",
+      "authors": "Alumnus Name Two, Member Name Six",
+      "venue": "Example Workshop on Placeholder Methods",
+      "year": 2024
+    },
+    {
+      "title": "Example publication six: a placeholder title",
+      "authors": "Member Name Seven, Member Name Three, Collaborator Name Two",
+      "venue": "Example Conference on Placeholder Topics",
+      "year": 2024
+    },
+    {
+      "title": "Example publication seven: a placeholder title",
+      "authors": "Member Name Three, Alumnus Name One, Collaborator Name Two",
+      "venue": "Example Conference on Placeholder Security",
+      "year": 2026
+    }
+  ]
+}
