@@ -205,10 +205,11 @@ here, so a new Maintainer gets the whole workflow by cloning the repo:
   it the first time you trust this folder.
 
 The usual flow: an idea or issue → `/grill-with-docs` → `/to-spec` → `/to-tickets` → implement
-each ticket (`/implement`) → commit and push to `main`. Colleagues' bug reports and ideas arrive
-as issues and go through `/triage`.
+each ticket (`/implement`) → review the change → push to `main`. Colleagues' bug reports and
+ideas arrive as issues and go through `/triage`.
 
 To work on several issues at once, start a Claude Code session per issue as usual. Each session
-makes a git worktree of its own in `.claude/worktrees/` before its first edit, pushes its work to
-`main`, then deletes the worktree (`CLAUDE.md`, "Workflow"). The main checkout stays on `main`
-and falls behind as sessions push; `git pull` there brings it up to date.
+makes a git worktree of its own in `.claude/worktrees/` before its first edit. When its change is
+done, it gives you a preview address and waits: you review the change there and ask for any fixes
+in the same session. When you tell it to land the change, it pushes to `main`, deletes the
+worktree and brings the main checkout up to date (`CLAUDE.md`, "Workflow").

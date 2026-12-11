@@ -4,17 +4,18 @@ The public website of ATLAS Lab at the Technion: a static Eleventy site that Git
 
 ## Workflow
 
-The Maintainer runs several sessions at once, each on its own issue in a git worktree of its own. Each session lands its work by pushing to `main`, even when a skill says otherwise. CI builds the site and runs the tests on every push to `main`, and publishes only when both pass; a failing commit stays unpublished until a later commit fixes it.
+The Maintainer runs several sessions at once, each on its own issue in a git worktree of its own. Each session hands its work to the Maintainer for review, then lands it by pushing to `main`, even when a skill says otherwise. CI builds the site and runs the tests on every push to `main`, and publishes only when both pass; a failing commit stays unpublished until a later commit fixes it.
 
 1. **Create your worktree** before your first edit: call `EnterWorktree` with a name for your issue (`issue-125`). It makes `.claude/worktrees/<name>/` on a new branch from `origin/main` and moves the session there. Then run `npm ci`: each worktree has its own `node_modules`.
 2. **Commit on the worktree's branch** until the change is done (below).
-3. **Land it:** `git fetch origin && git rebase origin/main`, run `npm test` again, then `git push origin HEAD:main`. When the push is refused because `main` moved, repeat this step. A rebase conflict keeps both sessions' changes; when it cannot, stop and ask the Maintainer.
-4. **Delete the worktree** once the push has landed: call `ExitWorktree` with `action: "remove"`. It refuses while your commits are missing from the main checkout's `main`, which lags behind `origin/main` until step 5 pulls it there. Check that nothing would be lost (`git status` is clean and `git merge-base --is-ancestor HEAD origin/main` succeeds), then call it again with `discard_changes: true`: the Maintainer approves that call whenever this check passes. A CI failure after the push is fixed from a new worktree.
-5. **Update the main checkout**, where the Maintainer previews the site. Back in it after step 4, when it is on `main` and `git status` is clean, run `git pull --ff-only`, then `npm ci` if the pull changed `package-lock.json`. Any other state is the Maintainer's work in progress: leave it as it is and say so in your report.
+3. **Hand it over for review:** start `npm run serve` in the background in your worktree, report (below) with the address it prints, and stop there, with nothing pushed and the worktree open. Each change the Maintainer asks for is made in this same worktree and committed on this branch, then checked and reported the same way. The review ends when the Maintainer tells you to land the change.
+4. **Land it:** stop your server, then `git fetch origin && git rebase origin/main`, run `npm test` again, then `git push origin HEAD:main`. When the push is refused because `main` moved, repeat this step. A rebase conflict keeps both sessions' changes; when it cannot, stop and ask the Maintainer.
+5. **Delete the worktree** once the push has landed: call `ExitWorktree` with `action: "remove"`. It refuses while your commits are missing from the main checkout's `main`, which lags behind `origin/main` until step 6 pulls it there. Check that nothing would be lost (`git status` is clean and `git merge-base --is-ancestor HEAD origin/main` succeeds), then call it again with `discard_changes: true`: the Maintainer approves that call whenever this check passes. A CI failure after the push is fixed from a new worktree.
+6. **Update the main checkout.** Back in it after step 5, when it is on `main` and `git status` is clean, run `git pull --ff-only`, then `npm ci` if the pull changed `package-lock.json`. Any other state is the Maintainer's work in progress: leave it as it is and say so in your report.
 
 ### Sharing the machine
 
-- Change only your own worktree and branch, plus step 5's update of the main checkout. The main checkout and the other folders under `.claude/worktrees/` belong to other sessions: leave their files, branches and worktrees as they are.
+- Change only your own worktree and branch, plus step 6's update of the main checkout. The main checkout and the other folders under `.claude/worktrees/` belong to other sessions: leave their files, branches and worktrees as they are.
 - `main` only moves forward: push fast-forwards, and never `--force`, so no other session's commit is lost.
 - Set work aside with a WIP commit on your branch. The git stash is one stack shared by every worktree, so another session could pop your entry, or you theirs.
 - `npm run serve` takes the next free port when another session holds 8080: open the address it prints.
@@ -48,10 +49,10 @@ Each rule gives its reason, so you can tell when it bends.
 
 ## Reporting to the Maintainer
 
-End each piece of work with, in plain words:
+End each report with, in plain words:
 
 1. The decisions left to the Maintainer, numbered, each with your recommendation.
-2. Where the change stands: the commit, its CI run (`gh run list --branch main -L1`), the ticket (a commit message ending in `Closes #n` closes it), and when it is live (a few minutes after CI passes).
+2. Where the change stands. Before landing: the commit on your branch, the preview address, and a request to land it once the Maintainer is satisfied. After landing: the commit, its CI run (`gh run list --branch main -L1`), the ticket (a commit message ending in `Closes #n` closes it), and when it is live (a few minutes after CI passes).
 
 ## Agent skills
 
