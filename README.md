@@ -23,6 +23,7 @@ person or item, and what to fix. Nothing is published until a later push fixes i
 | The affiliations, or the links to the Technion's accessibility statement and privacy policy in the footer | [`src/_data/site.json`](src/_data/site.json) |
 | The site's address (at Go-live) | `url` in [`src/_data/site.json`](src/_data/site.json), and in [`.github/ISSUE_TEMPLATE/config.yml`](.github/ISSUE_TEMPLATE/config.yml) and [`report-a-problem.yml`](.github/ISSUE_TEMPLATE/report-a-problem.yml) |
 | Home: the banner and the About band | [`src/index.njk`](src/index.njk) (the name, full name, mission and description on it come from `site.json`) |
+| Home's agent network: how many agents it has and how its messages move | The settings in capitals at the top of the agent network, at the end of [`src/assets/js/main.js`](src/assets/js/main.js); its colours are `.hero__network` in [`src/assets/css/styles.css`](src/assets/css/styles.css) |
 | Contact: the banner's eyebrow, title and intro, and the page's wording | [`src/contact.njk`](src/contact.njk) |
 | The Members on Lab Members: who is in the lab, their role, photo and email | [`src/_data/members.json`](src/_data/members.json) (see [Adding a person](#adding-a-person-and-their-photo)) |
 | The Alumni and where they are now | [`src/_data/alumni.json`](src/_data/alumni.json) (see [Adding a person](#adding-a-person-and-their-photo)) |
@@ -47,12 +48,13 @@ person or item, and what to fix. Nothing is published until a later push fixes i
 | How a News item names its related Publication: its title, venue and year | `publicationCitation` in [`src/_includes/components/cards.njk`](src/_includes/components/cards.njk) |
 | What the build checks in the content, and its messages | The content checks in [`eleventy.config.js`](eleventy.config.js) |
 | The page-not-found page | [`src/404.njk`](src/404.njk) |
-| An inner page's banner: its eyebrow, title and intro | The `eyebrow`, `title` and `intro` at the top of that page's file in [`src/`](src/) |
+| An inner page's banner: its eyebrow, title, intro and photo | The `eyebrow`, `title`, `intro` and `bannerPhoto` at the top of that page's file in [`src/`](src/) (see [Adding a banner photo](#adding-a-banner-photo)) |
+| A banner photo | A file in [`src/assets/images/banners/`](src/assets/images/banners/), named in the page's `bannerPhoto` (see [Adding a banner photo](#adding-a-banner-photo)) |
 | How a page is described to search engines and in shared links | The `description` at the top of that page's file in [`src/`](src/); a page without one uses `description` in `site.json` |
 | What the feedback forms ask | [`.github/ISSUE_TEMPLATE/report-a-problem.yml`](.github/ISSUE_TEMPLATE/report-a-problem.yml), [`.github/ISSUE_TEMPLATE/suggest-an-idea.yml`](.github/ISSUE_TEMPLATE/suggest-an-idea.yml) |
 | The header or the footer. The footer's Explore list is the menu, then Alumni | [`src/_includes/partials/header.njk`](src/_includes/partials/header.njk), [`src/_includes/partials/footer.njk`](src/_includes/partials/footer.njk) |
 | The colours, fonts and layout | [`src/assets/css/styles.css`](src/assets/css/styles.css) (every colour is in `:root` at the top) |
-| The menu button, the sticky header, reveal-on-scroll, the Publications search or how links to other sites open | [`src/assets/js/main.js`](src/assets/js/main.js) |
+| The menu button, the sticky header, reveal-on-scroll, the banner photos' parallax, the Publications search or how links to other sites open | [`src/assets/js/main.js`](src/assets/js/main.js) |
 | The logo | [`src/assets/images/logo.avif`](src/assets/images/logo.avif) |
 | The browser-tab icon | [`src/assets/images/favicon.png`](src/assets/images/favicon.png), a 180 × 180 copy of the logo |
 
@@ -181,6 +183,26 @@ rest with where they are now:
 
 `photo` and `link` are optional; with a `link`, their name on Alumni leads there.
 
+### Adding a banner photo
+
+An inner page's banner shows a dot grid, or a photo named in the settings at the top of the
+page's file in [`src/`](src/):
+
+```yaml
+bannerPhoto: /assets/images/banners/taub-building.jpg
+```
+
+- Commit the photo to [`src/assets/images/banners/`](src/assets/images/banners/). A wide
+  landscape photo of about 1920 × 800 pixels works best: the banner crops it to fit each screen
+  and always shows its middle. The site publishes the file unchanged, so remove its location
+  first (most phones record where a photo was taken).
+- A photo showing people goes in only once everyone in it has agreed: the repository is public,
+  and it keeps every file it has ever held.
+- The photo shows darkened under a navy overlay, so the page's title stays readable over any
+  photo. On a wide screen it scrolls more slowly than the page.
+- The build stops if the file is missing. Remove `bannerPhoto` to go back to the dot grid alone.
+- Until the real photos arrive, Contact shows `placeholder-banner.jpg`.
+
 ## Running it locally (optional: only to preview before you push)
 
 Install [Node.js](https://nodejs.org/) 22.12 or newer, then:
@@ -208,7 +230,10 @@ Install [Node.js](https://nodejs.org/) 22.12 or newer, then:
   checks that every News item is listed newest first, its title leads to its link, and it
   names its related Publication. It
   follows "Meet our alumni" from Lab Members and checks that it reaches Alumni, showing
-  everyone in `alumni.json`.
+  everyone in `alumni.json`. On each page whose settings name a `bannerPhoto`, it checks that
+  the photo scrolls more slowly than the page on a wide screen, and with it on a phone and when
+  the system asks for reduced motion. On Home, it checks that the agent network moves, stops
+  while scrolled out of view, and stands still when the system asks for reduced motion.
 
 They assert nothing about what a page says, apart from the words "Meet our alumni" on Lab
 Members, so editing the JSON content never breaks them. The build itself checks the content:
@@ -240,7 +265,8 @@ src/
     components/     cards.njk (the card macros)
   assets/           css/styles.css, js/main.js, images/ (images/people/: Members' and
                     Alumni's photos; images/partners/: Partners' logos; images/research/:
-                    the Research Areas' images)
+                    the Research Areas' images; images/banners/: the inner pages' banner
+                    photos)
   *.njk             one file per page; research-area.njk makes one page per Research Area
 eleventy.config.js  the Eleventy configuration and the content checks
 tests/              check-site.js, site.spec.js, serve.js (serves _site/ for the spec)

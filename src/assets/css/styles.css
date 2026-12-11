@@ -44,6 +44,12 @@
   --scrim-strong: rgba(5, 10, 28, 0.72);
   --scrim-soft: rgba(5, 10, 28, 0.4);
   --scrim-clear: rgba(5, 10, 28, 0);
+  /* The navy over an inner page's banner photo. Even over a white photo,
+     the overlay is at least --photo-overlay-mid wherever the title and intro
+     can sit, which keeps them at 4.5:1 or more. */
+  --photo-overlay-strong: rgba(5, 10, 28, 0.92);
+  --photo-overlay-mid: rgba(5, 10, 28, 0.8);
+  --photo-overlay-soft: rgba(5, 10, 28, 0.66);
   --dot: rgba(132, 135, 240, 0.5);
   --pin-halo: rgba(132, 135, 240, 0.18);
 
@@ -360,6 +366,55 @@ main:focus {
   );
   pointer-events: none;
 }
+/* The agent network (drawn and animated by main.js) fills the banner beneath
+   the scrim, so the scrim dims it behind the text. Its shapes take their
+   colour from a violet or teal class, through currentColor. */
+.hero__network {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.hero__network .violet {
+  color: var(--violet);
+}
+.hero__network .teal {
+  color: var(--teal);
+}
+.hero__network .link {
+  fill: none;
+  stroke: var(--violet);
+  stroke-opacity: 0.18;
+  stroke-width: 1.1;
+}
+.hero__network .agent {
+  fill: currentColor;
+}
+.hero__network .agent__ring {
+  fill: none;
+  stroke: currentColor;
+  stroke-opacity: 0.35;
+}
+.hero__network .network__far {
+  opacity: 0.45;
+}
+.hero__network .halo,
+.hero__network .message__glow {
+  fill: currentColor;
+}
+.hero__network .message__glow {
+  opacity: 0.4;
+}
+.hero__network .message__trail {
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.hero__network .message__head {
+  fill: var(--on-dark);
+}
 .hero__inner {
   position: relative;
   z-index: 2;
@@ -409,6 +464,34 @@ main:focus {
   background-image: radial-gradient(var(--dot) 1px, transparent 1.4px);
   background-size: 26px 26px;
   opacity: 0.3;
+  pointer-events: none;
+}
+/* A page's banner photo, on its own layer so main.js can move it for the
+   parallax. It bleeds past the banner's top and bottom so the moving photo
+   never shows an edge. */
+.page-hero__photo {
+  position: absolute;
+  top: -50%;
+  left: 0;
+  z-index: 0;
+  width: 100%;
+  height: 170%;
+  object-fit: cover;
+  will-change: transform;
+  pointer-events: none;
+}
+/* The overlay darkens the photo most behind the text, on the left. */
+.page-hero--photo::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    105deg,
+    var(--photo-overlay-strong) 0%,
+    var(--photo-overlay-mid) 45%,
+    var(--photo-overlay-soft) 100%
+  );
   pointer-events: none;
 }
 .page-hero .wrap {
@@ -1198,6 +1281,14 @@ a.partner__tile:hover {
   }
   .people-grid--lead .person__media {
     width: 100%;
+  }
+  /* Here the text spans the banner's full width, so the scrim and the
+     overlay stay dark all the way across. */
+  .hero::before {
+    background: linear-gradient(100deg, var(--scrim-strong), var(--scrim-soft));
+  }
+  .page-hero--photo::before {
+    background: linear-gradient(105deg, var(--photo-overlay-strong), var(--photo-overlay-mid));
   }
 }
 

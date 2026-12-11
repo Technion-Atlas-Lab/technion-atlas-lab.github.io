@@ -5,6 +5,16 @@ permalink: /
 {#- Home: who the lab is, within seconds. The full name says what ATLAS
     stands for (#118). #}
 <section class="hero">
+  {#- The agent network, drawn and animated by main.js. It is decoration, so
+      screen readers skip it. #}
+  <svg
+    class="hero__network"
+    id="agent-network"
+    viewBox="0 0 1200 700"
+    preserveAspectRatio="xMaxYMid slice"
+    aria-hidden="true"
+    focusable="false"
+  ></svg>
   <div class="wrap">
     <div class="hero__inner">
       <h1>{{ site.name }}</h1>

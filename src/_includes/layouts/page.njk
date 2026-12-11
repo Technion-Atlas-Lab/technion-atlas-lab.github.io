@@ -1,9 +1,14 @@
 ---
 layout: layouts/base.njk
 ---
-{#- An inner page: the navy banner with its dot grid, showing the `eyebrow`,
-    `title` and `intro` from the page's own front matter, then the page. #}
-<section class="page-hero">
+{#- An inner page: the navy banner showing the `eyebrow`, `title` and `intro`
+    from the page's own front matter, then the page. The banner shows the dot
+    grid, or the page's `bannerPhoto` darkened under a navy overlay.
+    The photo is decorative, so it is an <img> with empty alt text: screen
+    readers skip it, and the browser fetches it as early as the page.
+    main.js moves it for the parallax. #}
+<section class="page-hero{% if bannerPhoto %} page-hero--photo{% endif %}">
+  {% if bannerPhoto %}<img class="page-hero__photo" src="{{ bannerPhoto }}" alt="" data-parallax data-parallax-speed="0.45" />{% endif %}
   <div class="wrap">
     {% if eyebrow %}<p class="eyebrow">{{ eyebrow }}</p>{% endif %}
     <h1>{{ title }}</h1>

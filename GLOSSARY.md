@@ -60,6 +60,14 @@ The picture shown for a Member or Alumnus with no photo: the first letters of th
 **Maintainer**:
 The Member responsible for the website.
 
+**Banner photo**:
+The photo an inner page may show behind its title, darkened under a navy overlay, named in that page's own settings. A page without one shows the navy and its dot grid alone.
+_Avoid_: hero image, header image
+
+**Agent network**:
+The animation behind Home's banner text: AI agents passing messages along the links between them, in place of the Adesnik Lab's neuron field.
+_Avoid_: hero animation, neuron field
+
 ### Lifecycle
 
 **Design approval**:

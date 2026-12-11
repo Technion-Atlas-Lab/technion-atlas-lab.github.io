@@ -314,6 +314,27 @@ function newsProblems() {
   });
 }
 
+// A content check like those above, for the banner photos the inner pages
+// name in their own settings, the `bannerPhoto` in their front matter.
+const BANNER_EXAMPLE = 'A banner photo is written like /assets/images/banners/name.jpg, for a file committed at src/assets/images/banners/name.jpg.';
+
+// `pages` are Eleventy's pages, each with the settings Eleventy read for it.
+function bannerPhotoProblems(pages) {
+  return pages.flatMap(({ inputPath, data }) => {
+    const page = inputPath.replace(/^\.\//, '');
+    const photo = data.bannerPhoto ? String(data.bannerPhoto) : '';
+    const file = join('src', photo);
+    // Only files under src/assets/ are published, at /assets/.
+    if (photo && !photo.startsWith('/assets/')) {
+      return [`${page}: the page names the banner photo "${photo}", which is not under /assets/. ${BANNER_EXAMPLE}`];
+    }
+    if (photo && !(existsSync(file) && statSync(file).isFile())) {
+      return [`${page}: the page names the banner photo "${photo}", but there is no file at ${file}. Add it there, correct the path, or remove "bannerPhoto" to show the dot grid alone.`];
+    }
+    return [];
+  });
+}
+
 export default function (eleventyConfig) {
   // Copied, not processed: the site has no bundling or image resizing, so a
   // committed photo is published exactly as committed (ADR-0001).
@@ -344,6 +365,21 @@ export default function (eleventyConfig) {
       error.skipOriginalStack = true;
       throw error;
     }
+  });
+
+  // The banner photos are checked once Eleventy has read every page's
+  // settings, which a collection is the first to see, and before it writes
+  // any page. It reads them as Eleventy does, whatever form the YAML takes.
+  // The collection itself, the pages with a banner photo, is not used.
+  eleventyConfig.addCollection('bannerPhotos', (collections) => {
+    const pages = collections.getAll();
+    const problems = bannerPhotoProblems(pages);
+    if (problems.length) {
+      const error = new Error(`The content has ${problems.length} problem(s):\n- ${problems.join('\n- ')}`);
+      error.skipOriginalStack = true;
+      throw error;
+    }
+    return pages.filter((page) => page.data.bannerPhoto);
   });
 
   // Newest year first. The sort is stable, so Publications of the same year

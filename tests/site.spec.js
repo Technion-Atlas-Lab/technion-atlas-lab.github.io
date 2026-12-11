@@ -237,3 +237,120 @@ test('the News page lists every News item newest first, each with its link and i
     }
   }
 });
+
+// The pages whose settings name a banner photo, read from the front matter
+// of the page files in src/, so the test follows whichever pages have one.
+const bannerPages = readdirSync('src')
+  .filter((file) => file.endsWith('.njk'))
+  .map((file) => readFileSync(`src/${file}`, 'utf8').match(/^---\r?\n([\s\S]*?)\r?\n---/)?.[1] ?? '')
+  .map((settings) => ({
+    path: settings.match(/^permalink:\s*["']?([^"'\s#]+)/m)?.[1],
+    photo: settings.match(/^bannerPhoto:\s*["']?([^"'\s#]+)/m)?.[1],
+  }))
+  .filter(({ path, photo }) => path && photo);
+
+// How far a page's title and its banner photo move up the window when the
+// visitor scrolls down by `distance` pixels. The header shrinks as the page
+// scrolls, so the moves are compared to within a pixel or two.
+async function scrollMoves(page, photo, distance) {
+  const title = page.getByRole('heading', { level: 1 });
+  const tops = async () => [(await title.boundingBox()).y, (await photo.boundingBox()).y];
+  const [titleBefore, photoBefore] = await tops();
+  await page.evaluate((top) => window.scrollTo({ top, behavior: 'instant' }), distance);
+  // The parallax moves the photo on the next animation frame.
+  await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
+  const [titleAfter, photoAfter] = await tops();
+  return { title: titleBefore - titleAfter, photo: photoBefore - photoAfter };
+}
+
+test.describe('a banner photo', () => {
+  // A site without banner photos is fine, so this is skipped, not failed.
+  if (!bannerPages.length) test.skip('no page names a bannerPhoto, so no banner photo is checked', () => {});
+
+  for (const { path, photo } of bannerPages) {
+    test(`on ${path} scrolls more slowly than the page on a wide screen`, async ({ page }) => {
+      await page.setViewportSize({ width: 1280, height: 800 });
+      await page.goto(path);
+      const image = page.locator(`img[src="${photo}"]`);
+      await expect(image).toBeVisible();
+      const moved = await scrollMoves(page, image, 200);
+      expect(Math.abs(moved.title - 200), 'pixels between how far the title and the page move').toBeLessThan(2);
+      expect(moved.photo, 'the photo moves, but less than the page').toBeGreaterThan(0);
+      expect(moved.photo, 'the photo moves, but less than the page').toBeLessThan(moved.title * 0.8);
+    });
+
+    test(`on ${path} scrolls with the page on a phone`, async ({ page }) => {
+      await page.setViewportSize({ width: 390, height: 844 });
+      await page.goto(path);
+      const image = page.locator(`img[src="${photo}"]`);
+      await expect(image).toBeVisible();
+      const moved = await scrollMoves(page, image, 150);
+      expect(Math.abs(moved.photo - moved.title), 'pixels between how far the photo and the title move').toBeLessThan(2);
+    });
+
+    test(`on ${path} scrolls with the page when the system asks for reduced motion`, async ({ page }) => {
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      await page.setViewportSize({ width: 1280, height: 800 });
+      await page.goto(path);
+      const image = page.locator(`img[src="${photo}"]`);
+      await expect(image).toBeVisible();
+      const moved = await scrollMoves(page, image, 200);
+      expect(Math.abs(moved.photo - moved.title), 'pixels between how far the photo and the title move').toBeLessThan(2);
+    });
+  }
+});
+
+test.describe("the agent network behind Home's banner", () => {
+  // Every shape of the network as drawn at this moment, so any motion changes it.
+  const drawing = (network) => network.evaluate((svg) => svg.innerHTML);
+  // A still network looks the same over this long; a moving one would not.
+  const STILL_FOR = 1000;
+
+  test('moves while the banner is in view', async ({ page }) => {
+    await page.goto('/');
+    const network = page.locator('#agent-network');
+    await expect(network).toBeInViewport();
+    const before = await drawing(network);
+    await expect.poll(() => drawing(network), 'the network a moment later').not.toEqual(before);
+  });
+
+  test('stops while the banner is scrolled out of view, and moves again when it returns', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 600 });
+    await page.goto('/');
+    const network = page.locator('#agent-network');
+
+    await page.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }));
+    await expect(network).not.toBeInViewport();
+    // A frame already under way may still be drawn.
+    await page.waitForTimeout(200);
+    const away = await drawing(network);
+    await page.waitForTimeout(STILL_FOR);
+    expect(await drawing(network), 'the network while out of view').toEqual(away);
+
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+    await expect(network).toBeInViewport();
+    const back = await drawing(network);
+    await expect.poll(() => drawing(network), 'the network once back in view').not.toEqual(back);
+  });
+
+  test('stands still once the system asks for reduced motion during a visit', async ({ page }) => {
+    await page.goto('/');
+    const network = page.locator('#agent-network');
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    // A frame already under way may still be drawn.
+    await page.waitForTimeout(200);
+    const still = await drawing(network);
+    await page.waitForTimeout(STILL_FOR);
+    expect(await drawing(network), 'the network a second later').toEqual(still);
+  });
+
+  test('is a still frame when the system asks for reduced motion', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/');
+    const network = page.locator('#agent-network');
+    const still = await drawing(network);
+    expect(still, 'the network is drawn').not.toEqual('');
+    await page.waitForTimeout(STILL_FOR);
+    expect(await drawing(network), 'the network a second later').toEqual(still);
+  });
+});
