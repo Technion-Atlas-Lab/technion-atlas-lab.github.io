@@ -58,8 +58,12 @@ test.describe('the menu on a phone', () => {
     await button.click();
     await expect(firstItem).toBeHidden();
 
+    // The footer's bottom corner: on a phone the footer is nearly a screen
+    // tall, so its top sits under the sticky header once it is scrolled to.
     await button.click();
-    await page.getByRole('contentinfo').click({ position: { x: 5, y: 5 } });
+    const footer = page.getByRole('contentinfo');
+    const { height } = await footer.boundingBox();
+    await footer.click({ position: { x: 5, y: height - 5 } });
     await expect(firstItem).toBeHidden();
 
     await button.click();
