@@ -51,7 +51,7 @@ _Avoid_: current Member, Postdoctoral Researcher
 
 **Alumnus** (plural **Alumni**):
 A person who used to be a Member.
-_Avoid_: former Member, past researcher
+_Avoid_: former Member
 
 **Initials avatar**:
 The picture shown for a Member or Alumnus with no photo: the first letters of their first and last names.
