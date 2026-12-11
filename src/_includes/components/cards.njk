@@ -50,6 +50,18 @@
 </li>
 {%- endmacro -%}
 
+{#- A Publication in Home's "Recent work" band, after Adesnik's: its year, its
+    title, leading where its row's title does, then its authors and venue. -#}
+{%- macro recentPublicationRow(publication) -%}
+<li class="pub">
+  <span class="pub__year">{{ publication.year }}</span>
+  <div class="pub__body">
+    <p class="pub__title">{{ publicationTitle(publication) }}</p>
+    <p class="pub__meta">{{ publication.authors }} · <span class="pub__venue">{{ publication.venue }}</span></p>
+  </div>
+</li>
+{%- endmacro -%}
+
 {#- A Publication named on another page, as Adesnik's Media page names one:
     its title, leading where its row's title does, then its venue and year. -#}
 {%- macro publicationCitation(publication) -%}
@@ -86,6 +98,24 @@
     <p class="feature__more"><a href="/research/{{ area.id }}/">Publications in this research area <span aria-hidden="true">→</span></a></p>
   </div>
 </article>
+{%- endmacro -%}
+
+{#- A Research Area's card on Home, after Adesnik's: the image above the
+    title, which leads to the area's page, and the summary. Reveal-on-scroll
+    sits on a wrapper, as its transform and staggered delay on the card itself
+    would cancel the card's lift on hover. -#}
+{%- macro researchAreaCard(area) -%}
+<div data-reveal>
+  <article class="research-card">
+    <div class="research-card__media">
+      <img src="{{ area.image }}" alt="" loading="lazy" />
+    </div>
+    <div class="research-card__body">
+      <h3><a class="research-card__link" href="/research/{{ area.id }}/">{{ area.title }}</a></h3>
+      <p>{{ area.summary }}</p>
+    </div>
+  </article>
+</div>
 {%- endmacro -%}
 
 {#- A Member's card on Lab Members. Its id is the Member's identifier, so a

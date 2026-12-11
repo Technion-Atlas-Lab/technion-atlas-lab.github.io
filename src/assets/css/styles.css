@@ -137,6 +137,14 @@ p {
 .section--paper {
   background: var(--paper-2);
 }
+/* A navy band, as Adesnik's "Recent work" on Home. */
+.section--navy {
+  background: var(--navy-900);
+  color: var(--on-dark-text);
+}
+.section--navy h2 {
+  color: var(--on-dark);
+}
 .eyebrow {
   font-family: var(--font-body);
   font-weight: 600;
@@ -146,7 +154,8 @@ p {
   color: var(--violet-deep);
   margin: 0 0 1rem;
 }
-.page-hero .eyebrow {
+.page-hero .eyebrow,
+.section--navy .eyebrow {
   color: var(--violet);
 }
 .section-head {
@@ -218,6 +227,7 @@ main:focus {
 }
 .hero,
 .page-hero,
+.section--navy,
 .site-footer {
   --focus: var(--teal);
 }
@@ -249,7 +259,16 @@ main:focus {
   color: var(--navy-900);
 }
 /* The second button beside an accent one: a hairline, so the accent button
-   stays the obvious first choice. */
+   stays the obvious first choice. --ghost is for a dark ground, --outline
+   for a light one. */
+.btn--ghost {
+  border-color: var(--line-light);
+  color: var(--on-dark);
+}
+.btn--ghost:hover {
+  border-color: var(--violet);
+  color: var(--violet);
+}
 .btn--outline {
   border-color: var(--line);
   color: var(--navy);
@@ -532,10 +551,13 @@ main:focus {
 }
 
 /* ---------- Footer ---------- */
+/* The hairline marks where the footer starts below a navy band, such as
+   Home's Recent Work; under a light section it is too faint to notice. */
 .site-footer {
   background: var(--navy-900);
   color: var(--on-dark-soft);
   padding-top: clamp(3rem, 6vw, 4.5rem);
+  border-top: 1px solid var(--line-light);
 }
 .site-footer a {
   color: var(--on-dark-text);
@@ -904,6 +926,19 @@ a.partner__tile:hover {
 .pub-empty {
   color: var(--muted);
 }
+/* A row in a navy band: the accent and the text in their versions for dark. */
+.section--navy .pub {
+  border-top-color: var(--line-light);
+}
+.section--navy .pub__year {
+  color: var(--violet);
+}
+.section--navy .pub__title a:hover {
+  color: var(--violet-bright);
+}
+.section--navy .pub__meta {
+  color: var(--on-dark-muted);
+}
 /* Pills, so a row's Research Areas read as tags rather than as more links to
    the paper like DOI, arXiv and PDF above them. */
 .pub__areas {
@@ -993,6 +1028,75 @@ a.partner__tile:hover {
 .feature__more a:hover {
   color: var(--violet-deep);
   border-bottom-color: var(--violet-deep);
+}
+
+/* Home's Research Area cards, after Adesnik's: three to a row, each lifting
+   on hover while its image zooms under the dot grid. */
+.research-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.25rem, 3vw, 2rem);
+}
+/* Full height, so the cards in a row match whatever their text's length. */
+.research-card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  transition: transform 0.35s var(--ease-out), box-shadow 0.35s var(--ease-out);
+}
+.research-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lift);
+}
+/* The image zooms inside its frame, so it never spills over the title. */
+.research-card__media {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  background: linear-gradient(150deg, var(--navy-700), var(--navy-900));
+}
+.research-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s var(--ease-out);
+}
+.research-card:hover .research-card__media img {
+  transform: scale(1.045);
+}
+.research-card__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(var(--dot) 1.1px, transparent 1.3px);
+  background-size: 18px 18px;
+  opacity: 0.5;
+}
+.research-card__body {
+  padding: 1.5rem 1.5rem 1.75rem;
+}
+.research-card__body h3 {
+  font-size: 1.4rem;
+  margin-bottom: 0.5rem;
+}
+.research-card__link {
+  color: inherit;
+  text-decoration: none;
+}
+.research-card__link:hover {
+  color: var(--navy);
+  text-decoration: underline;
+  text-decoration-color: var(--violet);
+}
+.research-card__body p {
+  color: var(--muted);
+  margin: 0;
+  font-size: 0.98rem;
 }
 
 /* A Research Area's page: a breadcrumb, then its Publications, numbered. */
@@ -1270,6 +1374,9 @@ a.partner__tile:hover {
   .site-footer__grid {
     grid-template-columns: 1fr;
     gap: 2rem;
+  }
+  .research-cards {
+    grid-template-columns: 1fr;
   }
 }
 

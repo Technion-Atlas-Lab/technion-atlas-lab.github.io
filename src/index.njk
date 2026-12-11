@@ -2,6 +2,7 @@
 layout: layouts/base.njk
 permalink: /
 ---
+{%- from "components/cards.njk" import researchAreaCard, recentPublicationRow %}
 {#- Home: who the lab is, within seconds. The full name says what ATLAS
     stands for (#118). #}
 <section class="hero">
@@ -22,6 +23,10 @@ permalink: /
         {%- for line in site.fullName %}{{ line }}{% if not loop.last %}<br />{% endif %}{% endfor -%}
       </p>
       <p class="hero__sub">{{ site.mission }}</p>
+      <div class="btn-row">
+        <a class="btn btn--accent" href="/research/">Explore Our Research</a>
+        <a class="btn btn--ghost" href="/positions/">Join the Lab</a>
+      </div>
     </div>
   </div>
 </section>
@@ -36,3 +41,50 @@ permalink: /
     </div>
   </div>
 </section>
+
+{#- Adesnik's "Areas of focus": a card per Research Area that at least one
+    Publication lists (shownResearchAreas, in eleventy.config.js), so no card
+    leads to a page that was not built. #}
+{%- set areas = research.areas | shownResearchAreas(publications) %}
+{%- if areas.length %}
+<section class="section section--paper">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <p class="eyebrow">Research</p>
+      <h2>Our Research Areas</h2>
+    </div>
+    <div class="research-cards">
+      {%- for area in areas %}
+      {{ researchAreaCard(area) }}
+      {%- endfor %}
+    </div>
+    <div class="btn-row">
+      <a class="btn btn--accent" href="/research/">More About Our Research</a>
+    </div>
+  </div>
+</section>
+{%- endif %}
+
+{#- Adesnik's navy "Recent work" band: the latest three published
+    Publications, the first three of the Published list on Publications.
+    Preprints stay there, in a section of their own, so none is mistaken for
+    peer-reviewed work. #}
+{%- set latest = (publications.published | newestFirst).slice(0, 3) %}
+{%- if latest.length %}
+<section class="section section--navy">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <p class="eyebrow">Publications</p>
+      <h2>Recent Work</h2>
+    </div>
+    <ul class="pub-list">
+      {%- for publication in latest %}
+      {{ recentPublicationRow(publication) }}
+      {%- endfor %}
+    </ul>
+    <div class="btn-row">
+      <a class="btn btn--accent" href="/publications/">All Publications</a>
+    </div>
+  </div>
+</section>
+{%- endif %}

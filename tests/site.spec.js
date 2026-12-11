@@ -342,6 +342,66 @@ test.describe('a banner photo', () => {
   }
 });
 
+// Home, read against the data: it holds for any content.
+test.describe('Home', () => {
+  const { areas } = JSON.parse(readFileSync('src/_data/research.json', 'utf8'));
+  const publications = JSON.parse(readFileSync('src/_data/publications.json', 'utf8'));
+  const all = [...publications.preprints, ...publications.published];
+
+  test("the banner's buttons lead to Research, then Positions", async ({ page }) => {
+    for (const [place, address] of ['/research/', '/positions/'].entries()) {
+      await page.goto('/');
+      const banner = page.getByRole('main').locator('section').filter({ has: page.getByRole('heading', { level: 1 }) });
+      const links = banner.getByRole('link');
+      await expect(links, 'links in the banner').toHaveCount(2);
+      await links.nth(place).click();
+      await expect(page).toHaveURL(address);
+    }
+  });
+
+  test('shows a card for each Research Area a Publication lists, leading to its page', async ({ page }) => {
+    const shown = areas.filter((area) => all.some((publication) => publication.researchAreas?.includes(area.id)));
+    test.skip(!shown.length, 'no Publication lists a Research Area');
+    await page.goto('/');
+    const main = page.getByRole('main');
+    const titles = (await main.getByRole('heading', { level: 3 }).allInnerTexts()).map(squash);
+    expect(titles, 'the Research Areas, in the order of research.json').toEqual(shown.map((area) => squash(area.title)));
+    for (const area of shown) {
+      await expect(main.getByRole('link', { name: squash(area.title), exact: true }), `${area.id}'s card`).toHaveAttribute('href', `/research/${area.id}/`);
+    }
+  });
+
+  test('shows the latest three published Publications, never a Preprint, then leads to Publications', async ({ page }) => {
+    const { published } = publications;
+    test.skip(!published.length, 'no Publication is published');
+    await page.goto('/');
+    const main = page.getByRole('main');
+    const rows = (await main.getByRole('listitem').allInnerTexts()).map(squash);
+    expect(rows.length, 'rows').toBe(Math.min(3, published.length));
+
+    // Each row's place in the published list: the longest title it contains,
+    // so a title that begins another is not mistaken for it.
+    const order = rows.map((row) => {
+      const matches = published.map((entry, index) => ({ index, title: squash(entry.title) })).filter(({ title }) => row.includes(title));
+      return matches.sort((a, b) => b.title.length - a.title.length)[0]?.index;
+    });
+    for (const [place, index] of order.entries()) {
+      expect(index, `row ${place + 1} is a published Publication: "${rows[place]}"`).toBeDefined();
+      const { year, title, authors, venue } = published[index];
+      for (const part of [String(year), title, authors, venue]) expect(rows[place], `"${title}" shows ${part}`).toContain(squash(part));
+    }
+    // Newest year first, in file order within a year, and none left out is newer.
+    const comesBefore = (a, b) => published[a].year > published[b].year || (published[a].year === published[b].year && a < b);
+    for (let i = 1; i < order.length; i++) expect(comesBefore(order[i - 1], order[i]), `row ${i} comes before row ${i + 1}`).toBe(true);
+    for (const [index, { title }] of published.entries()) {
+      if (!order.includes(index)) expect(comesBefore(order.at(-1), index), `"${title}" is older than every row shown`).toBe(true);
+    }
+
+    await main.locator('a[href="/publications/"]').click();
+    await expect(page).toHaveURL('/publications/');
+  });
+});
+
 test.describe("the agent network behind Home's banner", () => {
   // Every shape of the network as drawn at this moment, so any motion changes it.
   const drawing = (network) => network.evaluate((svg) => svg.innerHTML);

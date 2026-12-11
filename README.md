@@ -22,7 +22,7 @@ person or item, and what to fix. Nothing is published until a later push fixes i
 | The menu: which pages it lists, their names and order | `menu` in [`src/_data/site.json`](src/_data/site.json); each `url` must match a page's `permalink` |
 | The affiliations, or the links to the Technion's accessibility statement and privacy policy in the footer | [`src/_data/site.json`](src/_data/site.json) |
 | The site's address (at Go-live) | `url` in [`src/_data/site.json`](src/_data/site.json), and in [`.github/ISSUE_TEMPLATE/config.yml`](.github/ISSUE_TEMPLATE/config.yml) and [`report-a-problem.yml`](.github/ISSUE_TEMPLATE/report-a-problem.yml) |
-| Home: the banner and the About band | [`src/index.njk`](src/index.njk) (the name, full name, mission and description on it come from `site.json`); the banner's height is `.hero` in [`src/assets/css/styles.css`](src/assets/css/styles.css) |
+| Home: the banner and its buttons, the About band, and the eyebrows, headings and buttons of the Research Areas and the Recent Work band | [`src/index.njk`](src/index.njk) (the name, full name, mission and description on it come from `site.json`, the Research Area cards from `research.json` and the latest three published Publications from `publications.json`); the banner's height is `.hero` in [`src/assets/css/styles.css`](src/assets/css/styles.css) |
 | Home's agent network: how many agents it has, how its messages move and what an agent does when pointed at | The settings in capitals at the top of the agent network, at the end of [`src/assets/js/main.js`](src/assets/js/main.js); its colours are `.hero__network` in [`src/assets/css/styles.css`](src/assets/css/styles.css) |
 | Contact: the banner's eyebrow, title and intro, and the page's wording | [`src/contact.njk`](src/contact.njk) |
 | The Members on Lab Members: who is in the lab, their role, photo and email | [`src/_data/members.json`](src/_data/members.json) (see [Adding a person](#adding-a-person-and-their-photo)) |
@@ -44,9 +44,9 @@ person or item, and what to fix. Nothing is published until a later push fixes i
 | A Research Area's image | Commit it to [`src/assets/images/research/`](src/assets/images/research/) and set the area's `image` to `/assets/images/research/<file>` |
 | Research: the banner's eyebrow, title and intro, and the heading above the Research Areas | [`src/research.njk`](src/research.njk) |
 | A Research Area's page: the banner's eyebrow, the breadcrumb, the heading and the buttons. Its title and summary come from `research.json` | [`src/research-area.njk`](src/research-area.njk) |
-| How a Research Area's row on Research, or a Publication on an area's page, looks, and the "Publications in this research area" link | `researchAreaRow` and `publicationDetail` in [`src/_includes/components/cards.njk`](src/_includes/components/cards.njk) |
+| How a Research Area's row on Research, its card on Home, or a Publication on an area's page, looks, and the "Publications in this research area" link | `researchAreaRow`, `researchAreaCard` and `publicationDetail` in [`src/_includes/components/cards.njk`](src/_includes/components/cards.njk) |
 | Publications: the banner's eyebrow, title and intro, the section headings and the search box's wording | [`src/publications.njk`](src/publications.njk) |
-| How a Publication's row looks: its year, title, authors, venue, links and Research Areas | `publicationRow` in [`src/_includes/components/cards.njk`](src/_includes/components/cards.njk). The DOI, arXiv and PDF links themselves, which News's "The paper:" line uses too, are `publicationLinks` in [`eleventy.config.js`](eleventy.config.js) |
+| How a Publication's row looks: its year, title, authors, venue, links and Research Areas. Its shorter row in Home's Recent Work band is `recentPublicationRow` | `publicationRow` in [`src/_includes/components/cards.njk`](src/_includes/components/cards.njk). The DOI, arXiv and PDF links themselves, which News's "The paper:" line uses too, are `publicationLinks` in [`eleventy.config.js`](eleventy.config.js) |
 | The News items: add, change or remove one (see [Adding a News item](#adding-a-news-item)) | [`src/_data/news.json`](src/_data/news.json) |
 | News: the banner's eyebrow, title and intro, and how a News item looks | [`src/news.njk`](src/news.njk) |
 | The News types and the label each shows | `NEWS_TYPES` in [`eleventy.config.js`](eleventy.config.js) |
@@ -92,7 +92,8 @@ conference. Add a Publication to the top of its list:
   area's page, and its row on Publications links to them. Leave it out, or write `[]`, for a
   Publication in no Research Area.
 - The page lists each list newest year first, so the place in the file matters only within a
-  year: there, the file's order is kept. When a Preprint is published, move it from `preprints`
+  year: there, the file's order is kept. Home's Recent Work band shows the first three of the
+  published list, in that order; it never shows a Preprint. When a Preprint is published, move it from `preprints`
   to `published` and update its venue and year.
 - The build stops with a message naming the Publication and the problem when a required field is
   empty, a year is not a number, or `researchAreas` names a Research Area that is not in
@@ -102,8 +103,9 @@ conference. Add a Publication to the top of its list:
 ### Adding a Research Area
 
 Research Areas live in [`src/_data/research.json`](src/_data/research.json): first `intro`, the
-paragraph at the top of the Research page, then the `areas`, in the order Research shows them.
-Research gives each area a row, its image and its text swapping sides from one row to the next.
+paragraph at the top of the Research page, then the `areas`, in the order Research and Home show
+them. Research gives each area a row, its image and its text swapping sides from one row to the
+next; Home gives each a card, three to a row.
 
 ```json
 {
@@ -117,12 +119,13 @@ Research gives each area a row, its image and its text swapping sides from one r
 - Every field is required.
 - `id`: lowercase letters, digits and hyphens, different for each area. The area's page is at
   `/research/agent-security/`, and Publications list it by this id.
-- `image`: the picture beside the area on Research. A landscape picture of about 1200 × 900
-  pixels shows best: Research crops it to fill a 4:3 frame. Commit it as it is to
+- `image`: the picture beside the area on Research and at the top of its card on Home. A
+  landscape picture of about 1200 × 900 pixels shows best: Research crops it to fill a 4:3
+  frame, and Home a wider 16:10 one, both keeping its middle. Commit it as it is to
   [`src/assets/images/research/`](src/assets/images/research/).
 - **An area appears on its own once a Publication lists it** (see
-  [Adding a Publication](#adding-a-publication)). Until then it is not on Research and has no
-  page, so an area is never shown empty.
+  [Adding a Publication](#adding-a-publication)). Until then it is not on Research or Home and
+  has no page, so an area is never shown empty.
 - The build stops with a message naming the area and the problem when a field is empty, an id is
   repeated or malformed, or the image file is missing.
 
@@ -274,7 +277,10 @@ Install [Node.js](https://nodejs.org/) 22.12 or newer, then:
   follows "Meet our alumni" from Lab Members and checks that it reaches Alumni, showing
   everyone in `alumni.json`. On each page whose settings name a `bannerPhoto`, it checks that
   the photo scrolls more slowly than the page on a wide screen, and with it on a phone and when
-  the system asks for reduced motion. On Home, it checks that the agent network moves, stops
+  the system asks for reduced motion. On Home, it checks that the banner's two buttons lead to
+  Research and Positions, that Home shows a card for each Research Area a Publication lists,
+  leading to its page, and the latest three published Publications, newest first, with a link
+  to Publications, read from the data; and that the agent network moves, stops
   while scrolled out of view, stands still when the system asks for reduced motion, and that an
   agent under the mouse pops up until the mouse moves away. On Projects, it follows each Project
   Supervisor's name and checks that it lands on that Member's card on Lab Members.
