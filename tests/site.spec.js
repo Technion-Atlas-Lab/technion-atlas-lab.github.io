@@ -74,6 +74,23 @@ test.describe('the menu on a phone', () => {
   });
 });
 
+test("the header's logo is drawn on a see-through ground, so it can sit on any colour", async ({ page }) => {
+  await page.goto('/');
+  // decode() fails unless the browser can draw the file, as it can't when
+  // the server sends it with the wrong type.
+  const logo = await page.locator('.brand__logo').evaluate(async (image) => {
+    await image.decode();
+    const canvas = document.createElement('canvas');
+    canvas.width = image.naturalWidth;
+    canvas.height = image.naturalHeight;
+    const context = canvas.getContext('2d');
+    context.drawImage(image, 0, 0);
+    return { width: image.naturalWidth, cornerAlpha: context.getImageData(0, 0, 1, 1).data[3] };
+  });
+  expect(logo.width, "the logo's drawn width").toBeGreaterThan(0);
+  expect(logo.cornerAlpha, "the opacity of the logo's top-left corner").toBe(0);
+});
+
 // The Publications page, read against the data: it holds for any content.
 test.describe('the Publications page', () => {
   const publications = JSON.parse(readFileSync('src/_data/publications.json', 'utf8'));

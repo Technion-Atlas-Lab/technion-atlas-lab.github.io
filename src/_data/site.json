@@ -7,7 +7,7 @@
   "mission": "We research how to make AI agents secure and trustworthy.",
   "description": "The ATLAS lab is Prof. Avi Mendelson's research group in the Faculty of Computer Science at the Technion, working on the security of AI agents.",
   "url": "https://technion-atlas-lab.github.io",
-  "logo": "/assets/images/logo.avif",
+  "logo": "/assets/images/logo.svg",
   "menu": [
     { "label": "Research", "url": "/research/" },
     { "label": "Lab Members", "url": "/lab-members/" },
