@@ -28,9 +28,8 @@
   });
 })();
 
-// The Publications search. The page lists every Publication without
-// JavaScript; this shows the search box and narrows the list as the visitor
-// types. A row matches when each typed word is in its title, authors, venue or
+// The Publications search narrows the list as the visitor types. Without
+// JavaScript the page lists every Publication. A row matches when each typed word is in its title, authors, venue or
 // year, so "smith 2024" finds Smith's Publications of 2024.
 (function () {
   const filter = document.querySelector("[data-pub-filter]");
@@ -61,7 +60,6 @@
 
   input.addEventListener("input", update);
   update();
-  filter.hidden = false;
 })();
 
 // Reveal-on-scroll. Elements tagged [data-reveal] start hidden in CSS (only

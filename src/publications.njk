@@ -3,7 +3,7 @@ layout: layouts/page.njk
 permalink: /publications/
 title: Publications
 eyebrow: Preprints, journals and conferences
-intro: The Lab's Preprints, then its Publications in journals and at conferences, newest first. Each links to its DOI, arXiv page or PDF.
+intro: Publications from the ATLAS Lab.
 description: ATLAS Lab's Preprints and published Publications, each with a link to read it.
 ---
 {%- from "components/cards.njk" import publicationRow -%}
@@ -25,9 +25,7 @@ description: ATLAS Lab's Preprints and published Publications, each with a link 
 
 <section class="section">
   <div class="wrap measure-wide">
-    {#- The search works only with JavaScript, which shows it. Without
-        JavaScript every Publication is listed and no dead search box shows. #}
-    <div class="pub-filter" data-pub-filter hidden>
+    <div class="pub-filter" data-pub-filter>
       <label for="pub-search" class="visually-hidden">Search Publications</label>
       <input type="search" id="pub-search" class="pub-filter__input" placeholder="Search by title, author, venue or year…" autocomplete="off" />
       <p class="pub-filter__count" role="status" data-pub-count></p>
