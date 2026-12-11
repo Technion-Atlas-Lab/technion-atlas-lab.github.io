@@ -16,7 +16,9 @@ const permalink = (data) => `/research/${data.area.id}/`;
 const eyebrow = "Research area";
 const eleventyComputed = {
   title: (data) => data.area.title,
-  intro: (data) => data.area.summary,
+  // The summary ends in a full stop as a paragraph on Research, but a banner
+  // intro takes none (CODING_STANDARDS.md).
+  intro: (data) => data.area.summary.replace(/\.\s*$/, ""),
   description: (data) => data.area.summary,
 };
 ---

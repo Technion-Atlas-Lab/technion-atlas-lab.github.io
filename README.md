@@ -53,7 +53,7 @@ person or item, and what to fix. Nothing is published until a later push fixes i
 | How a News item names its related Publication: its title, venue and year | `publicationCitation` in [`src/_includes/components/cards.njk`](src/_includes/components/cards.njk) |
 | What the build checks in the content, and its messages | The content checks in [`eleventy.config.js`](eleventy.config.js) |
 | The page-not-found page | [`src/404.njk`](src/404.njk) |
-| An inner page's banner: its eyebrow, title, intro and photo | The `eyebrow`, `title`, `intro` and `bannerPhoto` at the top of that page's file in [`src/`](src/) (see [Adding a banner photo](#adding-a-banner-photo)) |
+| An inner page's banner: its eyebrow, title, intro and photo | The `eyebrow`, `title`, `intro` and `bannerPhoto` at the top of that page's file in [`src/`](src/) (see [Adding a banner photo](#adding-a-banner-photo)). An intro ends without a full stop |
 | A banner photo | A file in [`src/assets/images/banners/`](src/assets/images/banners/), named in the page's `bannerPhoto` (see [Adding a banner photo](#adding-a-banner-photo)) |
 | How a page is described to search engines and in shared links | The `description` at the top of that page's file in [`src/`](src/); a page without one uses `description` in `site.json` |
 | What the feedback forms ask | [`.github/ISSUE_TEMPLATE/report-a-problem.yml`](.github/ISSUE_TEMPLATE/report-a-problem.yml), [`.github/ISSUE_TEMPLATE/suggest-an-idea.yml`](.github/ISSUE_TEMPLATE/suggest-an-idea.yml) |
@@ -344,6 +344,8 @@ here, so a new Maintainer gets the whole workflow by cloning the repo:
 - `CLAUDE.md`: the agent's instructions for this repo: the workflow, when a change is done, and
   the rules.
 - `GLOSSARY.md`: the lab's vocabulary (Member, Publication, Research Area, ...).
+- `CODING_STANDARDS.md`: the standards for the code and the page text, such as no full stop at
+  the end of a banner intro.
 - `docs/adr/`: why the big decisions were made.
 - `docs/agents/`: how agents use the issue tracker, triage labels and domain docs.
 - `docs/research/adesnik-inventory.md`: the Adesnik Lab's site, the model for this site's
