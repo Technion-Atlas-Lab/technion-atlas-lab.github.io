@@ -47,7 +47,7 @@ _Avoid_: funder, sponsor, collaborator
 
 **Member**:
 A person in the lab now, holding one role: Lab Director, Postdoctoral Fellow, PhD Student, MSc Student or Undergraduate Student. A person who has left is an Alumnus, not a Member.
-_Avoid_: current Member, researcher, Postdoctoral Researcher
+_Avoid_: current Member, Postdoctoral Researcher
 
 **Alumnus** (plural **Alumni**):
 A person who used to be a Member.
