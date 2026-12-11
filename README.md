@@ -33,6 +33,11 @@ person or item, and what to fix. Nothing is published until a later push fixes i
 | The Partners on Collaborating with: each has a `name`, and optionally a `link` to its site and a `logo`. A Partner without a logo is shown by its name. The build stops if a name is empty or a logo file is missing | [`src/_data/partners.json`](src/_data/partners.json) |
 | A Partner's logo | Commit it to [`src/assets/images/partners/`](src/assets/images/partners/) and set the Partner's `logo` to `/assets/images/partners/<file>`. A wide logo on a transparent or white ground shows best; it is drawn up to 52 px tall |
 | Collaborating with: the banner's eyebrow, title and intro | [`src/collaborating-with.njk`](src/collaborating-with.njk) |
+| The Student Projects on Projects: add, change or delete one. Delete a project once it is no longer offered (see [Adding a Student Project](#adding-a-student-project)) | [`src/_data/projects.json`](src/_data/projects.json) |
+| A Student Project's PDF | Commit it to [`src/assets/projects/`](src/assets/projects/) and set the project's `pdf` to `/assets/projects/<file>.pdf` |
+| A Student Project's image | Commit it to [`src/assets/images/projects/`](src/assets/images/projects/) and set the project's `image` to `/assets/images/projects/<file>` (see [Adding a Student Project](#adding-a-student-project)) |
+| Projects: the banner's eyebrow, title and intro | [`src/projects.njk`](src/projects.njk) |
+| How a Student Project looks: its title, Project Supervisors, description, PDF link and image | `studentProjectCard` in [`src/_includes/components/cards.njk`](src/_includes/components/cards.njk) |
 | The Publications: add, change or remove one (see [Adding a Publication](#adding-a-publication)) | [`src/_data/publications.json`](src/_data/publications.json) |
 | A Publication's Research Areas | Its `researchAreas` in [`src/_data/publications.json`](src/_data/publications.json) (see [Adding a Publication](#adding-a-publication)) |
 | The Research Areas: add, change or remove one, and the intro at the top of Research (see [Adding a Research Area](#adding-a-research-area)) | [`src/_data/research.json`](src/_data/research.json) |
@@ -150,6 +155,38 @@ file's order.
   empty, the type is not one of the four, the date is not a day written year-month-day, or no
   Publication has the `publication` title.
 
+### Adding a Student Project
+
+Student Projects live in [`src/_data/projects.json`](src/_data/projects.json), a list the
+Projects page shows in the file's order. It lists only the projects the lab offers now: when a
+project is no longer offered, delete its entry. Add one like this:
+
+```json
+{
+  "title": "The Student Project's title",
+  "projectSupervisors": ["jane-doe", "john-smith"],
+  "description": "A short description of what the student will do.",
+  "image": "/assets/images/projects/the-project.jpg",
+  "pdf": "/assets/projects/the-project.pdf"
+}
+```
+
+- `title`, `projectSupervisors` and `description` are required. Students' names never appear
+  on a Student Project.
+- `projectSupervisors` lists one or more Members by their `id` in
+  [`src/_data/members.json`](src/_data/members.json), between `[` and `]` even for one. Each
+  name on the page links to that Member's card on Lab Members, where students find their email.
+- `image` is optional: a picture of the project, shown on the right of its card (above the text
+  on a phone). Without one, the text takes the card's whole width. It is shown at 4:3, so an
+  image of about 1200 × 900 pixels fits best; another shape is cropped to fit. Commit it to
+  [`src/assets/images/projects/`](src/assets/images/projects/).
+- `pdf` is optional: a PDF with more details, committed to
+  [`src/assets/projects/`](src/assets/projects/). Leave it out and the project shows no
+  "Details (PDF)" link.
+- The build stops with a message naming the Student Project and the problem when a required
+  field is empty, an image or PDF file is missing, or a Project Supervisor is not a Member: an
+  Alumnus, someone outside the lab or a misspelt id.
+
 ### Adding a person and their photo
 
 A Member goes in [`src/_data/members.json`](src/_data/members.json), in the group for their
@@ -162,7 +199,8 @@ people appear in the order of the file.
 ```
 
 - `id`: lowercase letters, digits and hyphens, different for each Member. Their card's
-  address is `/lab-members/#jane-doe`.
+  address is `/lab-members/#jane-doe`, and a Student Project names them by it as its Project
+  Supervisor.
 - `role`: one of Lab Director, Postdoctoral Fellow, PhD Student, MSc Student or Undergraduate
   Student.
 - `photo`: `null` for no photo; the card then shows their initials (an Initials avatar).
@@ -182,6 +220,10 @@ rest with where they are now:
 ```
 
 `photo` and `link` are optional; with a `link`, their name on Alumni leads there.
+
+A Project Supervisor must be a Member, so the build stops while a Student Project still names
+someone who has left. Give the project another Project Supervisor in
+[`src/_data/projects.json`](src/_data/projects.json), or delete it.
 
 ### Adding a banner photo
 
@@ -234,7 +276,8 @@ Install [Node.js](https://nodejs.org/) 22.12 or newer, then:
   the photo scrolls more slowly than the page on a wide screen, and with it on a phone and when
   the system asks for reduced motion. On Home, it checks that the agent network moves, stops
   while scrolled out of view, stands still when the system asks for reduced motion, and that an
-  agent under the mouse pops up until the mouse moves away.
+  agent under the mouse pops up until the mouse moves away. On Projects, it follows each Project
+  Supervisor's name and checks that it lands on that Member's card on Lab Members.
 
 They assert nothing about what a page says, apart from the words "Meet our alumni" on Lab
 Members, so editing the JSON content never breaks them. The build itself checks the content:
@@ -259,7 +302,8 @@ then the custom domain is set in Settings → Pages and `url` in `site.json` cha
 ```
 src/
   _data/            the content (edit these): site.json (the site settings), members.json,
-                    alumni.json, partners.json, publications.json, news.json, research.json
+                    alumni.json, partners.json, publications.json, news.json, research.json,
+                    projects.json
   _includes/
     layouts/        base.njk (the page shell), page.njk (the inner-page banner)
     partials/       header.njk, footer.njk
@@ -267,7 +311,8 @@ src/
   assets/           css/styles.css, js/main.js, images/ (images/people/: Members' and
                     Alumni's photos; images/partners/: Partners' logos; images/research/:
                     the Research Areas' images; images/banners/: the inner pages' banner
-                    photos)
+                    photos; images/projects/: Student Projects' images), projects/
+                    (Student Projects' PDFs)
   *.njk             one file per page; research-area.njk makes one page per Research Area
 eleventy.config.js  the Eleventy configuration and the content checks
 tests/              check-site.js, site.spec.js, serve.js (serves _site/ for the spec)

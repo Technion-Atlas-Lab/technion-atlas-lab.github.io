@@ -4,6 +4,8 @@ The public website of ATLAS Lab at the Technion: who is in the lab, what it rese
 
 ## Language
 
+The terms are capitalized here, and in the code, the README and the build's messages, to mark them as terms. The site's pages write them as ordinary English: lowercase in the middle of a sentence ("contact the listed project supervisor"), capitalized only at the start of a sentence or a label. Names keep their capitals: ATLAS Lab and the pages' names, such as Lab Members.
+
 ### The lab
 
 **ATLAS Lab**:
@@ -28,7 +30,7 @@ Where a Publication appeared: its journal or conference, or, for a Preprint, its
 
 **Student Project**:
 A project the lab currently offers to students, with one or more Project Supervisors. It is removed from the site once it is no longer offered; students' names never appear on it.
-_Avoid_: Offered Student Project, Completed Student Project
+_Avoid_: Completed Student Project
 
 **Project Supervisor**:
 A Member who supervises a Student Project and whom students contact about it. Never an Alumnus or anyone outside the lab.

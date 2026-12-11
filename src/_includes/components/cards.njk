@@ -126,3 +126,32 @@
   </div>
 </article>
 {%- endmacro -%}
+
+{#- A Student Project on Projects, with its image, when it has one, on the
+    right. Each Project Supervisor's name leads to their card on Lab Members,
+    where a student finds their email. The PDF link also names the project,
+    hidden from view, so a screen reader's list of links tells one
+    "Details (PDF)" from the next. The image only illustrates the project its
+    title already names, so a screen reader skips it (alt=""). -#}
+{%- macro studentProjectCard(project, members) -%}
+{%- set projectSupervisors = project.projectSupervisors | membersWithIds(members) -%}
+<article class="project" data-reveal>
+  <div class="project__body">
+    <h2 class="project__title">{{ project.title }}</h2>
+    <p class="project__supervisors">
+      <span class="project__label">{{ "Project supervisors:" if projectSupervisors.length > 1 else "Project supervisor:" }}</span>
+      {% for member in projectSupervisors -%}
+      <a href="/lab-members/#{{ member.id }}">{{ member.name }}</a>
+      {%- if loop.revindex == 2 %} and {% elif not loop.last %}, {% endif -%}
+      {%- endfor %}
+    </p>
+    <p class="project__description">{{ project.description }}</p>
+    {%- if project.pdf %}
+    <p class="project__links"><a href="{{ project.pdf }}">Details (PDF)<span class="visually-hidden">: {{ project.title }}</span></a></p>
+    {%- endif %}
+  </div>
+  {%- if project.image %}
+  <img class="project__image" src="{{ project.image }}" alt="" loading="lazy" width="1200" height="900" />
+  {%- endif %}
+</article>
+{%- endmacro -%}

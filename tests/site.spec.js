@@ -193,6 +193,31 @@ test.describe('the Research Areas', () => {
   });
 });
 
+// A student follows a Project Supervisor's name to their card to find their
+// email, so every name on Projects must land on the right card.
+test('each Project Supervisor on Projects links to that Member\'s card on Lab Members', async ({ page }) => {
+  const projects = JSON.parse(readFileSync('src/_data/projects.json', 'utf8'));
+  const { groups } = JSON.parse(readFileSync('src/_data/members.json', 'utf8'));
+  const members = new Map(groups.flatMap((group) => group.people).map((member) => [member.id, member]));
+
+  for (const project of projects) {
+    for (const id of project.projectSupervisors) {
+      const { name } = members.get(id);
+      await page.goto('/projects/');
+      const studentProject = page
+        .getByRole('main')
+        .getByRole('article')
+        .filter({ has: page.getByRole('heading', { name: project.title, exact: true }) });
+      await studentProject.getByRole('link', { name, exact: true }).click();
+
+      await expect(page).toHaveURL(`/lab-members/#${id}`);
+      const card = page.locator(':target');
+      await expect(card.getByRole('heading', { name, exact: true }), `the card ${name}'s link lands on`).toBeVisible();
+      await expect(card, `${name}'s card, in view`).toBeInViewport();
+    }
+  }
+});
+
 test('"Meet our alumni" on Lab Members leads to the Alumni page, which shows every Alumnus', async ({ page }) => {
   const { people } = JSON.parse(readFileSync('src/_data/alumni.json', 'utf8'));
 

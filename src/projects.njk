@@ -1,0 +1,19 @@
+---
+layout: layouts/page.njk
+permalink: /projects/
+title: Projects
+eyebrow: For students
+intro: The following projects are proposed for graduate (M.Sc., Ph.D.) and undergraduate students in the faculty. For more details or to register, contact the listed project supervisor by email
+description: The student projects ATLAS Lab offers to graduate and undergraduate students, and the project supervisor to contact about each.
+---
+{%- from "components/cards.njk" import studentProjectCard %}
+{#- The TDK lab's projects page in this site's design: the Student Projects
+    offered now, in the order of projects.json. A project no longer offered
+    is deleted from the file, so there is no list of past ones. #}
+<section class="section">
+  <div class="wrap">
+    {%- for project in projects %}
+    {{ studentProjectCard(project, members) }}
+    {%- endfor %}
+  </div>
+</section>

@@ -1,0 +1,15 @@
+[
+  {
+    "title": "Example project one: a placeholder title for an offered project",
+    "projectSupervisors": ["member-name-one", "member-name-two"],
+    "description": "Placeholder description. This is not a real student project: the text shows where a short description of what the student will build will appear once real content is added.",
+    "image": "/assets/images/projects/placeholder-project.jpg",
+    "pdf": "/assets/projects/example-project-one.pdf"
+  },
+  {
+    "title": "Example project two: a placeholder title for an offered project",
+    "projectSupervisors": ["member-name-three"],
+    "description": "Placeholder description. This is not a real student project: the text shows where a short description of what the student will build will appear once real content is added.",
+    "image": "/assets/images/projects/placeholder-project.jpg"
+  }
+]

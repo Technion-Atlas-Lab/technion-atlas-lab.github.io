@@ -30,14 +30,8 @@ function partnerProblems() {
     if (!named) {
       problems.push(`${PARTNERS}: ${partnerLabel} has an empty name. Every Partner needs one: it is shown when there is no logo, and read out in place of the logo.`);
     }
-    const logo = partner.logo ? String(partner.logo) : '';
-    const file = join('src', logo);
-    // Only files under src/assets/ are published, at /assets/.
-    if (logo && !logo.startsWith('/assets/')) {
-      problems.push(`${PARTNERS}: ${partnerLabel} names the logo "${logo}", which is not under /assets/. ${LOGO_EXAMPLE}`);
-    } else if (logo && !(existsSync(file) && statSync(file).isFile())) {
-      problems.push(`${PARTNERS}: ${partnerLabel} names the logo "${logo}", but there is no file at ${file}. Add it there, correct the path, or remove "logo" to show the Partner's name instead.`);
-    }
+    const logo = fileProblem(PARTNERS, partnerLabel, 'logo', partner.logo, LOGO_EXAMPLE, 'remove "logo" to show the Partner\'s name instead');
+    if (logo) problems.push(logo);
     return problems;
   });
 }
@@ -173,19 +167,28 @@ function readData(file) {
   }
 }
 
-// What is wrong with a person's photo, or null when it is fine or there is
-// none. Only files under src/assets/ are published, at /assets/. `otherwise`
-// is how to do without the photo.
-function photoProblem(file, personLabel, photo, otherwise) {
-  if (!photo) return null;
-  const path = join('src', String(photo));
-  if (!String(photo).startsWith('/assets/')) {
-    return `${file}: ${personLabel} names the photo "${photo}", which is not under /assets/. ${PHOTO_EXAMPLE}`;
+// What is wrong with a file the content names (a logo, photo or PDF), or null
+// when it is fine or there is none. Only files under src/assets/ are
+// published, at /assets/. `example` shows how its address is written, and
+// `otherwise` is how to do without the file.
+function fileProblem(file, itemLabel, kind, address, example, otherwise) {
+  if (!address) return null;
+  const path = join('src', String(address));
+  if (!String(address).startsWith('/assets/')) {
+    return `${file}: ${itemLabel} names the ${kind} "${address}", which is not under /assets/. ${example}`;
   }
   if (!(existsSync(path) && statSync(path).isFile())) {
-    return `${file}: ${personLabel} names the photo "${photo}", but there is no file at ${path}. Add it there, correct the path, or ${otherwise}.`;
+    return `${file}: ${itemLabel} names the ${kind} "${address}", but there is no file at ${path}. Add it there, correct the path, or ${otherwise}.`;
   }
   return null;
+}
+
+// Every Member in members.json's data, across its groups. It skips what the
+// Members' check lets through, a group without people, so a Student Project
+// still gets its plain-English check instead of a crash.
+function membersIn(data) {
+  const groups = Array.isArray(data?.groups) ? data.groups : [];
+  return groups.flatMap((group) => (Array.isArray(group?.people) ? group.people : [])).filter(Boolean);
 }
 
 function memberProblems() {
@@ -227,7 +230,7 @@ function memberProblems() {
         problems.push(`${MEMBERS}: ${memberLabel} has the role "${person.role}", which is not one of the lab's roles: ${ROLES.join(', ')}.`);
       }
 
-      const photo = photoProblem(MEMBERS, memberLabel, person.photo, 'set "photo" to null to show their initials');
+      const photo = fileProblem(MEMBERS, memberLabel, 'photo', person.photo, PHOTO_EXAMPLE, 'set "photo" to null to show their initials');
       if (photo) problems.push(photo);
     });
 
@@ -253,7 +256,7 @@ function alumniProblems() {
     const problems = [];
     if (blank(person.name)) problems.push(`${ALUMNI}: ${alumnusLabel} has an empty name.`);
     if (blank(person.currentPosition)) problems.push(`${ALUMNI}: ${alumnusLabel} has an empty currentPosition, where they are now.`);
-    const photo = photoProblem(ALUMNI, alumnusLabel, person.photo, 'remove "photo" to show their initials');
+    const photo = fileProblem(ALUMNI, alumnusLabel, 'photo', person.photo, PHOTO_EXAMPLE, 'remove "photo" to show their initials');
     if (photo) problems.push(photo);
     return problems;
   });
@@ -314,6 +317,57 @@ function newsProblems() {
   });
 }
 
+// A content check like those above, for the Student Projects.
+const PROJECTS = 'src/_data/projects.json';
+const PDF_EXAMPLE = 'A PDF is written like /assets/projects/name.pdf, for a file committed at src/assets/projects/name.pdf.';
+const PROJECT_IMAGE_EXAMPLE = 'An image is written like /assets/images/projects/name.jpg, for a file committed at src/assets/images/projects/name.jpg.';
+
+function projectProblems() {
+  const { data, problem } = readData(PROJECTS);
+  if (problem) return [problem];
+  if (!Array.isArray(data)) return [`${PROJECTS} must be a list of Student Projects, between [ and ].`];
+  // Every Member's id, or null when members.json cannot be read: its own
+  // check reports that, and every Project Supervisor would wrongly fail here.
+  const members = readData(MEMBERS).data;
+  const memberIds = Array.isArray(members?.groups) ? new Set(membersIn(members).map((member) => member.id)) : null;
+
+  return data.flatMap((entry, index) => {
+    const project = entry ?? {};
+    const projectLabel = blank(project.title) ? `Student Project number ${index + 1} in the list` : `the Student Project "${project.title}"`;
+    const problems = [];
+    if (blank(project.title)) problems.push(`${PROJECTS}: ${projectLabel} has an empty title.`);
+    if (blank(project.description)) problems.push(`${PROJECTS}: ${projectLabel} has an empty description, the short text that says what the student will do.`);
+
+    const ids = project.projectSupervisors;
+    // One Project Supervisor written without the brackets is the likely slip.
+    if (typeof ids === 'string' && !blank(ids)) {
+      problems.push(`${PROJECTS}: ${projectLabel} gives its Project Supervisor as "${ids}"; write it as a list, between [ and ], even for one: "projectSupervisors": ["${ids}"].`);
+    } else if (!Array.isArray(ids) || ids.length === 0) {
+      problems.push(`${PROJECTS}: ${projectLabel} has no Project Supervisors. List one or more Members by their id in ${MEMBERS}, between [ and ], as in "projectSupervisors": ["jane-doe"].`);
+    } else {
+      for (const id of ids) {
+        if (blank(id)) {
+          problems.push(`${PROJECTS}: ${projectLabel} lists an empty Project Supervisor. Give the Member's id, or remove the empty entry.`);
+        } else if (memberIds && !memberIds.has(id)) {
+          problems.push(`${PROJECTS}: ${projectLabel} lists the Project Supervisor "${id}", which is not the id of any Member in ${MEMBERS}. A Project Supervisor must be in the lab now: check the spelling against their id there, or, if they have left, give the project another Project Supervisor or delete it.`);
+        }
+      }
+    }
+
+    const image = fileProblem(PROJECTS, projectLabel, 'image', project.image, PROJECT_IMAGE_EXAMPLE, 'remove "image" to show the project without one');
+    if (image) problems.push(image);
+
+    const pdf = fileProblem(PROJECTS, projectLabel, 'PDF', project.pdf, PDF_EXAMPLE, 'remove "pdf" to show no PDF link');
+    if (pdf) {
+      problems.push(pdf);
+    } else if (project.pdf && !String(project.pdf).toLowerCase().endsWith('.pdf')) {
+      // The link says "PDF", so it must lead to one.
+      problems.push(`${PROJECTS}: ${projectLabel} names the PDF "${project.pdf}", which is not a .pdf file. ${PDF_EXAMPLE}`);
+    }
+    return problems;
+  });
+}
+
 // A content check like those above, for the banner photos the inner pages
 // name in their own settings, the `bannerPhoto` in their front matter.
 const BANNER_EXAMPLE = 'A banner photo is written like /assets/images/banners/name.jpg, for a file committed at src/assets/images/banners/name.jpg.';
@@ -359,6 +413,7 @@ export default function (eleventyConfig) {
       ...memberProblems(),
       ...alumniProblems(),
       ...newsProblems(),
+      ...projectProblems(),
     ];
     if (problems.length) {
       const error = new Error(`The content has ${problems.length} problem(s):\n- ${problems.join('\n- ')}`);
@@ -419,6 +474,14 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter('readableDate', (date) =>
     new Date(`${date}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }),
   );
+
+  // A Student Project names its Project Supervisors by their Member ids; the
+  // page needs the Members themselves, for their names. The content checks
+  // have made sure every id is a Member's.
+  eleventyConfig.addFilter('membersWithIds', (ids, members) => {
+    const everyone = membersIn(members);
+    return ids.map((id) => everyone.find((member) => member.id === id));
+  });
 
   return {
     dir: { input: 'src', output: '_site', includes: '_includes', data: '_data' },

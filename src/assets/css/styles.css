@@ -623,6 +623,55 @@ main:focus {
   color: var(--muted);
 }
 
+/* ---------- Projects ---------- */
+/* After Adesnik's opening cards. Its links share the Publications' style below. */
+.project {
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--violet);
+  border-radius: var(--radius);
+  padding: clamp(1.25rem, 3.5vw, 2rem);
+  margin-bottom: 1.5rem;
+}
+/* min-width: 0 lets a long title wrap beside the image instead of pushing it out. */
+.project__body {
+  flex: 1;
+  min-width: 0;
+}
+/* A 4:3 thumbnail: an image of another shape is cropped to fit, never
+   stretched. Its width is set here, not as a flex-basis, because the width
+   attribute (1200) would otherwise be its minimum width in the row. */
+.project__image {
+  flex: none;
+  width: clamp(200px, 28%, 300px);
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 10px;
+}
+.project__title {
+  font-size: clamp(1.2rem, 1.05rem + 0.6vw, 1.5rem);
+  line-height: 1.25;
+  margin-bottom: 0.6rem;
+}
+.project__supervisors {
+  font-size: 0.95rem;
+  color: var(--muted);
+  margin-bottom: 0.9rem;
+}
+.project__label {
+  font-weight: 600;
+  color: var(--ink);
+}
+.project__description {
+  margin: 0;
+}
+.project__links {
+  margin: 1rem 0 0;
+}
+
 /* ---------- Collaborating with ---------- */
 .partners {
   list-style: none;
@@ -838,7 +887,8 @@ a.partner__tile:hover {
   gap: 0.25rem 1rem;
   margin: 0.45rem 0 0;
 }
-.pub__links a {
+.pub__links a,
+.project__links a {
   font-size: 0.78rem;
   font-weight: 600;
   letter-spacing: 0.05em;
@@ -847,7 +897,8 @@ a.partner__tile:hover {
   color: var(--navy);
 }
 .pub__title a:hover,
-.pub__links a:hover {
+.pub__links a:hover,
+.project__links a:hover {
   color: var(--violet-deep);
 }
 .pub-empty {
@@ -1301,6 +1352,14 @@ a.partner__tile:hover {
     max-width: 280px;
   }
   .people-grid--lead .person__media {
+    width: 100%;
+  }
+  /* Too narrow for text beside it: the image goes above the text. */
+  .project {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+  .project__image {
     width: 100%;
   }
   /* Here the text spans the banner's full width, so the scrim and the
