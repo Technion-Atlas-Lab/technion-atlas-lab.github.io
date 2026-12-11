@@ -43,7 +43,7 @@ A Member who supervises a Student Project and whom students contact about it. Ne
 _Avoid_: Supervisor, advisor, mentor
 
 **News item**:
-A dated announcement on the News page: a talk, press coverage, an award or a visit. It may link to a recording, an article or an event, and may name the Publication it is about.
+A dated announcement on the News page: a talk, press coverage, an award or a visit. It may link to a recording, an article or an event, may name the Publication it is about, and may show an image beside it.
 _Avoid_: post, media item
 
 **Partner**:
@@ -73,7 +73,7 @@ The photo an inner page may show behind its title, darkened under a navy overlay
 _Avoid_: hero image, header image
 
 **Photo rights**:
-The record, in `docs/photo-rights/`, of where each Banner photo came from and the license that lets the site show it.
+The record, in `docs/photo-rights/`, of where each picture on the site that the lab did not make came from, and the license that lets the site show it: the Banner photos, Home's picture, the News items' images and Contact's map.
 _Avoid_: credits, attributions
 
 **Agent network**:

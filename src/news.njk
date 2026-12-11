@@ -20,16 +20,23 @@ bannerPhoto: /assets/images/banners/conference-audience.jpg
           they have in the file. #}
       {%- for item in news | sort(true, false, "date") %}
       <li class="news-item" data-reveal>
-        <p class="news-item__meta">
-          <span class="news-item__type">{{ item.type | newsTypeLabel }}</span>
-          <time datetime="{{ item.date }}">{{ item.date | readableDate }}</time>
-        </p>
-        <h2 class="news-item__title">
-          {%- if item.link %}<a href="{{ item.link }}">{{ item.title }}</a>{% else %}{{ item.title }}{% endif -%}
-        </h2>
-        <p class="news-item__summary">{{ item.summary }}</p>
-        {%- if item.publication %}
-        <p class="news-item__publication">The paper: {{ publicationCitation(publications | publicationByTitle(item.publication)) }}</p>
+        <div class="news-item__body">
+          <p class="news-item__meta">
+            <span class="news-item__type">{{ item.type | newsTypeLabel }}</span>
+            <time datetime="{{ item.date }}">{{ item.date | readableDate }}</time>
+          </p>
+          <h2 class="news-item__title">
+            {%- if item.link %}<a href="{{ item.link }}">{{ item.title }}</a>{% else %}{{ item.title }}{% endif -%}
+          </h2>
+          <p class="news-item__summary">{{ item.summary }}</p>
+          {%- if item.publication %}
+          <p class="news-item__publication">The paper: {{ publicationCitation(publications | publicationByTitle(item.publication)) }}</p>
+          {%- endif %}
+        </div>
+        {#- Decoration beside the text, as on a Student Project: the title
+            already says what the item is about, so a screen reader skips it. #}
+        {%- if item.image %}
+        <img class="news-item__image" src="{{ item.image }}" alt="" loading="lazy" width="800" height="600" />
         {%- endif %}
       </li>
       {%- else %}

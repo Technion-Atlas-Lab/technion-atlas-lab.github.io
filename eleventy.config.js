@@ -264,6 +264,7 @@ function alumniProblems() {
 
 // A content check like those above, for the News items.
 const NEWS = 'src/_data/news.json';
+const NEWS_IMAGE_EXAMPLE = 'An image is written like /assets/images/news/name.jpg, for a file committed at src/assets/images/news/name.jpg.';
 // The News types, each with the label the News page shows for it. A new type
 // is added here, and the check below accepts it.
 const NEWS_TYPES = { talk: 'Talk', press: 'Press', award: 'Award', visit: 'Visit' };
@@ -319,6 +320,8 @@ function newsProblems() {
       const types = Object.keys(NEWS_TYPES).map((type) => `"${type}"`).join(', ');
       problems.push(`${NEWS}: ${newsItemLabel} has the type ${JSON.stringify(item.type)}, which is not a News type. It is one of: ${types}.`);
     }
+    const image = fileProblem(NEWS, newsItemLabel, 'image', item.image, NEWS_IMAGE_EXAMPLE, 'remove "image" to show the News item without one');
+    if (image) problems.push(image);
     if (!blank(item.publication) && publications && !publicationByTitle(publications, item.publication)) {
       problems.push(`${NEWS}: ${newsItemLabel} names the related Publication "${item.publication}", but no Publication in ${PUBLICATIONS} has that title. Copy the title from there, or remove "publication".`);
     }

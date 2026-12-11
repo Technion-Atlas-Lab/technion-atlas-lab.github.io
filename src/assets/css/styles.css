@@ -815,7 +815,11 @@ a.partner__tile:hover {
   display: grid;
   gap: 0.4rem;
 }
-/* The map tile: a plain link to the map, drawn here, so nothing is embedded. */
+/* The map tile: a plain link to the map, over a still picture of it saved on
+   the site, so nothing is embedded. */
+.contact-map-figure {
+  margin: 0;
+}
 .contact-map {
   position: relative;
   overflow: hidden;
@@ -833,15 +837,22 @@ a.partner__tile:hover {
 .contact-map:hover {
   color: var(--on-dark);
 }
+.contact-map__image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* Darkens the map's foot, so the white label stays readable over any streets. */
 .contact-map::after {
   content: "";
   position: absolute;
   inset: 0;
-  background-image: radial-gradient(var(--dot) 1.2px, transparent 1.4px);
-  background-size: 22px 22px;
-  opacity: 0.45;
+  background: linear-gradient(to top, var(--photo-overlay-strong), var(--scrim-clear) 55%);
 }
 .contact-map__pin {
+  z-index: 2;
   position: absolute;
   top: 50%;
   left: 50%;
@@ -855,7 +866,7 @@ a.partner__tile:hover {
 }
 .contact-map__label {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   font-weight: 600;
 }
 .contact-map__label small {
@@ -865,6 +876,12 @@ a.partner__tile:hover {
 }
 .contact-map:hover .contact-map__label small {
   color: var(--teal);
+}
+.contact-map__credit {
+  margin-top: 0.5rem;
+  text-align: right;
+  font-size: 0.8rem;
+  color: var(--muted);
 }
 
 /* ---------- Publications ---------- */
@@ -1199,8 +1216,27 @@ a.partner__tile:hover {
   margin: 0;
 }
 .news-item {
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(1.25rem, 3vw, 2rem);
   padding: 1.6rem 0;
   border-top: 1px solid var(--line);
+}
+/* min-width: 0 lets a long title wrap beside the image instead of pushing it out. */
+.news-item__body {
+  flex: 1;
+  min-width: 0;
+}
+/* A 4:3 thumbnail, as on a Student Project, but smaller: a News item's text
+   is short. Its width is set here, not as a flex-basis, because the width
+   attribute (800) would otherwise be its minimum width in the row. */
+.news-item__image {
+  flex: none;
+  width: clamp(160px, 24%, 220px);
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 10px;
 }
 .news-item:last-child {
   border-bottom: 1px solid var(--line);
@@ -1500,11 +1536,13 @@ a.partner__tile:hover {
     width: 100%;
   }
   /* Too narrow for text beside it: the image goes above the text. */
-  .project {
+  .project,
+  .news-item {
     flex-direction: column-reverse;
     align-items: stretch;
   }
-  .project__image {
+  .project__image,
+  .news-item__image {
     width: 100%;
   }
   /* Here the text spans the banner's full width, so the scrim and the

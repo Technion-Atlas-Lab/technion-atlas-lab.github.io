@@ -8,7 +8,8 @@ description: How to reach and visit the ATLAS lab.
 bannerPhoto: /assets/images/banners/technion-gate-bridge.jpg
 ---
 {#- The map is a plain link, never an embedded map, so a visit is not shared
-    with the map's site. #}
+    with the map's site. The tile shows a still picture of the map, saved on
+    the site from OpenStreetMap, whose license asks for the credit below it. #}
 <section class="section">
   <div class="wrap contact-grid">
     <div class="contact-block">
@@ -38,9 +39,14 @@ bannerPhoto: /assets/images/banners/technion-gate-bridge.jpg
       </ul>
     </div>
 
-    <a class="contact-map" href="{{ site.map }}">
-      <span class="contact-map__pin" aria-hidden="true"></span>
-      <span class="contact-map__label">{{ site.address[0] }}<br /><small>Open the map →</small></span>
-    </a>
+    <figure class="contact-map-figure">
+      <a class="contact-map" href="{{ site.map }}">
+        {#- Centred on the Taub building, where the pin stands. #}
+        <img class="contact-map__image" src="/assets/images/map-taub-building.png" alt="" width="720" height="440" />
+        <span class="contact-map__pin" aria-hidden="true"></span>
+        <span class="contact-map__label">Taub Faculty of Computer Science<br /><small>Open the map →</small></span>
+      </a>
+      <figcaption class="contact-map__credit">Map © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors</figcaption>
+    </figure>
   </div>
 </section>

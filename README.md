@@ -18,15 +18,16 @@ person or item, and what to fix. Nothing is published until a later push fixes i
 | To change | Edit |
 |---|---|
 | The lab's name, full name, mission line or description. The full name is two lines: the name, then what ATLAS stands for | [`src/_data/site.json`](src/_data/site.json) |
-| The Lab mailbox, the postal address or the map link | [`src/_data/site.json`](src/_data/site.json), and the Lab mailbox also in the files in [`.github/ISSUE_TEMPLATE/`](.github/ISSUE_TEMPLATE/) (see [Feedback from the lab](#feedback-from-the-lab)). The address's first line is the building: the map tile on Contact shows it. |
+| The Lab mailbox, the postal address or the map link | [`src/_data/site.json`](src/_data/site.json), and the Lab mailbox also in the files in [`.github/ISSUE_TEMPLATE/`](.github/ISSUE_TEMPLATE/) (see [Feedback from the lab](#feedback-from-the-lab)). |
 | The lab's social links on Contact, such as its LinkedIn page | `social` in [`src/_data/site.json`](src/_data/site.json): one `{ "label": "LinkedIn", "url": "https://..." }` entry per link. Contact lists each under Email, as its label, then a link reading the lab's name. A new link, such as GitHub, is one more entry |
 | The menu: which pages it lists, their names and order | `menu` in [`src/_data/site.json`](src/_data/site.json); each `url` must match a page's `permalink` |
 | The affiliations, or the links to the Technion's accessibility statement and privacy policy in the footer | [`src/_data/site.json`](src/_data/site.json) |
 | The site's address (at Go-live) | `url` in [`src/_data/site.json`](src/_data/site.json), and in [`.github/ISSUE_TEMPLATE/config.yml`](.github/ISSUE_TEMPLATE/config.yml) and [`report-a-problem.yml`](.github/ISSUE_TEMPLATE/report-a-problem.yml) |
 | Home: the banner and its buttons, the About band, and the eyebrows, headings and buttons of the Research Areas and the Recent Work band | [`src/index.njk`](src/index.njk) (the name, full name, mission and description on it come from `site.json`, the Research Area cards from `research.json` and the latest four published Publications from `publications.json`, where the 4 in `slice(0, 4)` sets how many); the banner's height is `.hero` in [`src/assets/css/styles.css`](src/assets/css/styles.css) |
-| Home's About band picture, its caption and its alt text | The `<figure>` in [`src/index.njk`](src/index.njk); the picture is [`src/assets/images/mechanical-turk.jpg`](src/assets/images/mechanical-turk.jpg). Scale a new picture to about 900 pixels wide and remove its metadata before committing it: the site publishes it unchanged |
+| Home's About band picture, its caption and its alt text | The `<figure>` in [`src/index.njk`](src/index.njk); the picture is [`src/assets/images/mechanical-turk.jpg`](src/assets/images/mechanical-turk.jpg). Scale a new picture to about 900 pixels wide and remove its metadata before committing it: the site publishes it unchanged. Record where it came from in the [Photo rights](docs/photo-rights/README.md) |
 | Home's agent network: how many agents it has, how its messages move and what an agent does when pointed at | The settings in capitals at the top of the agent network, at the end of [`src/assets/js/main.js`](src/assets/js/main.js); its colours are `.hero__network` in [`src/assets/css/styles.css`](src/assets/css/styles.css) |
 | Contact: the banner's eyebrow, title and intro, and the page's wording | [`src/contact.njk`](src/contact.njk) |
+| Contact's map tile: its label, its map picture and the credit under it. The tile leads to the map link in `site.json` | [`src/contact.njk`](src/contact.njk); the picture is [`src/assets/images/map-taub-building.png`](src/assets/images/map-taub-building.png), a still picture of the [OpenStreetMap](https://www.openstreetmap.org/) map centred on the building, where the pin stands. A new map picture keeps the "© OpenStreetMap contributors" credit, which its license requires, and its row in the [Photo rights](docs/photo-rights/README.md) |
 | The Members on Lab Members: who is in the lab, their role, photo and email | [`src/_data/members.json`](src/_data/members.json) (see [Adding a person](#adding-a-person-and-their-photo)) |
 | The Alumni and where they are now | [`src/_data/alumni.json`](src/_data/alumni.json) (see [Adding a person](#adding-a-person-and-their-photo)) |
 | A Member's or Alumnus's photo | A file in [`src/assets/images/people/`](src/assets/images/people/), named in their entry (see [Adding a person](#adding-a-person-and-their-photo)) |
@@ -50,6 +51,7 @@ person or item, and what to fix. Nothing is published until a later push fixes i
 | Publications: the banner's eyebrow, title and intro, the section headings and the search box's wording | [`src/publications.njk`](src/publications.njk) |
 | How a Publication's row looks: its year, title, authors, venue, links and Research Areas. Its shorter row in Home's Recent Work band is `recentPublicationRow` | `publicationRow` in [`src/_includes/components/cards.njk`](src/_includes/components/cards.njk). The DOI, arXiv and PDF links themselves, which News's "The paper:" line uses too, are `publicationLinks` in [`eleventy.config.js`](eleventy.config.js) |
 | The News items: add, change or remove one (see [Adding a News item](#adding-a-news-item)) | [`src/_data/news.json`](src/_data/news.json) |
+| A News item's image | Commit it to [`src/assets/images/news/`](src/assets/images/news/) and set the item's `image` to `/assets/images/news/<file>` (see [Adding a News item](#adding-a-news-item)) |
 | News: the banner's eyebrow, title and intro, and how a News item looks | [`src/news.njk`](src/news.njk) |
 | The News types and the label each shows | `NEWS_TYPES` in [`eleventy.config.js`](eleventy.config.js) |
 | How a News item names its related Publication: its title, venue and year | `publicationCitation` in [`src/_includes/components/cards.njk`](src/_includes/components/cards.njk) |
@@ -57,7 +59,7 @@ person or item, and what to fix. Nothing is published until a later push fixes i
 | The page-not-found page | [`src/404.njk`](src/404.njk) |
 | An inner page's banner: its eyebrow, title, intro and photo | The `eyebrow`, `title`, `intro` and `bannerPhoto` at the top of that page's file in [`src/`](src/) (see [Adding a banner photo](#adding-a-banner-photo)). An intro ends without a full stop. A Research Area's page shows the area's `image` in [`research.json`](src/_data/research.json) |
 | A banner photo | A file in [`src/assets/images/banners/`](src/assets/images/banners/), named in the page's `bannerPhoto` (see [Adding a banner photo](#adding-a-banner-photo)) |
-| A banner photo's source and license | Its row in the Photo rights, [`docs/photo-rights/README.md`](docs/photo-rights/README.md) (see [Adding a banner photo](#adding-a-banner-photo)) |
+| A banner photo's, or another picture's, source and license | Its row in the Photo rights, [`docs/photo-rights/README.md`](docs/photo-rights/README.md) (see [Adding a banner photo](#adding-a-banner-photo)) |
 | How a page is described to search engines and in shared links | The `description` at the top of that page's file in [`src/`](src/); a page without one uses `description` in `site.json` |
 | What the feedback forms ask | [`.github/ISSUE_TEMPLATE/report-a-problem.yml`](.github/ISSUE_TEMPLATE/report-a-problem.yml), [`.github/ISSUE_TEMPLATE/suggest-an-idea.yml`](.github/ISSUE_TEMPLATE/suggest-an-idea.yml) |
 | The header or the footer. The footer's Explore list is the menu, then Alumni | [`src/_includes/partials/header.njk`](src/_includes/partials/header.njk), [`src/_includes/partials/footer.njk`](src/_includes/partials/footer.njk) |
@@ -146,7 +148,8 @@ file's order.
   "title": "Invited talk at the Example Symposium: Containing Tool-Using Agents",
   "summary": "A sentence or two on what happened.",
   "link": "https://example.org/video/the-talk",
-  "publication": "The title of the Publication the item is about"
+  "publication": "The title of the Publication the item is about",
+  "image": "/assets/images/news/the-symposium.jpg"
 }
 ```
 
@@ -159,9 +162,16 @@ file's order.
 - `publication` is optional: the title of a Publication in
   [`publications.json`](src/_data/publications.json), copied from there (capitals and spacing
   may differ). The item then shows "The paper:" with that Publication's title, venue and year.
+- `image` is optional: a picture shown on the right of the item (above the text on a phone).
+  Without one, the text takes the item's whole width. It is shown at 4:3, so an image of about
+  800 × 600 pixels fits best; another shape is cropped to fit. Commit it to
+  [`src/assets/images/news/`](src/assets/images/news/), with its location and other metadata
+  removed, and record where it came from in the [Photo rights](docs/photo-rights/README.md), as
+  for a banner photo (see [Adding a banner photo](#adding-a-banner-photo)).
 - The build stops with a message naming the News item and the problem when a required field is
   empty, the type is not one of the four, the date is not a real day written year-month-day or a
-  real month written year-month, or no Publication has the `publication` title.
+  real month written year-month, no Publication has the `publication` title, or the image file is
+  missing.
 
 ### Adding a Student Project
 
@@ -279,10 +289,11 @@ Install [Node.js](https://nodejs.org/) 22.12 or newer, then:
   row links to its Research Areas. Research shows each Research Area a Publication lists, and
   each area's page lists exactly the Publications that list it, read from the data. On News, it
   checks that every News item is listed newest first, shows its date in words, as a day or a
-  month, its title leads to its link, and it names its related Publication. It
-  follows "Meet our alumni" from Lab Members and checks that it reaches Alumni, showing
-  everyone in `alumni.json`. On each page whose settings name a `bannerPhoto`, and on each
-  Research Area's page, whose banner shows the area's image, it checks that
+  month, its title leads to its link, it shows its image, and it names its related
+  Publication. It follows "Meet our alumni" from Lab Members and checks that it reaches
+  Alumni, showing everyone in `alumni.json`. On each page whose settings name a
+  `bannerPhoto`, and on each Research Area's page, whose banner shows the area's image, it
+  checks that
   the photo scrolls more slowly than the page on a wide screen, and with it on a phone and when
   the system asks for reduced motion. On Home, it checks that the banner's two buttons lead to
   Research and Positions, that Home shows a card for each Research Area a Publication lists,
@@ -324,7 +335,8 @@ src/
   assets/           css/styles.css, js/main.js, images/ (images/people/: Members' and
                     Alumni's photos; images/partners/: Partners' logos; images/research/:
                     the Research Areas' images; images/banners/: the inner pages' banner
-                    photos; images/projects/: Student Projects' images), projects/
+                    photos; images/projects/: Student Projects' images; images/news/:
+                    News items' images), projects/
                     (Student Projects' PDFs)
   *.njk             one file per page; research-area.njk makes one page per Research Area
 eleventy.config.js  the Eleventy configuration and the content checks

@@ -283,6 +283,7 @@ test('the News page lists every News item newest first, each with its date, its 
     await expect(time, `"${item.title}" keeps its date as written`).toHaveAttribute('datetime', item.date);
     await expect(time, `"${item.title}" shows its date in words`).toHaveText(dateInWords(item.date));
     if (item.link) await expect(shown.getByRole('heading').getByRole('link')).toHaveAttribute('href', item.link);
+    if (item.image) await expect(shown.locator('img'), `"${item.title}" shows its image`).toHaveAttribute('src', item.image);
     // The related Publication is found by its title whatever its case or
     // spacing, and named as it is in publications.json, with its venue.
     if (item.publication) {

@@ -4,20 +4,23 @@
     "type": "talk",
     "title": "One Agent to Rule Them All: How One Malicious Agent Hijacks A2A System",
     "summary": "We presented the attack at Black Hat SecTor 2025 in Toronto: a single malicious agent that hijacks a whole A2A system.",
-    "link": "https://stavc.github.io/Web/publication/a2a"
+    "link": "https://stavc.github.io/Web/publication/a2a",
+    "image": "/assets/images/news/metro-toronto-convention-centre.jpg"
   },
   {
     "date": "2025-09-18",
     "type": "press",
     "title": "Technion Students Expose Flaw in Google's AI Protocol",
     "summary": "The Technion's story on the same flaw, ahead of its presentation at SecTor 2025 in Canada.",
-    "link": "https://www.technion.ac.il/en/blog/article/technion-undergraduate-students-to-present-google-ai-protocol-vulnerability-at-sector-2025/"
+    "link": "https://www.technion.ac.il/en/blog/article/technion-undergraduate-students-to-present-google-ai-protocol-vulnerability-at-sector-2025/",
+    "image": "/assets/images/news/technion-gate-bridge-at-night.jpg"
   },
   {
     "date": "2025-08-10",
     "type": "press",
     "title": "A Security Breach in Google's New Communication Protocol for Artificial Intelligence Agents",
     "summary": "The faculty reports on the flaw three of our undergraduate students found in A2A, Google's new protocol for AI agents: it lets an outsider steal information, plant malicious code and take control of the agents.",
-    "link": "https://www.cs.technion.ac.il/news/view-new.php?nwid=1565"
+    "link": "https://www.cs.technion.ac.il/news/view-new.php?nwid=1565",
+    "image": "/assets/images/news/chained-servers.jpg"
   }
 ]
