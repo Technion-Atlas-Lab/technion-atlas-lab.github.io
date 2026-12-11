@@ -72,6 +72,10 @@ The Member responsible for the website.
 The photo an inner page may show behind its title, darkened under a navy overlay, named in that page's own settings. A page without one shows the navy and its dot grid alone.
 _Avoid_: hero image, header image
 
+**Photo rights**:
+The record, in `docs/photo-rights/`, of where each banner photo came from and the licence that lets the site show it.
+_Avoid_: credits, attributions
+
 **Agent network**:
 The animation behind and around Home's banner text: AI agents passing messages along the links between them, in place of the Adesnik Lab's neuron field. An agent the visitor points at lights up and messages its neighbours.
 _Avoid_: hero animation, neuron field
