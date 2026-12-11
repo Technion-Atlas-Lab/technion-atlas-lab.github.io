@@ -34,7 +34,7 @@ A change is done when each of these holds:
 Each rule gives its reason, so you can tell when it bends.
 
 - **Comments explain why, not what**: the code already says what it does; the reason is what the next reader lacks.
-- **Names, messages and page text use the GLOSSARY terms**, so the code and the site speak the Lab's language. A new term goes into `GLOSSARY.md` in the same commit.
+- **Names, messages and page text use the GLOSSARY terms**, so the code and the site speak the lab's language. A new term goes into `GLOSSARY.md` in the same commit.
 - **A content-check error names the data file, the item and the problem in plain English**, so the Maintainer can fix content without reading code.
 - **A change updates the README's "To change X, edit Y" table** whenever it adds, moves or renames something the Maintainer edits, so the site stays editable without an agent.
 - **No third-party requests**: fonts, scripts, images and styles are the site's own, and videos and maps are plain links, so a visit is never shared with another site.
@@ -42,7 +42,7 @@ Each rule gives its reason, so you can tell when it bends.
 
 ## Where to look
 
-- `GLOSSARY.md`: the Lab's terms.
+- `GLOSSARY.md`: the lab's terms.
 - `docs/research/adesnik-inventory.md`: the Adesnik Lab's site, the model for this site's architecture, design and behaviour. Read it before building or restyling a page.
 - `docs/adr/`: why the big decisions were made.
 

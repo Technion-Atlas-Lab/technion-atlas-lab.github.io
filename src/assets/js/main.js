@@ -92,7 +92,7 @@
   });
 })();
 
-// Links to other sites open in a new tab, so the Lab's site stays open behind
+// Links to other sites open in a new tab, so the lab's site stays open behind
 // them. rel="noopener noreferrer" keeps the other site from reaching back into
 // this tab or learning which page sent the visitor.
 (function () {

@@ -1,10 +1,10 @@
 # ATLAS Lab website
 
-The public website of ATLAS Lab at the Technion: who is in the Lab, what it researches and publishes, and which Student Projects it offers.
+The public website of ATLAS Lab at the Technion: who is in the lab, what it researches and publishes, and which Student Projects it offers.
 
 ## Language
 
-### The Lab
+### The lab
 
 **ATLAS Lab**:
 Prof. Avi Mendelson's research group in the Technion's Faculty of Computer Science, focused on AI agent cybersecurity. Full name: ATLAS Research Laboratory, where ATLAS stands for AI Trust, Learning, Architecture, and Security.
@@ -14,25 +14,25 @@ _Avoid_: the group, ATLAS AI Lab
 The head of ATLAS Lab, Prof. Avi Mendelson; the Member whose role is Lab Director.
 
 **Lab mailbox**:
-The Lab's shared email account, the way to reach the Lab when a Member's card gives no email. Held by the PI and the Maintainer and passed on to each successor.
+The lab's shared email account, the way to reach the lab when a Member's card gives no email. Held by the PI and the Maintainer and passed on to each successor.
 
 **Research Area**:
-A long-running research theme of the Lab, such as LLM safety and security. A Publication lists zero or more Research Areas; an area appears on the site only while at least one Publication lists it.
+A long-running research theme of the lab, such as LLM safety and security. A Publication lists zero or more Research Areas; an area appears on the site only while at least one Publication lists it.
 _Avoid_: theme, topic
 
 **Publication**:
-A paper with at least one author from the Lab, published in a journal or at a conference, or posted as a **Preprint** before publication.
+A paper with at least one author from the lab, published in a journal or at a conference, or posted as a **Preprint** before publication.
 _Avoid_: paper (in code and page text)
 
 **Venue**:
 Where a Publication appeared: its journal or conference, or, for a Preprint, its preprint server, such as arXiv.
 
 **Student Project**:
-A project the Lab currently offers to students, with one or more Project Supervisors. It is removed from the site once it is no longer offered; students' names never appear on it.
+A project the lab currently offers to students, with one or more Project Supervisors. It is removed from the site once it is no longer offered; students' names never appear on it.
 _Avoid_: Offered Student Project, Completed Student Project
 
 **Project Supervisor**:
-A Member who supervises a Student Project and whom students contact about it. Never an Alumnus or anyone outside the Lab.
+A Member who supervises a Student Project and whom students contact about it. Never an Alumnus or anyone outside the lab.
 _Avoid_: Supervisor, advisor, mentor
 
 **News item**:
@@ -40,13 +40,13 @@ A dated announcement on the News page: a talk, press coverage, an award or a vis
 _Avoid_: post, media item
 
 **Partner**:
-An organization the Lab collaborates with, such as a funding body, a company or another university's lab, shown on the Collaborating with page.
+An organization the lab collaborates with, such as a funding body, a company or another university's lab, shown on the Collaborating with page.
 _Avoid_: funder, sponsor, collaborator
 
 ### People
 
 **Member**:
-A person in the Lab now, holding one role: Lab Director, Postdoctoral Fellow, PhD Student, MSc Student or Undergraduate Student. A person who has left is an Alumnus, not a Member.
+A person in the lab now, holding one role: Lab Director, Postdoctoral Fellow, PhD Student, MSc Student or Undergraduate Student. A person who has left is an Alumnus, not a Member.
 _Avoid_: current Member, researcher, Postdoctoral Researcher
 
 **Alumnus** (plural **Alumni**):

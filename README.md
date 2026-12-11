@@ -17,14 +17,14 @@ person or item, and what to fix. Nothing is published until a later push fixes i
 
 | To change | Edit |
 |---|---|
-| The Lab's name, full name, mission line or description. The full name is two lines: the name, then what ATLAS stands for | [`src/_data/site.json`](src/_data/site.json) |
-| The Lab mailbox, the postal address or the map link | [`src/_data/site.json`](src/_data/site.json), and the Lab mailbox also in the files in [`.github/ISSUE_TEMPLATE/`](.github/ISSUE_TEMPLATE/) (see [Feedback from the Lab](#feedback-from-the-lab)). The address's first line is the building: the map tile on Contact shows it. |
+| The lab's name, full name, mission line or description. The full name is two lines: the name, then what ATLAS stands for | [`src/_data/site.json`](src/_data/site.json) |
+| The Lab mailbox, the postal address or the map link | [`src/_data/site.json`](src/_data/site.json), and the Lab mailbox also in the files in [`.github/ISSUE_TEMPLATE/`](.github/ISSUE_TEMPLATE/) (see [Feedback from the lab](#feedback-from-the-lab)). The address's first line is the building: the map tile on Contact shows it. |
 | The menu: which pages it lists, their names and order | `menu` in [`src/_data/site.json`](src/_data/site.json); each `url` must match a page's `permalink` |
 | The affiliations, or the links to the Technion's accessibility statement and privacy policy in the footer | [`src/_data/site.json`](src/_data/site.json) |
 | The site's address (at Go-live) | `url` in [`src/_data/site.json`](src/_data/site.json), and in [`.github/ISSUE_TEMPLATE/config.yml`](.github/ISSUE_TEMPLATE/config.yml) and [`report-a-problem.yml`](.github/ISSUE_TEMPLATE/report-a-problem.yml) |
 | Home: the banner and the About band | [`src/index.njk`](src/index.njk) (the name, full name, mission and description on it come from `site.json`) |
 | Contact: the banner's eyebrow, title and intro, and the page's wording | [`src/contact.njk`](src/contact.njk) |
-| The Members on Lab Members: who is in the Lab, their role, photo and email | [`src/_data/members.json`](src/_data/members.json) (see [Adding a person](#adding-a-person-and-their-photo)) |
+| The Members on Lab Members: who is in the lab, their role, photo and email | [`src/_data/members.json`](src/_data/members.json) (see [Adding a person](#adding-a-person-and-their-photo)) |
 | The Alumni and where they are now | [`src/_data/alumni.json`](src/_data/alumni.json) (see [Adding a person](#adding-a-person-and-their-photo)) |
 | A Member's or Alumnus's photo | A file in [`src/assets/images/people/`](src/assets/images/people/), named in their entry (see [Adding a person](#adding-a-person-and-their-photo)) |
 | Lab Members' and Alumni's wording: the banners and the links between the two pages | [`src/lab-members.njk`](src/lab-members.njk), [`src/alumni.njk`](src/alumni.njk) |
@@ -99,7 +99,7 @@ people appear in the order of the file.
 (`jane-doe.jpg`), and give its address in `photo`: `/assets/images/people/jane-doe.jpg`. The site
 publishes the file unchanged, so crop it square before committing it.
 
-**When someone leaves the Lab,** move their entry to
+**When someone leaves the lab,** move their entry to
 [`src/_data/alumni.json`](src/_data/alumni.json), keeping `name` and `photo`, and replace the
 rest with where they are now:
 
@@ -169,14 +169,14 @@ eleventy.config.js  the Eleventy configuration and the content checks
 tests/              check-site.js, site.spec.js, serve.js (serves _site/ for the spec)
 ```
 
-## Feedback from the Lab
+## Feedback from the lab
 
 Colleagues report problems and suggest ideas on GitHub's "New issue" page:
 
 https://github.com/Technion-Atlas-Lab/technion-atlas-lab.github.io/issues/new/choose
 
-Share this link with the Lab directly, by email or chat. The public site never links to it, so
-that issues come from the Lab only.
+Share this link with the lab directly, by email or chat. The public site never links to it, so
+that issues come from the lab only.
 
 The page offers two forms, "Report a problem" and "Suggest an idea". Each new issue is labelled
 `needs-triage`, plus `bug` or `enhancement`. A blank issue cannot be opened. A colleague without
@@ -194,7 +194,7 @@ here, so a new Maintainer gets the whole workflow by cloning the repo:
 
 - `CLAUDE.md`: the agent's instructions for this repo: the workflow, when a change is done, and
   the rules.
-- `GLOSSARY.md`: the Lab's vocabulary (Member, Publication, Research Area, ...).
+- `GLOSSARY.md`: the lab's vocabulary (Member, Publication, Research Area, ...).
 - `docs/adr/`: why the big decisions were made.
 - `docs/agents/`: how agents use the issue tracker, triage labels and domain docs.
 - `docs/research/adesnik-inventory.md`: the Adesnik Lab's site, the model for this site's

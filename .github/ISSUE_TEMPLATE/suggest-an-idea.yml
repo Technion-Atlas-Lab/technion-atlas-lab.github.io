@@ -1,9 +1,9 @@
 # The "Suggest an idea" form on GitHub's "New issue" page, for a colleague who
-# wants something added to or changed on the Lab website. An idea gets the
+# wants something added to or changed on the lab website. An idea gets the
 # labels below, so it lands in the Maintainer's triage. GitHub reads this file
 # from main only.
 name: Suggest an idea
-description: Something you would like added to or changed on the Lab website.
+description: Something you would like added to or changed on the lab website.
 labels: [enhancement, needs-triage]
 body:
   - type: markdown

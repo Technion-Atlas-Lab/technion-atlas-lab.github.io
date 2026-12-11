@@ -15,7 +15,7 @@ description: The Members of ATLAS Lab at the Technion, by role, and how to write
     {%- if group.people.length %}
     <div class="people-group">
       <h2 class="people-group__title">{{ group.title }}</h2>
-      {#- The PI heads the Lab, so their card is the wide one, as on Adesnik's
+      {#- The PI heads the lab, so their card is the wide one, as on Adesnik's
           site. A group holds one role (eleventy.config.js), so its first
           person's role is the group's. #}
       <div class="people-grid{% if group.people[0].role == 'Lab Director' %} people-grid--lead{% endif %}">

@@ -1,8 +1,8 @@
 # The "Report a problem" form on GitHub's "New issue" page, for a colleague who
-# found something broken on the Lab website. A report gets the labels below, so
+# found something broken on the lab website. A report gets the labels below, so
 # it lands in the Maintainer's triage. GitHub reads this file from main only.
 name: Report a problem
-description: Something on the Lab website is broken, wrong or hard to use.
+description: Something on the lab website is broken, wrong or hard to use.
 labels: [bug, needs-triage]
 body:
   - type: markdown

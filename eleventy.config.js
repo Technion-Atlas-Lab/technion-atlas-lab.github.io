@@ -87,7 +87,7 @@ const MEMBERS = 'src/_data/members.json';
 const ALUMNI = 'src/_data/alumni.json';
 const PHOTO_EXAMPLE = 'A photo is written like /assets/images/people/jane-doe.jpg, for a file committed at src/assets/images/people/jane-doe.jpg.';
 
-// The Lab's roles, in the order Lab Members lists them (GLOSSARY, "Member").
+// The lab's roles, in the order Lab Members lists them (GLOSSARY, "Member").
 const ROLES = ['Lab Director', 'Postdoctoral Fellow', 'PhD Student', 'MSc Student', 'Undergraduate Student'];
 const ROLE_ORDER = `Keep one group per role, in this order: ${ROLES.join(', ')}.`;
 
@@ -151,7 +151,7 @@ function memberProblems() {
       if (blank(person.role)) {
         problems.push(`${MEMBERS}: ${memberLabel} has an empty role. It is one of: ${ROLES.join(', ')}.`);
       } else if (!ROLES.includes(person.role)) {
-        problems.push(`${MEMBERS}: ${memberLabel} has the role "${person.role}", which is not one of the Lab's roles: ${ROLES.join(', ')}.`);
+        problems.push(`${MEMBERS}: ${memberLabel} has the role "${person.role}", which is not one of the lab's roles: ${ROLES.join(', ')}.`);
       }
 
       const photo = photoProblem(MEMBERS, memberLabel, person.photo, 'set "photo" to null to show their initials');
