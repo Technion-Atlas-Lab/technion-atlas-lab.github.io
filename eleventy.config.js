@@ -355,7 +355,7 @@ export default function (eleventyConfig) {
   // in the order of research.json, each with its Publications in the order of
   // the Publications page. The Research page and the area pages both use it,
   // so a card never leads to a page that was not built.
-  eleventyConfig.addFilter('withPublications', (areas, publications) => {
+  eleventyConfig.addFilter('shownResearchAreas', (areas, publications) => {
     const ordered = [...newestFirst(publications.preprints), ...newestFirst(publications.published)];
     return areas
       .map((area) => ({ ...area, publications: ordered.filter((publication) => publication.researchAreas?.includes(area.id)) }))

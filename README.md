@@ -102,7 +102,7 @@ cards.
 {
   "id": "agent-security",
   "title": "Agent security",
-  "summary": "Two or three sentences on the theme, shown on its card and at the top of its page.",
+  "summary": "Two or three sentences on the Research Area, shown on its card and at the top of its page.",
   "image": "/assets/images/research/agent-security.jpg"
 }
 ```

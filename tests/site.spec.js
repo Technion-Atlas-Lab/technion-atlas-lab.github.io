@@ -137,19 +137,19 @@ test.describe('the Research Areas', () => {
   const { areas } = JSON.parse(readFileSync('src/_data/research.json', 'utf8'));
   const publications = JSON.parse(readFileSync('src/_data/publications.json', 'utf8'));
   const all = [...publications.preprints, ...publications.published];
-  const listing = (area) => all.filter((publication) => (publication.researchAreas ?? []).includes(area.id));
+  const publicationsListing = (area) => all.filter((publication) => (publication.researchAreas ?? []).includes(area.id));
   const squash = (text) => text.replace(/\s+/g, ' ').trim();
 
   test('each Research Area page lists exactly the Publications that list that area', async ({ page }) => {
     for (const area of areas) {
       const response = await page.goto(`/research/${area.id}/`);
-      if (!listing(area).length) {
+      if (!publicationsListing(area).length) {
         expect(response.status(), `${area.id}, which no Publication lists, has no page`).toBe(404);
         continue;
       }
       expect(response.status(), `${area.id} has a page`).toBe(200);
       const titles = await page.getByRole('main').getByRole('heading', { level: 3 }).allInnerTexts();
-      expect(titles.map(squash).sort(), `the Publications on ${area.id}`).toEqual(listing(area).map((publication) => squash(publication.title)).sort());
+      expect(titles.map(squash).sort(), `the Publications on ${area.id}`).toEqual(publicationsListing(area).map((publication) => squash(publication.title)).sort());
     }
   });
 
@@ -165,7 +165,8 @@ test.describe('the Research Areas', () => {
   test('Research shows a card for each Research Area a Publication lists, leading to its page', async ({ page }) => {
     await page.goto('/research/');
     const cards = page.getByRole('main').getByRole('heading', { level: 3 });
-    const shown = areas.filter((area) => listing(area).length);
+    const shown = areas.filter((area) => publicationsListing(area).length);
+    test.skip(!shown.length, 'no Publication lists a Research Area');
     expect((await cards.allInnerTexts()).map(squash), 'the cards, in the order of research.json').toEqual(shown.map((area) => squash(area.title)));
 
     await page.getByRole('main').getByRole('link', { name: squash(shown[0].title), exact: true }).click();
@@ -176,7 +177,8 @@ test.describe('the Research Areas', () => {
   test('each Publication row links to its Research Areas\' pages', async ({ page }) => {
     await page.goto('/publications/');
     for (const publication of all) {
-      const row = page.getByRole('main').getByRole('listitem').filter({ hasText: squash(publication.title) });
+      // The row whose title is exactly this one, so a title inside another is not mistaken for it.
+      const row = page.getByRole('main').getByRole('listitem').filter({ has: page.getByText(squash(publication.title), { exact: true }) });
       const expected = areas.filter((area) => publication.researchAreas?.includes(area.id));
       for (const area of expected) {
         await expect(row.getByRole('link', { name: squash(area.title), exact: true }), `"${publication.title}" links to ${area.id}`).toHaveAttribute('href', `/research/${area.id}/`);

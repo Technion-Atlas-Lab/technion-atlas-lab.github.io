@@ -1,7 +1,7 @@
 ---js
 // One page per Research Area that at least one Publication lists, at
 // /research/<id>/. Front matter in JavaScript, as only a function can pick
-// those areas (withPublications, in eleventy.config.js) before the pages are
+// those areas (shownResearchAreas, in eleventy.config.js) before the pages are
 // made, so an area no Publication lists gets no page.
 const layout = "layouts/page.njk";
 const pagination = {
@@ -9,7 +9,7 @@ const pagination = {
   size: 1,
   alias: "area",
   before(areas, data) {
-    return this.withPublications(areas, data.publications);
+    return this.shownResearchAreas(areas, data.publications);
   },
 };
 const permalink = (data) => `/research/${data.area.id}/`;

@@ -8,7 +8,7 @@ description: ATLAS Lab's Research Areas, each with the Publications in it.
 ---
 {%- from "components/cards.njk" import researchAreaCard %}
 {#- The intro from research.json, then a card per Research Area that at least
-    one Publication lists (withPublications, in eleventy.config.js). #}
+    one Publication lists (shownResearchAreas, in eleventy.config.js). #}
 <section class="section">
   <div class="wrap">
     <p class="lead measure">{{ research.intro }}</p>
@@ -21,7 +21,7 @@ description: ATLAS Lab's Research Areas, each with the Publications in it.
       <h2>Research Areas</h2>
     </div>
     <div class="grid grid--3">
-      {%- for area in research.areas | withPublications(publications) %}
+      {%- for area in research.areas | shownResearchAreas(publications) %}
       {{ researchAreaCard(area) }}
       {%- endfor %}
     </div>

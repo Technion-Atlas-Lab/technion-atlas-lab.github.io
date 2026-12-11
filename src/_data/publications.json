@@ -40,7 +40,8 @@
       "title": "Example publication five: a placeholder title",
       "authors": "Alumnus Name Two, Member Name Six",
       "venue": "Example Workshop on Placeholder Methods",
-      "year": 2024
+      "year": 2024,
+      "researchAreas": []
     },
     {
       "title": "Example publication six: a placeholder title",
