@@ -46,7 +46,5 @@ shows it under the map tile.
 | `news/chained-servers.jpg` | News, "A Security Breach in Google's New Communication Protocol for Artificial Intelligence Agents" | A drawing of four computer servers bound by a padlocked chain | Pixabay | [Commons](https://commons.wikimedia.org/wiki/File:Security_Online.jpg), from [Pixabay](https://pixabay.com/photos/security-computer-protection-3759179/) | CC0 1.0 | 11 December 2026 | Cropped to 4:3 around the servers, leaving out a shield with a tick, scaled to 800 × 600, metadata removed |
 | `map-taub-building.png` | Contact, the map tile | The streets and buildings around the Taub building, centred on it | OpenStreetMap contributors | [OpenStreetMap](https://www.openstreetmap.org/#map=17/32.77769/35.02152), its standard map | ODbL, with the credit shown under the tile | 11 December 2026 | The map's squares joined and cropped to 720 × 440 around the building, fewer colours to make the file smaller |
 
-To add a picture, add its row here in the same commit, as the README explains in
-[Adding a banner photo](../../README.md#adding-a-banner-photo) and
-[Adding a News item](../../README.md#adding-a-news-item). When a picture leaves the site, delete
-its row.
+To add a picture, add its row here in the same commit, as the README's
+[Pictures](../../README.md#pictures) explains. When a picture leaves the site, delete its row.
