@@ -103,7 +103,11 @@ domain in Settings → Pages and `url` in `site.json` to match.
 ## Working with Claude Code
 
 [`CLAUDE.md`](CLAUDE.md) gives the agent its workflow and rules. Claude Code offers to install
-the `mattpocock-skills` plugin the first time you trust this folder. For the agent to see the
+the `mattpocock-skills` plugin the first time you trust this folder. The usual flow: an idea or
+issue → `/grill-with-docs` → `/to-spec` → `/to-tickets` → `/implement` each ticket → review →
+push to `main`. Colleagues' bug reports and ideas arrive as issues and go through `/triage`.
+
+For the agent to see the
 site in a browser, install its Playwright CLI once per machine, and again after updating
 `@playwright/cli`:
 
