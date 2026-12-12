@@ -33,3 +33,9 @@ terms; a page that did so would read oddly to a visitor.
   a subheading, and a subheading, like a heading, takes no full stop at its end: "Meet our
   team", not "Meet our team.". A full stop between two sentences inside the intro stays: "There
   is no page at this address. It may have moved, or the address may have a typo".
+- **Page text is short, in the lab's own voice ("we", "our"), and tells a visitor only what they
+  don't already know or can't see elsewhere on the site**: "the Technion" needs no "in Haifa", and
+  the PI needs no naming where Lab Members shows them. A visitor skims, and a detail they already
+  have crowds out one they need.
+- **Page text the ticket doesn't give is offered as a numbered decision**, with a draft. The
+  Maintainer rewrote most of the intros that sessions wrote without asking.

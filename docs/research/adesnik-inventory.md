@@ -4,6 +4,7 @@
 - Inspected commit: `9e225eb` ("Members: add headshot for Lucas Chi (undergraduate)", 2026-11-15), shallow clone, read-only. Nothing was installed or run.
 - Live site: https://adesnik.berkeley.edu/ (fetched 2026-11-17). The live HTML, `styles.css` and `main.js` match the repo byte-for-byte, apart from CRLF line endings.
 - All paths below are relative to the repo root.
+- To read its code, use the shared clone at `/tmp/adesnik-lab-website`. When it is missing, make it with `git clone --depth 1 https://github.com/hadesnik/adesnik-lab-website.git /tmp/adesnik-lab-website`.
 
 ---
 

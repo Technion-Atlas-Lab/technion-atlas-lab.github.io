@@ -6,6 +6,8 @@ The public website of ATLAS Lab at the Technion: who is in the lab, what it rese
 
 The site's pages write these terms as ordinary English does: see Page text in `CODING_STANDARDS.md`.
 
+An _Avoid_ line lists words not to use as a term's name in code, data and headings. Ordinary sentences may use them.
+
 ### The lab
 
 **ATLAS Lab**:
