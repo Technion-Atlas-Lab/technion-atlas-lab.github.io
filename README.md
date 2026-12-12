@@ -293,8 +293,7 @@ Install [Node.js](https://nodejs.org/) 22.12 or newer, then:
   Publication. It follows "Meet our alumni" from Lab Members and checks that it reaches
   Alumni, showing everyone in `alumni.json`. On each page whose settings name a
   `bannerPhoto`, and on each Research Area's page, whose banner shows the area's image, it
-  checks that
-  the photo scrolls more slowly than the page on a wide screen, and with it on a phone and when
+  checks that the photo scrolls more slowly than the page on a wide screen, and with it on a phone and when
   the system asks for reduced motion. On Home, it checks that the banner's two buttons lead to
   Research and Positions, that Home shows a card for each Research Area a Publication lists,
   leading to its page, and the latest four published Publications, newest first, with a link
