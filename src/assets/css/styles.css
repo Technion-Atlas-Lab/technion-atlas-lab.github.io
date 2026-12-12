@@ -717,7 +717,7 @@ main:focus {
   line-height: 1.25;
   margin-bottom: 0.6rem;
 }
-.project__supervisors {
+.project__meta {
   font-size: 0.95rem;
   color: var(--muted);
   margin-bottom: 0.9rem;
@@ -1279,10 +1279,13 @@ a.partner__tile:hover {
 }
 
 /* ---------- Lab Members ---------- */
-.people-group {
+/* Projects heads its groups as Lab Members heads its roles. */
+.people-group,
+.projects-group {
   margin-bottom: clamp(2.5rem, 6vw, 4rem);
 }
-.people-group__title {
+.people-group__title,
+.projects-group__title {
   font-size: 1.5rem;
   padding-bottom: 0.6rem;
   border-bottom: 2px solid var(--violet);

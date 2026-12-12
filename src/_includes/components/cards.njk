@@ -167,8 +167,8 @@
 {%- set projectSupervisors = project.projectSupervisors | membersWithIds(members) -%}
 <article class="project" data-reveal>
   <div class="project__body">
-    <h2 class="project__title">{{ project.title }}</h2>
-    <p class="project__supervisors">
+    <h3 class="project__title">{{ project.title }}</h3>
+    <p class="project__meta">
       <span class="project__label">{{ "Project supervisors:" if projectSupervisors.length > 1 else "Project supervisor:" }}</span>
       {% for member in projectSupervisors -%}
       <a href="/lab-members/#{{ member.id }}">{{ member.name }}</a>
@@ -182,6 +182,23 @@
   </div>
   {%- if project.image %}
   <img class="project__image" src="{{ project.image }}" alt="" loading="lazy" width="1200" height="900" />
+  {%- endif %}
+</article>
+{%- endmacro -%}
+
+{#- A Project Course on Projects, in a Student Project's card: its title, its
+    course number, by which students find it in the Technion's systems, and
+    its description, with its image, when it has one, on the right. Students
+    enroll through the Technion, so the card has no link. -#}
+{%- macro projectCourseCard(course) -%}
+<article class="project" data-reveal>
+  <div class="project__body">
+    <h3 class="project__title">{{ course.title }}</h3>
+    <p class="project__meta"><span class="project__label">Course number:</span> {{ course.number }}</p>
+    <p class="project__description">{{ course.description }}</p>
+  </div>
+  {%- if course.image %}
+  <img class="project__image" src="{{ course.image }}" alt="" loading="lazy" width="1200" height="900" />
   {%- endif %}
 </article>
 {%- endmacro -%}

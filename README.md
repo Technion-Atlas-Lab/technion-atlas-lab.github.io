@@ -21,6 +21,7 @@ item and what to fix; the site stays as it was until a later push fixes it.
 | Research Areas, and the intro on Research | [`src/_data/research.json`](src/_data/research.json) |
 | News items | [`src/_data/news.json`](src/_data/news.json) |
 | Student Projects | [`src/_data/projects.json`](src/_data/projects.json) |
+| Project Courses | [`src/_data/projectCourses.json`](src/_data/projectCourses.json) |
 | Partners | [`src/_data/partners.json`](src/_data/partners.json) |
 | A page's text, its banner and its description for search engines | The page's file in [`src/`](src/) (`index.njk` is Home) |
 | How a card or a Publication's row looks | [`src/_includes/components/cards.njk`](src/_includes/components/cards.njk) |
@@ -56,6 +57,11 @@ item and what to fix; the site stays as it was until a later push fixes it.
 - A project's PDF goes in [`src/assets/projects/`](src/assets/projects/), and its `pdf` is
   `/assets/projects/<file>.pdf`.
 
+### Project Courses
+
+- Projects lists them above the Student Projects, in the file's order.
+- `number` is the course's eight-digit Technion number, in quotes: `"02360509"`.
+
 ### Members and Alumni
 
 - `members.json` groups the Members by role; `"photo": null` gives an Initials avatar.
@@ -76,7 +82,7 @@ CC0, Unsplash or Pexels), and record where it came from in the
 | A Member's or Alumnus's photo | `people/` | Square, about 600 × 600 | Their `photo` |
 | A Research Area's image, also its page's Banner photo | `research/` | Landscape, about 1200 × 900 | The area's `image` |
 | A News item's image | `news/` | 4:3, about 800 × 600 | The item's `image` |
-| A Student Project's image | `projects/` | 4:3, about 1200 × 900 | The project's `image` |
+| A Student Project's or Project Course's image | `projects/` | 4:3, about 1200 × 900 | The project's or course's `image` |
 | A Partner's logo | `partners/` | Wide, on a transparent or white ground | The Partner's `logo` |
 | A Banner photo | `banners/` | Wide, about 1920 × 800 | `bannerPhoto` at the top of the page's file |
 

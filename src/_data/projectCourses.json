@@ -1,0 +1,14 @@
+[
+  {
+    "title": "Advanced Topics in Computer Architecture",
+    "number": "02360509",
+    "description": "How deep-learning models meet the hardware that runs them: GPU, FPGA and ASIC accelerators, CUDA kernels and quantization. Each student builds a final project on a paper of their choice.",
+    "image": "/assets/images/projects/computer-architecture.jpg"
+  },
+  {
+    "title": "Topics in Adversarial Attacks on Deep Learning Models",
+    "number": "02360207",
+    "description": "Adversarial attacks on deep-learning models, from image classifiers to large language models, and the defenses against them. Students build a final project in groups of two or three.",
+    "image": "/assets/images/projects/deep-learning-models.jpg"
+  }
+]

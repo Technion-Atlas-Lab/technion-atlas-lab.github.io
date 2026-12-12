@@ -380,6 +380,30 @@ function projectProblems() {
   });
 }
 
+// A content check like those above, for the Project Courses.
+const PROJECT_COURSES = 'src/_data/projectCourses.json';
+
+function projectCourseProblems() {
+  const { data, problem } = readData(PROJECT_COURSES);
+  if (problem) return [problem];
+  if (!Array.isArray(data)) return [`${PROJECT_COURSES} must be a list of Project Courses, between [ and ].`];
+  return data.flatMap((entry, index) => {
+    const course = entry ?? {};
+    const courseLabel = blank(course.title) ? `Project Course number ${index + 1} in the list` : `the Project Course "${course.title}"`;
+    const problems = [];
+    if (blank(course.title)) problems.push(`${PROJECT_COURSES}: ${courseLabel} has an empty title.`);
+    if (blank(course.description)) problems.push(`${PROJECT_COURSES}: ${courseLabel} has an empty description, the short text that says what the course is about.`);
+    // Written without quotes, 02360509 would lose its leading 0 and show as
+    // a number students cannot find.
+    if (typeof course.number !== 'string' || !/^\d{8}$/.test(course.number)) {
+      problems.push(`${PROJECT_COURSES}: ${courseLabel} has the course number ${JSON.stringify(course.number ?? '')}; a course number is the Technion's eight digits, in quotes, as in "number": "02360509".`);
+    }
+    const image = fileProblem(PROJECT_COURSES, courseLabel, 'image', course.image, PROJECT_IMAGE_EXAMPLE, 'remove "image" to show the course without one');
+    if (image) problems.push(image);
+    return problems;
+  });
+}
+
 // A content check like those above, for the banner photos the inner pages
 // name in their own settings, the `bannerPhoto` in their front matter.
 const BANNER_EXAMPLE = 'A banner photo is written like /assets/images/banners/name.jpg, for a file committed at src/assets/images/banners/name.jpg.';
@@ -426,6 +450,7 @@ export default function (eleventyConfig) {
       ...alumniProblems(),
       ...newsProblems(),
       ...projectProblems(),
+      ...projectCourseProblems(),
     ];
     if (problems.length) {
       const error = new Error(`The content has ${problems.length} problem(s):\n- ${problems.join('\n- ')}`);

@@ -238,6 +238,29 @@ test('each Project Supervisor on Projects links to that Member\'s card on Lab Me
   }
 });
 
+// A student looks a Project Course up in the Technion's systems by its
+// number, and enrolls there, so its card gives the number and leads nowhere.
+test('Projects lists the Project Courses, each with its course number and no link, then the Student Projects', async ({ page }) => {
+  const projectCourses = JSON.parse(readFileSync('src/_data/projectCourses.json', 'utf8'));
+  const projects = JSON.parse(readFileSync('src/_data/projects.json', 'utf8'));
+
+  await page.goto('/projects/');
+  const main = page.getByRole('main');
+  await expect(main.getByRole('heading', { level: 2 })).toHaveText(['Project Courses', 'Individual Projects']);
+
+  const cards = main.getByRole('article');
+  await expect(cards).toHaveCount(projectCourses.length + projects.length);
+  for (const [index, course] of projectCourses.entries()) {
+    const card = cards.nth(index);
+    await expect(card.getByRole('heading', { level: 3 })).toHaveText(course.title);
+    await expect(card, `"${course.title}" gives its course number`).toContainText(`Course number: ${course.number}`);
+    await expect(card.getByRole('link'), `"${course.title}" leads nowhere`).toHaveCount(0);
+  }
+  for (const [index, project] of projects.entries()) {
+    await expect(cards.nth(projectCourses.length + index).getByRole('heading', { level: 3 })).toHaveText(project.title);
+  }
+});
+
 test('"Meet our alumni" on Lab Members leads to the Alumni page, which shows every Alumnus', async ({ page }) => {
   const { people } = JSON.parse(readFileSync('src/_data/alumni.json', 'utf8'));
 
