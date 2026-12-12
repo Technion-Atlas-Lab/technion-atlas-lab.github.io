@@ -4,13 +4,7 @@ The public website of ATLAS Lab at the Technion: who is in the lab, what it rese
 
 ## Language
 
-The terms are capitalized here, and in the code, the README and the build's messages, to mark them as terms. The site's pages capitalize as English writing does:
-
-- **Headings** are in title case: every word capitalized except short ones such as "with", "of" and "and" ("Lab Members", "Collaborating with", "Our Mission"). The site's name, "ATLAS Lab", is a heading wherever it stands alone: the home banner, the top bar, the footer and the browser tab. The menu, and a link that names a page ("← Lab Members"), read like the heading of the page they open.
-- **Sentences** are ordinary English: a word is capitalized only at the start of a sentence, and only ATLAS keeps its capitals in the middle of one, even before "lab" ("the ATLAS lab", "contact the listed project supervisor").
-- **Buttons** are in title case, as headings are ("Explore Our Research", "All Publications", "Join the Lab").
-- **Labels**, such as the line above a page's title or a link, are capitalized only at the start ("Research area", "Meet our alumni", "Project supervisor:"). A Member's role under their name, and an Alumnus's position, are capitalized as a job title is ("PhD Student", "Lab Director").
-- **Names** keep their capitals: people, the Technion and its Taub Faculty of Computer Science.
+The site's pages write these terms as ordinary English does: see Page text in `CODING_STANDARDS.md`.
 
 ### The lab
 
@@ -25,7 +19,7 @@ The head of ATLAS Lab, Prof. Avi Mendelson; the Member whose role is Lab Directo
 The lab's shared email account, the way to reach the lab when a Member's card gives no email. Held by the PI and the Maintainer and passed on to each successor.
 
 **Research Area**:
-A long-running research theme of the lab, such as LLM safety and security. A Publication lists zero or more Research Areas; an area appears on the site only while at least one Publication lists it.
+A long-running research theme of the lab, such as LLM safety and security. A Publication lists zero or more Research Areas.
 _Avoid_: theme, topic
 
 **Publication**:
@@ -43,7 +37,7 @@ A Member who supervises a Student Project and whom students contact about it. Ne
 _Avoid_: Supervisor, advisor, mentor
 
 **News item**:
-A dated announcement on the News page: a talk, press coverage, an award or a visit. It may link to a recording, an article or an event, may name the Publication it is about, and may show an image beside it.
+A dated announcement on the News page: a talk, press coverage, an award or a visit, sometimes about a Publication.
 _Avoid_: post, media item
 
 **Partner**:
@@ -69,15 +63,15 @@ The picture shown for a Member or Alumnus with no photo: the first letters of th
 The Member responsible for the website.
 
 **Banner photo**:
-The photo an inner page may show behind its title, darkened under a navy overlay, named in that page's own settings. A Research Area's page shows the area's image. A page without one shows the navy and its dot grid alone.
+The photo an inner page may show behind its title. A Research Area's page shows the area's image.
 _Avoid_: hero image, header image
 
 **Photo rights**:
-The record, in `docs/photo-rights/`, of where each picture on the site that the lab did not make came from, and the license that lets the site show it: the Banner photos, Home's picture, the News items' images and Contact's map.
+The record, in `docs/photo-rights/`, of where each picture on the site that the lab did not make came from, and the license that lets the site show it.
 _Avoid_: credits, attributions
 
 **Agent network**:
-The animation behind and around Home's banner text: AI agents passing messages along the links between them, in place of the Adesnik Lab's neuron field. An agent the visitor points at lights up and messages its neighbours.
+The animation behind and around Home's banner text: AI agents passing messages along the links between them.
 _Avoid_: hero animation, neuron field
 
 ### Lifecycle

@@ -6,7 +6,7 @@ The public website of ATLAS Lab at the Technion: a static Eleventy site that Git
 
 The Maintainer runs several sessions at once, each on its own issue in a git worktree of its own. Each session hands its work to the Maintainer for review, then lands it by pushing to `main`, even when a skill says otherwise. CI builds the site and runs the tests on every push to `main`, and publishes only when both pass; a failing commit stays unpublished until a later commit fixes it.
 
-1. **Create your worktree** before your first edit: call `EnterWorktree` with a name for your issue (`issue-125`). It makes `.claude/worktrees/<name>/` on a new branch from `origin/main` and moves the session there. Then run `npm ci`: each worktree has its own `node_modules`.
+1. **Create your worktree** before your first edit: call `EnterWorktree` with a name for your issue (`issue-125`). Then run `npm ci`: each worktree has its own `node_modules`.
 2. **Commit on the worktree's branch** until the change is done (below).
 3. **Hand it over for review:** start `npm run serve` in the background in your worktree, report (below) with the address it prints, and stop there, with nothing pushed and the worktree open. Each change the Maintainer asks for is made in this same worktree and committed on this branch, then checked and reported the same way. The review ends when the Maintainer tells you to land the change.
 4. **Land it:** stop your server, then `git fetch origin && git rebase origin/main`, run `npm test` again, then `git push origin HEAD:main`. When the push is refused because `main` moved, repeat this step. A rebase conflict keeps both sessions' changes; when it cannot, stop and ask the Maintainer.
@@ -18,7 +18,6 @@ The Maintainer runs several sessions at once, each on its own issue in a git wor
 - Change only your own worktree and branch, plus step 6's update of the main checkout. The main checkout and the other folders under `.claude/worktrees/` belong to other sessions: leave their files, branches and worktrees as they are.
 - `main` only moves forward: push fast-forwards, and never `--force`, so no other session's commit is lost.
 - Set work aside with a WIP commit on your branch. The git stash is one stack shared by every worktree, so another session could pop your entry, or you theirs.
-- `npm run serve` takes the next free port when another session holds 8080: open the address it prints.
 - Run every `playwright-cli` command in a browser session named after your worktree (`playwright-cli -s=issue-125 open ...`), and close only that one: `close-all` and `kill-all` close other sessions' browsers too.
 
 ## When a change is done
@@ -29,24 +28,22 @@ A change is done when each of these holds:
 2. Each changed page has been viewed with the `playwright-cli` skill at 390, 768 and 1280 px wide.
 3. Each change in behaviour (the menu, the search, the sticky header, an animation) has been walked through in the browser with `playwright-cli`.
 4. Each of the ticket's acceptance criteria holds, checked one by one against the change, and its box is ticked in the ticket (`gh issue edit <n> --body-file`), so the commit that closes the ticket closes it complete. When a criterion cannot hold, ask the Maintainer before landing.
+5. The README's "To change X, edit Y" table names whatever the change added, moved or renamed that the Maintainer edits, so the site stays editable without an agent.
 
 ## Rules
 
 Each rule gives its reason, so you can tell when it bends.
 
-- **Comments explain why, not what**: the code already says what it does; the reason is what the next reader lacks.
-- **Names, messages and page text use the GLOSSARY terms**, so the code and the site speak the lab's language. A new term goes into `GLOSSARY.md` in the same commit.
-- **A content-check error names the data file, the item and the problem in plain English**, so the Maintainer can fix content without reading code.
-- **A change updates the README's "To change X, edit Y" table** whenever it adds, moves or renames something the Maintainer edits, so the site stays editable without an agent.
 - **No third-party requests**: fonts, scripts, images and styles are the site's own, and videos and maps are plain links, so a visit is never shared with another site.
 - **Stay minimal**: one stylesheet, one script and JSON data, with every colour a custom property in `:root`. A new dependency, build step or file type waits for the Maintainer's approval, so the repo never grows back into the one ADR-0001 replaced.
 
 ## Where to look
 
-- `GLOSSARY.md`: the lab's terms.
+- `GLOSSARY.md`: the lab's terms. Name things with them, in code, page text and issues alike.
 - `CODING_STANDARDS.md`: the standards a change's code and page text meet. Read it before writing either.
 - `docs/research/adesnik-inventory.md`: the Adesnik Lab's site, the model for this site's architecture, design and behaviour. Read it before building or restyling a page.
-- `docs/adr/`: why the big decisions were made.
+- `docs/photo-rights/README.md`: where each picture the lab did not make came from. A picture added or replaced gets its row in the same commit.
+- `docs/adr/`: the big decisions and why. A change that would contradict one goes to the Maintainer first.
 
 ## Reporting to the Maintainer
 
