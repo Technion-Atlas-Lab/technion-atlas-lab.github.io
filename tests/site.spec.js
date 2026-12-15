@@ -201,7 +201,7 @@ test.describe('the Research Areas', () => {
         continue;
       }
       expect(response.status(), `${area.id} has a page`).toBe(200);
-      const titles = await page.getByRole('main').getByRole('heading', { level: 3 }).allInnerTexts();
+      const titles = await page.getByRole('main').locator('.pub__title').allInnerTexts();
       expect(titles.map(squash).sort(), `the Publications on ${area.id}`).toEqual(publicationsListing(area).map((publication) => squash(publication.title)).sort());
     }
   });
@@ -211,7 +211,29 @@ test.describe('the Research Areas', () => {
     test.skip(!twoAreas, 'no Publication lists two Research Areas');
     for (const id of twoAreas.researchAreas) {
       await page.goto(`/research/${id}/`);
-      await expect(page.getByRole('main').getByRole('heading', { level: 3, name: squash(twoAreas.title) })).toBeVisible();
+      await expect(page.getByRole('main').locator('.pub__title').getByText(squash(twoAreas.title), { exact: true })).toBeVisible();
+    }
+  });
+
+  // On an area's page, as in Home's Recent Work, a Publication's title is no
+  // link and its Research Areas are not repeated: its DOI, arXiv and PDF
+  // links are the ways to the paper.
+  test('each Research Area page leads to a Publication only by its DOI, arXiv and PDF links', async ({ page }) => {
+    for (const area of areas.filter((area) => publicationsListing(area).length)) {
+      await page.goto(`/research/${area.id}/`);
+      const main = page.getByRole('main');
+      await expect(main.locator('.pub__title a'), `no title on ${area.id} is a link`).toHaveCount(0);
+      await expect(main.locator('.pub a[href^="/research/"]'), `no Publication on ${area.id} lists its Research Areas`).toHaveCount(0);
+      for (const publication of publicationsListing(area)) {
+        const row = main.getByRole('listitem').filter({ has: page.getByText(squash(publication.title), { exact: true }) });
+        const expected = [
+          publication.doi && `https://doi.org/${publication.doi}`,
+          publication.arxiv && `https://arxiv.org/abs/${publication.arxiv}`,
+          publication.pdf,
+        ].filter(Boolean);
+        const links = await row.locator('.pub__links a').evaluateAll((anchors) => anchors.map((anchor) => anchor.getAttribute('href')));
+        expect(links, `"${publication.title}" on ${area.id}`).toEqual(expected);
+      }
     }
   });
 

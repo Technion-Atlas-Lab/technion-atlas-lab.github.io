@@ -50,10 +50,11 @@
 </li>
 {%- endmacro -%}
 
-{#- A Publication in Home's Recent Work band, after Adesnik's: its year, its
-    title, then its authors and venue. Unlike Adesnik's, the title is no link:
-    the small DOI, arXiv and PDF links below it, as on its Publications row,
-    are the ways to the paper. -#}
+{#- A Publication in Home's Recent Work band, after Adesnik's, and on a
+    Research Area's page: its year, its title, then its authors and venue.
+    Unlike Adesnik's, the title is no link: the small DOI, arXiv and PDF links
+    below it, as on its Publications row, are the ways to the paper. It shows
+    no Research Areas: an area's page already names its own. -#}
 {%- macro recentPublicationRow(publication) -%}
 <li class="pub">
   <span class="pub__year">{{ publication.year }}</span>
@@ -70,19 +71,6 @@
 {%- macro publicationCitation(publication) -%}
 {%- set links = publication | publicationLinks -%}
 {%- if links.length %}<a href="{{ links[0].url }}"><cite>{{ publication.title }}</cite></a>{% else %}<cite>{{ publication.title }}</cite>{% endif %} — {{ publication.venue }}, {{ publication.year }}
-{%- endmacro -%}
-
-{#- A Publication on a Research Area page, in Adesnik's numbered style: 01,
-    02... The number is decoration; the list itself gives the order. -#}
-{%- macro publicationDetail(publication, number) -%}
-<li class="pub-detail" data-reveal>
-  <span class="pub-detail__num" aria-hidden="true">{{ ("0" ~ number).slice(-2) }}</span>
-  <div class="pub-detail__body">
-    <h3 class="pub-detail__title">{{ publicationTitle(publication) }}</h3>
-    <p class="pub-detail__meta">{{ publication.authors }} · <span class="pub__venue">{{ publication.venue }}</span> · {{ publication.year }}</p>
-    {{- publicationLinksLine(publication) }}
-  </div>
-</li>
 {%- endmacro -%}
 
 {#- A Research Area's row on the Research page, after Adesnik's "Areas of
