@@ -1298,15 +1298,11 @@ a.partner__tile:hover {
   text-transform: uppercase;
   color: var(--navy);
 }
+/* A linked title keeps the site's link underline: a phone has no hover to
+   show that the title opens the story. */
 .news-item__title {
   margin: 0;
   font-size: 1.3rem;
-}
-.news-item__title a {
-  text-decoration: none;
-}
-.news-item__title a:hover {
-  text-decoration: underline;
 }
 .news-item__summary {
   margin: 0.6rem 0 0;
@@ -1598,6 +1594,11 @@ a.partner__tile:hover {
   .project__image,
   .news-item__image {
     width: 100%;
+  }
+  /* A News item's picture is decoration, so on a phone it is cut to 16:9,
+     not 4:3, and the item's title is not pushed below the first screen. */
+  .news-item__image {
+    aspect-ratio: 16 / 9;
   }
   /* Here the text spans the banner's full width, so the scrim and the
      overlay stay dark all the way across. */
