@@ -80,6 +80,35 @@ test.describe('the menu on a phone', () => {
     await expect(page).toHaveURL(address);
     await expect(menu.getByRole('link').first()).toBeHidden();
   });
+
+  // Tab past the open menu would otherwise move focus to links the menu covers.
+  test('closes when keyboard focus moves on past it, and stays open while focus is in it or on its button', async ({ page }) => {
+    await page.goto('/');
+    const button = page.getByRole('button', { name: 'Menu' });
+    const menu = page.getByRole('navigation', { name: 'Primary' });
+    const links = menu.getByRole('link');
+
+    await button.click();
+    await links.first().focus();
+    await page.keyboard.press('Shift+Tab');
+    await expect(button, 'focus back on the Menu button').toBeFocused();
+    await expect(button).toHaveAttribute('aria-expanded', 'true');
+
+    await links.last().focus();
+    await page.keyboard.press('Tab');
+    await expect(button).toHaveAttribute('aria-expanded', 'false');
+    await expect(links.first()).toBeHidden();
+  });
+
+  // A phone held sideways is shorter than the open menu.
+  test('scrolls on its own on a short screen, so its last link can be reached', async ({ page }) => {
+    await page.setViewportSize({ width: 844, height: 390 });
+    await page.goto('/');
+    await page.getByRole('button', { name: 'Menu' }).click();
+    const last = page.getByRole('navigation', { name: 'Primary' }).getByRole('link').last();
+    await last.scrollIntoViewIfNeeded();
+    await expect(last).toBeInViewport({ ratio: 1 });
+  });
 });
 
 test("the header's logo is drawn on a transparent ground", async ({ page }) => {
@@ -443,6 +472,28 @@ test.describe('Home', () => {
 
     await main.locator('a[href="/publications/"]').click();
     await expect(page).toHaveURL('/publications/');
+  });
+
+  // A visitor reaches the paper through a row's DOI, arXiv and PDF links, as
+  // on Publications; the title itself is no link.
+  test('each Recent Work row links to its paper by DOI, arXiv and PDF only, not by its title', async ({ page }) => {
+    const shown = [...publications.published].sort((a, b) => b.year - a.year).slice(0, 4);
+    test.skip(!shown.length, 'no Publication is published');
+    await page.goto('/');
+    for (const publication of shown) {
+      const row = page.getByRole('main').getByRole('listitem').filter({ has: page.getByText(squash(publication.title), { exact: true }) });
+      const expected = [
+        publication.doi && ['DOI', `https://doi.org/${publication.doi}`],
+        publication.arxiv && ['arXiv', `https://arxiv.org/abs/${publication.arxiv}`],
+        publication.pdf && ['PDF', publication.pdf],
+      ].filter(Boolean);
+      const links = row.getByRole('link');
+      await expect(links, `"${publication.title}"'s links`).toHaveCount(expected.length);
+      for (const [place, [label, address]] of expected.entries()) {
+        await expect(links.nth(place), `"${publication.title}"'s ${label} link`).toHaveText(label);
+        await expect(links.nth(place), `"${publication.title}"'s ${label} link`).toHaveAttribute('href', address);
+      }
+    }
   });
 });
 

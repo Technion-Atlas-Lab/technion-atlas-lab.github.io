@@ -1,7 +1,8 @@
 // The site's one script, after the Adesnik Lab's.
 
 // The menu button on narrow screens. The menu also closes when a link is
-// followed and on a tap outside it (#94), so it never stays in the way.
+// followed, on a tap outside it (#94) and when keyboard focus moves on past
+// it and its button, so it never stays in the way or hides where Tab goes.
 (function () {
   const toggle = document.querySelector("[data-nav-toggle]");
   const nav = document.getElementById("primary-nav");
@@ -26,6 +27,16 @@
     if (nav.contains(event.target) || toggle.contains(event.target)) return;
     setOpen(false);
   });
+
+  // Focus that leaves for nowhere, as when the visitor switches windows,
+  // keeps the menu open: they come back to it as they left it.
+  function closeIfFocusLeaves(event) {
+    const next = event.relatedTarget;
+    if (!next || nav.contains(next) || toggle.contains(next)) return;
+    setOpen(false);
+  }
+  nav.addEventListener("focusout", closeIfFocusLeaves);
+  toggle.addEventListener("focusout", closeIfFocusLeaves);
 })();
 
 // The Publications search narrows the list as the visitor types. Without
@@ -215,9 +226,10 @@
   const TOUCH_REACH = 26; // the same for a finger, which is less precise
   const HOVER_REPEAT = 1.5; // seconds between an agent's messages while pointed at
   const TAP_GLOW = 900; // milliseconds a tapped agent stays lit
-  // Where the banner's text sits on a wide screen. Few agents go there, so the
-  // network surrounds the text rather than running under it.
-  const TEXT = { right: 640, top: 170, bottom: 530 };
+  // Where the banner's text sits on a wide screen, from the label above the
+  // lab's name down. Few agents go there, so the network surrounds the text
+  // rather than running under it.
+  const TEXT = { right: 640, top: 140, bottom: 530 };
 
   // Adesnik's seeded random numbers (mulberry32): one seed always gives the
   // same sequence. The layout and the conversations each have their own, so

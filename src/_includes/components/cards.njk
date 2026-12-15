@@ -51,13 +51,16 @@
 {%- endmacro -%}
 
 {#- A Publication in Home's Recent Work band, after Adesnik's: its year, its
-    title, leading where its row's title does, then its authors and venue. -#}
+    title, then its authors and venue. Unlike Adesnik's, the title is no link:
+    the small DOI, arXiv and PDF links below it, as on its Publications row,
+    are the ways to the paper. -#}
 {%- macro recentPublicationRow(publication) -%}
 <li class="pub">
   <span class="pub__year">{{ publication.year }}</span>
   <div class="pub__body">
-    <p class="pub__title">{{ publicationTitle(publication) }}</p>
+    <p class="pub__title">{{ publication.title }}</p>
     <p class="pub__meta">{{ publication.authors }} · <span class="pub__venue">{{ publication.venue }}</span></p>
+    {{- publicationLinksLine(publication) }}
   </div>
 </li>
 {%- endmacro -%}

@@ -159,6 +159,7 @@ p {
   color: var(--violet-deep);
   margin: 0 0 1rem;
 }
+.hero .eyebrow,
 .page-hero .eyebrow,
 .section--navy .eyebrow {
   color: var(--violet);
@@ -498,6 +499,11 @@ main:focus {
   z-index: 2;
   padding-block: clamp(4.5rem, 12vw, 9rem);
   max-width: 46rem;
+}
+/* On a phone the label wraps; balanced, it breaks into two even lines, not a
+   long line and a lone word. */
+.hero .eyebrow {
+  text-wrap: balance;
 }
 .hero h1 {
   color: var(--on-dark);
@@ -989,7 +995,10 @@ a.partner__tile:hover {
 .section--navy .pub__year {
   color: var(--violet);
 }
-.section--navy .pub__title a:hover {
+.section--navy .pub__links a {
+  color: var(--on-dark-text);
+}
+.section--navy .pub__links a:hover {
   color: var(--violet-bright);
 }
 .section--navy .pub__meta {
@@ -1492,10 +1501,18 @@ a.partner__tile:hover {
   .nav-toggle[aria-expanded="true"]::after {
     transform: translateY(-7px) rotate(-45deg);
   }
-  /* Hangs from the header's bottom edge, which moves as the header shrinks. */
+  /* Hangs from the header's bottom edge, which moves as the header shrinks.
+     It is never taller than the screen below the header (100% is the
+     header's height) and scrolls on its own, so on a short screen, such as a
+     phone held sideways, its last links stay in reach. */
   .primary-nav {
     position: absolute;
     inset: 100% 0 auto;
+    max-height: calc(100vh - 100%);
+    /* svh leaves out a phone's address bar; older browsers keep the line above. */
+    max-height: calc(100svh - 100%);
+    overflow-y: auto;
+    overscroll-behavior: contain;
     background: var(--paper);
     border-bottom: 1px solid var(--line);
     display: none;
