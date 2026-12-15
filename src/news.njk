@@ -33,7 +33,9 @@ bannerPhoto: /assets/images/banners/conference-audience.jpg
           </h2>
           <p class="news-item__summary">{{ item.summary }}</p>
           {%- if item.publication %}
-          <p class="news-item__publication">The paper: {{ publicationCitation(publications | publicationByTitle(item.publication)) }}</p>
+          <div class="news-item__publication">
+            {{- publicationCitation(publications | publicationByTitle(item.publication)) }}
+          </div>
           {%- endif %}
         </div>
         {#- Decoration beside the text, as on a Student Project: the title

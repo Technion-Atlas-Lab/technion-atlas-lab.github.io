@@ -184,6 +184,34 @@ test.describe('the Publications page', () => {
   });
 });
 
+// The DOI, arXiv and PDF links a Publication shows, in that order: the only
+// ways to the paper, as its title is never a link.
+const paperLinks = (publication) =>
+  [publication.doi && `https://doi.org/${publication.doi}`, publication.arxiv && `https://arxiv.org/abs/${publication.arxiv}`, publication.pdf].filter(Boolean);
+
+test.describe('a Publication leads to its paper only by its DOI, arXiv and PDF links', () => {
+  const publications = JSON.parse(readFileSync('src/_data/publications.json', 'utf8'));
+  const all = [...publications.preprints, ...publications.published];
+
+  // By where a title stands, not by its text: a News item's linked title may
+  // well be its paper's title.
+  test('no page links a Publication\'s title', async ({ page }) => {
+    for (const path of pages) {
+      await page.goto(path);
+      await expect(page.locator('.pub__title a, a .pub__title, cite a, a cite'), `no Publication's title on ${path} is a link`).toHaveCount(0);
+    }
+  });
+
+  test('each row on Publications has its DOI, arXiv and PDF links', async ({ page }) => {
+    await page.goto('/publications/');
+    for (const publication of all) {
+      const row = page.getByRole('main').getByRole('listitem').filter({ has: page.getByText(squash(publication.title), { exact: true }) });
+      const links = await row.locator('.pub__links a').evaluateAll((anchors) => anchors.map((anchor) => anchor.getAttribute('href')));
+      expect(links, `"${publication.title}"`).toEqual(paperLinks(publication));
+    }
+  });
+});
+
 // The Research Areas, read against the data: an area is on the site only
 // while a Publication lists it, and its page lists exactly those Publications.
 test.describe('the Research Areas', () => {
@@ -375,6 +403,8 @@ test('the News page lists every News item newest first, each with its date, its 
       const publication = allPublications.find((entry) => squash(entry.title).toLowerCase() === named);
       const text = squash(await shown.innerText());
       expect(text, `"${item.title}" names its Publication`).toContain(`${squash(publication.title)} — ${squash(publication.venue)}`);
+      const links = await shown.locator('.pub__links a').evaluateAll((anchors) => anchors.map((anchor) => anchor.getAttribute('href')));
+      expect(links, `"${item.title}" leads to its Publication by its DOI, arXiv and PDF links`).toEqual(paperLinks(publication));
     }
   }
 });

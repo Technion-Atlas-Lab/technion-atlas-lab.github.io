@@ -14,13 +14,9 @@
   {%- endif -%}
 {%- endmacro -%}
 
-{#- A Publication's title, leading to the first of its DOI, arXiv page and
-    PDF, and those small links below it, so the Publication is one click away. -#}
-{%- macro publicationTitle(publication) -%}
-{%- set links = publication | publicationLinks -%}
-{%- if links.length %}<a href="{{ links[0].url }}">{{ publication.title }}</a>{% else %}{{ publication.title }}{% endif -%}
-{%- endmacro -%}
-
+{#- A Publication's small DOI, arXiv and PDF links. Wherever the site shows a
+    Publication, these are the ways to the paper and its title is no link, as
+    on the TDK lab's site. -#}
 {%- macro publicationLinksLine(publication) -%}
 {%- set links = publication | publicationLinks -%}
 {%- if links.length %}
@@ -37,7 +33,7 @@
 <li class="pub" data-search="{{ [publication.title, publication.authors, publication.venue, publication.year] | join(' ') | lower }}">
   <span class="pub__year">{{ publication.year }}</span>
   <div class="pub__body">
-    <p class="pub__title">{{ publicationTitle(publication) }}</p>
+    <p class="pub__title">{{ publication.title }}</p>
     <p class="pub__meta">{{ publication.authors }} · <span class="pub__venue">{{ publication.venue }}</span></p>
     {{- publicationLinksLine(publication) }}
     {%- if publication.researchAreas and publication.researchAreas.length %}
@@ -51,10 +47,9 @@
 {%- endmacro -%}
 
 {#- A Publication in Home's Recent Work band, after Adesnik's, and on a
-    Research Area's page: its year, its title, then its authors and venue.
-    Unlike Adesnik's, the title is no link: the small DOI, arXiv and PDF links
-    below it, as on its Publications row, are the ways to the paper. It shows
-    no Research Areas: an area's page already names its own. -#}
+    Research Area's page: its year, its title, then its authors and venue,
+    and its links. It shows no Research Areas: an area's page already names
+    its own. -#}
 {%- macro recentPublicationRow(publication) -%}
 <li class="pub">
   <span class="pub__year">{{ publication.year }}</span>
@@ -66,11 +61,11 @@
 </li>
 {%- endmacro -%}
 
-{#- A Publication named on another page, as Adesnik's Media page names one:
-    its title, leading where its row's title does, then its venue and year. -#}
+{#- The Publication a News item is about, as Adesnik's Media page names one:
+    its title, venue and year, then its links. -#}
 {%- macro publicationCitation(publication) -%}
-{%- set links = publication | publicationLinks -%}
-{%- if links.length %}<a href="{{ links[0].url }}"><cite>{{ publication.title }}</cite></a>{% else %}<cite>{{ publication.title }}</cite>{% endif %} — {{ publication.venue }}, {{ publication.year }}
+<p>The paper: <cite>{{ publication.title }}</cite> — {{ publication.venue }}, {{ publication.year }}</p>
+{{- publicationLinksLine(publication) }}
 {%- endmacro -%}
 
 {#- A Research Area's row on the Research page, after Adesnik's "Areas of
