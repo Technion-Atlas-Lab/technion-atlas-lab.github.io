@@ -1564,6 +1564,13 @@ a.partner__tile:hover {
     padding: 0.9rem 0;
     border-bottom: none;
   }
+  /* The wide menu's underline under the current page, as on Adesnik's, drawn
+     under the words: a border here would span the row beside its divider.
+     Without it the current page differs from the others by colour alone. */
+  .primary-nav a[aria-current="page"] {
+    text-decoration: underline 2px var(--violet);
+    text-underline-offset: 0.4em;
+  }
 }
 
 @media (max-width: 760px) {
@@ -1596,8 +1603,9 @@ a.partner__tile:hover {
   .news-item__image {
     width: 100%;
   }
-  /* A News item's picture is decoration, so on a phone it is cut to 16:9,
-     not 4:3, and the item's title is not pushed below the first screen. */
+  /* A News item's or a Project's picture is decoration, so on a phone it is
+     cut to 16:9, not 4:3, and the title is not pushed below the first screen. */
+  .project__image,
   .news-item__image {
     aspect-ratio: 16 / 9;
   }
