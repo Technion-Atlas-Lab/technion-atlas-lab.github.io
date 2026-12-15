@@ -122,6 +122,27 @@
   evaluate();
 })();
 
+// Home's Upcoming Events band lists the Events still to come when the site
+// was built, but the site is rebuilt only on a push. So an Event leaves the
+// band once its date has passed on the visitor's calendar, and the band leaves
+// with its last one. An Event dated by its month alone stays until the month
+// ends. This runs before reveal-on-scroll, which then never waits on a row
+// that is gone.
+(function () {
+  const band = document.querySelector("[data-upcoming-events]");
+  if (!band) return;
+  const now = new Date();
+  const pad = function (number) {
+    return String(number).padStart(2, "0");
+  };
+  const today = now.getFullYear() + "-" + pad(now.getMonth() + 1) + "-" + pad(now.getDate());
+  band.querySelectorAll("li").forEach(function (event) {
+    const date = event.querySelector("time").getAttribute("datetime");
+    if (date < today.slice(0, date.length)) event.remove();
+  });
+  if (!band.querySelector("li")) band.remove();
+})();
+
 // Reveal-on-scroll. Elements tagged [data-reveal] start hidden in CSS (only
 // with html.js and motion allowed) and fade in as they enter the window, with
 // a small stagger so a row of them cascades.

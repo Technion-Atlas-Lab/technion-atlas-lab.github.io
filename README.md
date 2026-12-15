@@ -19,7 +19,7 @@ item and what to fix; the site stays as it was until a later push fixes it.
 | Alumni | [`src/_data/alumni.json`](src/_data/alumni.json) |
 | Publications | [`src/_data/publications.json`](src/_data/publications.json) |
 | Research Areas, and the intro on Research | [`src/_data/research.json`](src/_data/research.json) |
-| News items | [`src/_data/news.json`](src/_data/news.json) |
+| News items, including the Events in Home's Upcoming Events band | [`src/_data/news.json`](src/_data/news.json) |
 | Student Projects | [`src/_data/projects.json`](src/_data/projects.json) |
 | Past Projects | [`src/_data/pastProjects.json`](src/_data/pastProjects.json) |
 | Project Courses | [`src/_data/projectCourses.json`](src/_data/projectCourses.json) |
@@ -28,7 +28,7 @@ item and what to fix; the site stays as it was until a later push fixes it.
 | How a card or a Publication's row looks | [`src/_includes/components/cards.njk`](src/_includes/components/cards.njk) |
 | The header and the footer | [`src/_includes/partials/`](src/_includes/partials/) |
 | Colours, fonts and layout | [`src/assets/css/styles.css`](src/assets/css/styles.css) |
-| The menu button, the sticky header, the Publications search and the Agent network | [`src/assets/js/main.js`](src/assets/js/main.js) |
+| The menu button, the sticky header, the Publications search, the Agent network, and how a passed Event leaves the Upcoming Events band | [`src/assets/js/main.js`](src/assets/js/main.js) |
 
 ### Publications
 
@@ -47,7 +47,12 @@ item and what to fix; the site stays as it was until a later push fixes it.
 ### News items
 
 - `date` is `2026-03-14`, or `2026-03` when the day is not known.
-- `type` is `talk`, `press`, `award` or `visit`.
+- `type` is `event`, `talk`, `press`, `award` or `visit`.
+- An `event` also shows in the Upcoming Events band on Home, soonest first, leading to it on
+  News, until its date has passed; then it leaves the band by itself. With no event to come,
+  Home shows no band.
+- The title is the item's address on News (`/news/#<title-in-lowercase-with-hyphens>`), so two
+  News items need different titles.
 - `publication` is the title of a Publication in `publications.json`; the item then cites it.
 
 ### Student Projects

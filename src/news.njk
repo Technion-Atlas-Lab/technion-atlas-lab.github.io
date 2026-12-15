@@ -2,13 +2,14 @@
 layout: layouts/page.njk
 permalink: /news/
 title: News
-eyebrow: Talks, press, awards and visits
+eyebrow: Events, talks, press, awards and visits
 intro: News from the ATLAS lab
-description: The ATLAS lab's talks, press coverage, awards and visits, newest first.
+description: The ATLAS lab's events, talks, press coverage, awards and visits, newest first.
 bannerPhoto: /assets/images/banners/conference-audience.jpg
 ---
 {#- Adesnik's Media page. The type label stands where Adesnik shows the press
-    outlet, so a talk, an article, an award and a visit read apart at a glance. #}
+    outlet, so an event, a talk, an article, an award and a visit read apart at
+    a glance. #}
 {%- from "components/cards.njk" import publicationCitation -%}
 
 <section class="section">
@@ -19,7 +20,9 @@ bannerPhoto: /assets/images/banners/conference-audience.jpg
           month. The sort is stable: News items of one day keep the order
           they have in the file. #}
       {%- for item in news | sort(true, false, "date") %}
-      <li class="news-item" data-reveal>
+      {#- The id, made from the title, is the item's address: Home's
+          Upcoming Events band links to /news/#<id>. #}
+      <li class="news-item" id="{{ item.title | newsItemId }}" data-reveal>
         <div class="news-item__body">
           <p class="news-item__meta">
             <span class="news-item__type">{{ item.type | newsTypeLabel }}</span>

@@ -452,7 +452,8 @@ test.describe('Home', () => {
     test.skip(!shown.length, 'no Publication lists a Research Area');
     await page.goto('/');
     const main = page.getByRole('main');
-    const titles = (await main.getByRole('heading', { level: 3 }).allInnerTexts()).map(squash);
+    const band = main.locator('section').filter({ has: page.getByRole('heading', { level: 2, name: 'Our Research Areas' }) });
+    const titles = (await band.getByRole('heading', { level: 3 }).allInnerTexts()).map(squash);
     expect(titles, 'the Research Areas, in the order of research.json').toEqual(shown.map((area) => squash(area.title)));
     for (const area of shown) {
       await expect(main.getByRole('link', { name: squash(area.title), exact: true }), `${area.id}'s card`).toHaveAttribute('href', `/research/${area.id}/`);
@@ -464,7 +465,8 @@ test.describe('Home', () => {
     test.skip(!published.length, 'no Publication is published');
     await page.goto('/');
     const main = page.getByRole('main');
-    const rows = (await main.getByRole('listitem').allInnerTexts()).map(squash);
+    const band = main.locator('section').filter({ has: page.getByRole('heading', { level: 2, name: 'Recent Work' }) });
+    const rows = (await band.getByRole('listitem').allInnerTexts()).map(squash);
     expect(rows.length, 'rows').toBe(Math.min(4, published.length));
     const order = placesIn(published, rows);
     for (const [place, index] of order.entries()) {
@@ -501,6 +503,61 @@ test.describe('Home', () => {
       for (const [place, [label, address]] of expected.entries()) {
         await expect(links.nth(place), `"${publication.title}"'s ${label} link`).toHaveText(label);
         await expect(links.nth(place), `"${publication.title}"'s ${label} link`).toHaveAttribute('href', address);
+      }
+    }
+  });
+});
+
+// Home's Upcoming Events band, read against news.json and the date. The build
+// takes today's date in Israel, where the lab is, so the browser does too.
+test.describe("Home's Upcoming Events band", () => {
+  test.use({ timezoneId: 'Asia/Jerusalem' });
+  const events = JSON.parse(readFileSync('src/_data/news.json', 'utf8')).filter((item) => item.type === 'event');
+  // An Event is still to come on its day and before it, or, dated by its
+  // month alone, until that month ends.
+  const toCome = (day) =>
+    events.filter((event) => event.date >= day.slice(0, event.date.length)).sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0));
+  const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Jerusalem' }).format(new Date());
+  const band = (page) => page.locator('[data-upcoming-events]');
+
+  test('lists the Events still to come, soonest first, each leading to its News item on News', async ({ page }) => {
+    const upcoming = toCome(today);
+    await page.goto('/');
+    if (!upcoming.length) {
+      await expect(band(page), 'no band without an Event to come').toHaveCount(0);
+      return;
+    }
+    await expect(band(page).getByRole('listitem').getByRole('link')).toHaveText(upcoming.map((event) => squash(event.title)));
+
+    for (const event of upcoming) {
+      await page.goto('/');
+      await band(page).getByRole('link', { name: squash(event.title), exact: true }).click();
+      await expect(page).toHaveURL(/\/news\/#.+/);
+      const item = page.locator(':target');
+      await expect(item.getByRole('heading', { name: squash(event.title), exact: true }), `"${event.title}" on News`).toBeVisible();
+      await expect(item, `"${event.title}", in view`).toBeInViewport();
+    }
+  });
+
+  // The site is rebuilt only on a push, so the page itself takes out an Event
+  // whose date has passed since the build.
+  test('an Event leaves the band the day after its date, and the band leaves with the last one', async ({ page }) => {
+    const upcoming = toCome(today);
+    test.skip(!upcoming.length, 'no Event is still to come');
+    // The day after an Event: the next day, or, after one dated by its month,
+    // the first of the next month.
+    const dayAfter = (date) => {
+      const [year, month, day] = date.split('-').map(Number);
+      return (day ? new Date(Date.UTC(year, month - 1, day + 1)) : new Date(Date.UTC(year, month, 1))).toISOString().slice(0, 10);
+    };
+    for (const day of [...new Set(upcoming.map((event) => dayAfter(event.date)))]) {
+      await page.clock.setFixedTime(new Date(`${day}T12:00:00+02:00`));
+      await page.goto('/');
+      const left = toCome(day);
+      if (left.length) {
+        await expect(band(page).getByRole('listitem').getByRole('link'), `the band on ${day}`).toHaveText(left.map((event) => squash(event.title)));
+      } else {
+        await expect(band(page), `no band on ${day}, after the last Event`).toHaveCount(0);
       }
     }
   });

@@ -46,8 +46,11 @@ A Member who supervises a Student Project and whom students contact about it. Ne
 _Avoid_: Supervisor, advisor, mentor
 
 **News item**:
-A dated announcement on the News page: a talk, press coverage, an award or a visit, sometimes about a Publication.
+A dated announcement on the News page: an Event, a talk, press coverage, an award or a visit, sometimes about a Publication.
 _Avoid_: post, media item
+
+**Event**:
+A News item about something the lab holds or takes part in on a coming date, such as a talk or a workshop. Until its date has passed, Home's Upcoming Events band shows it, leading to it on News; News keeps it after.
 
 **Partner**:
 An organization the lab collaborates with, such as a funding body, a company or another university's lab, shown on the Collaborating with page.

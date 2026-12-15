@@ -266,8 +266,29 @@ function alumniProblems() {
 const NEWS = 'src/_data/news.json';
 const NEWS_IMAGE_EXAMPLE = 'An image is written like /assets/images/news/name.jpg, for a file committed at src/assets/images/news/name.jpg.';
 // The News types, each with the label the News page shows for it. A new type
-// is added here, and the check below accepts it.
-const NEWS_TYPES = { talk: 'Talk', press: 'Press', award: 'Award', visit: 'Visit' };
+// is added here, and the check below accepts it. An Event keeps its label once
+// its date has passed, so the label does not say "upcoming".
+const NEWS_TYPES = { event: 'Event', talk: 'Talk', press: 'Press', award: 'Award', visit: 'Visit' };
+
+// A News item's id on the News page, made from its title, so a link to
+// /news/#<id> lands on it: "One Agent to Rule Them All" is
+// "one-agent-to-rule-them-all".
+const newsItemId = (title) =>
+  String(title)
+    .normalize('NFKD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}]+/gu, '-')
+    .replace(/^-|-$/g, '');
+
+// Today in Israel, where the lab is, written year-month-day, wherever the
+// build runs.
+const todayAtTheLab = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Jerusalem' }).format(new Date());
+
+// Whether an Event dated `date` is still to come on `today`: on its day or
+// before it, or, dated by its month alone, until that month ends. Both are
+// written year-month(-day), so they compare as text.
+const notYetPast = (date, today) => String(date) >= today.slice(0, String(date).length);
 
 // The Publication with this title, or undefined. Case and spacing are not
 // compared, so a title retyped with a capital letter or a line break still
@@ -308,10 +329,21 @@ function newsProblems() {
   // A broken publications.json is reported by its own check; until it is
   // fixed, no related Publication can be looked up.
   const publications = readData(PUBLICATIONS).data;
+  // Who has each id so far: two News items with one id would send a link from
+  // Home's Upcoming Events band to the wrong one.
+  const idOwners = new Map();
   return data.flatMap((entry, index) => {
     const item = entry ?? {};
     const newsItemLabel = blank(item.title) ? `News item number ${index + 1} in the list` : `the News item "${item.title}"`;
     const problems = [];
+    const id = blank(item.title) ? '' : newsItemId(item.title);
+    if (!blank(item.title) && !id) {
+      problems.push(`${NEWS}: ${newsItemLabel} has a title with no letters or digits; the News page makes its address from them.`);
+    } else if (idOwners.has(id)) {
+      problems.push(`${NEWS}: ${newsItemLabel} has a title too like that of ${idOwners.get(id)}: both would have the address /news/#${id}. Change one of the titles.`);
+    } else if (id) {
+      idOwners.set(id, newsItemLabel);
+    }
     const missing = ['date', 'type', 'title', 'summary'].filter((field) => blank(item[field]));
     if (missing.length) problems.push(`${NEWS}: ${newsItemLabel} has no ${missing.map((field) => `"${field}"`).join(' and no ')}.`);
     const date = blank(item.date) ? null : dateProblem(item.date);
@@ -501,6 +533,16 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter('publicationByTitle', publicationByTitle);
 
   eleventyConfig.addFilter('newsTypeLabel', (type) => NEWS_TYPES[type]);
+  eleventyConfig.addFilter('newsItemId', newsItemId);
+
+  // The Events whose date has not passed on the day of the build, soonest
+  // first. The sort is stable, so Events of one day keep their file order.
+  eleventyConfig.addFilter('upcomingEvents', (news) => {
+    const today = todayAtTheLab();
+    return news
+      .filter((item) => item.type === 'event' && notYetPast(item.date, today))
+      .sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0));
+  });
 
   // A Publication's links, in the order its row shows them. The first is where
   // its title leads, on its row and wherever another page names it.

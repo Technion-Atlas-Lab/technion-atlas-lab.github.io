@@ -27,6 +27,7 @@
   --ink: #141b2e; /* 17.1:1 on white */
   --muted: #535d70; /* 6.6:1 on white, 6.1:1 on --paper-2 */
   --line: rgba(8, 16, 42, 0.12);
+  --line-on-accent: rgba(8, 16, 42, 0.24); /* a hairline on the violet band */
   --header-bg: rgba(255, 255, 255, 0.9);
 
   /* Text on navy, from strongest to faintest (ratios on --navy-900) */
@@ -226,6 +227,72 @@ p {
   text-align: center;
   font-size: 0.85rem;
   color: var(--muted);
+}
+
+/* Home's Upcoming Events band, in the look of Adesnik's gold join-us band:
+   the accent colour with navy text (6.0:1 or more), shorter than a section,
+   its heading beside the Events on a wide screen. */
+.events-band {
+  --focus: var(--navy-900);
+  padding-block: clamp(2.5rem, 6vw, 4rem);
+  background: linear-gradient(120deg, var(--violet), var(--violet-bright));
+  color: var(--navy-900);
+}
+.events-band__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  align-items: start;
+}
+.events-band .section-head {
+  margin-bottom: 0;
+}
+/* Smaller than a section's heading, as the band is shorter: it fits beside
+   the Events on one line. */
+.events-band .section-head h2 {
+  font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.4rem);
+}
+.events-band .eyebrow,
+.events-band h2 {
+  color: var(--navy-900);
+}
+.events-band .section-head h2::after {
+  background: var(--navy-900);
+}
+.events-band__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.events-band__event {
+  padding: 1.1rem 0;
+  border-top: 1px solid var(--line-on-accent);
+}
+.events-band__event:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+.events-band time {
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.events-band__title {
+  margin: 0.25rem 0 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.events-band__title a {
+  color: var(--navy-900);
+  text-decoration: none;
+}
+.events-band__title a:hover {
+  text-decoration: underline;
+}
+.events-band__summary {
+  margin: 0.35rem 0 0;
 }
 
 .visually-hidden {
@@ -1230,6 +1297,8 @@ a.partner__tile:hover {
   gap: clamp(1.25rem, 3vw, 2rem);
   padding: 1.6rem 0;
   border-top: 1px solid var(--line);
+  /* A link to an item (/news/#<id>) stops below the sticky header. */
+  scroll-margin-top: 7.5rem;
 }
 /* min-width: 0 lets a long title wrap beside the image instead of pushing it out. */
 .news-item__body {
@@ -1538,7 +1607,8 @@ a.partner__tile:hover {
 
 @media (max-width: 760px) {
   .contact-grid,
-  .intro-split {
+  .intro-split,
+  .events-band__inner {
     grid-template-columns: 1fr;
   }
   /* One column, the image always above its text. */

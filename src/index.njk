@@ -62,6 +62,34 @@ permalink: /
   </div>
 </section>
 
+{#- The Upcoming Events band, asked for by the PI at Design approval: the
+    Events among the News items whose date had not passed when the site was
+    built, soonest first, each leading to its News item on News. Adesnik has
+    no such band; it takes the look of Adesnik's gold join-us band, in the
+    accent colour. The site is rebuilt only on a push, so
+    main.js takes out an Event whose date has since passed, and the band with
+    its last one. With no Event to come, the band is left out. #}
+{%- set events = news | upcomingEvents %}
+{%- if events.length %}
+<section class="section events-band" data-upcoming-events>
+  <div class="wrap events-band__inner">
+    <div class="section-head" data-reveal>
+      <p class="eyebrow">News</p>
+      <h2>Upcoming Events</h2>
+    </div>
+    <ul class="events-band__list">
+      {%- for item in events %}
+      <li class="events-band__event" data-reveal>
+        <time datetime="{{ item.date }}">{{ item.date | readableDate }}</time>
+        <p class="events-band__title"><a href="/news/#{{ item.title | newsItemId }}">{{ item.title }}</a></p>
+        <p class="events-band__summary">{{ item.summary }}</p>
+      </li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+{%- endif %}
+
 {#- Adesnik's "Areas of focus": a card per Research Area that at least one
     Publication lists (shownResearchAreas, in eleventy.config.js), so no card
     leads to a page that was not built. #}

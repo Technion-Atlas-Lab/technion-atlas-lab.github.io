@@ -1,5 +1,17 @@
 [
   {
+    "date": "2027-01-20",
+    "type": "event",
+    "title": "Example event one: a placeholder title for an upcoming event",
+    "summary": "Placeholder summary. This is not a real event: the text shows where a short line on what the event is and where it is held will appear once a real event is added."
+  },
+  {
+    "date": "2027-03",
+    "type": "event",
+    "title": "Example event two: a placeholder title for an event dated by its month",
+    "summary": "Placeholder summary. This is not a real event: the text shows where a short line on what the event is and where it is held will appear once a real event is added."
+  },
+  {
     "date": "2025-10",
     "type": "talk",
     "title": "One Agent to Rule Them All: How One Malicious Agent Hijacks A2A System",
