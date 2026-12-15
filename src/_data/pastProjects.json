@@ -1,0 +1,13 @@
+[
+  {
+    "title": "Example past project one: a placeholder title for a project students have done",
+    "projectSupervisors": ["member-name-one"],
+    "description": "Placeholder description. This is not a real past project: the text shows where a short description of what the students built will appear once real content is added.",
+    "image": "/assets/images/projects/placeholder-project.jpg"
+  },
+  {
+    "title": "Example past project two: a placeholder title for a project students have done",
+    "projectSupervisors": ["member-name-two", "member-name-three"],
+    "description": "Placeholder description. This is not a real past project: the text shows where a short description of what the students built will appear once real content is added."
+  }
+]

@@ -4,15 +4,16 @@ permalink: /projects/
 title: Projects
 eyebrow: For students
 intro: Proposed projects for graduate (M.Sc., Ph.D.) and undergraduate students in the faculty
-description: The project courses the ATLAS lab teaches and the individual projects it offers to graduate and undergraduate students, with the project supervisor to contact about each.
+description: The project courses the ATLAS lab teaches, the projects it proposes to graduate and undergraduate students, with the project supervisor to contact about each, and its past projects.
 bannerPhoto: /assets/images/banners/code-on-a-laptop.jpg
 ---
 {%- from "components/cards.njk" import projectCourseCard, studentProjectCard %}
-{#- The TDK lab's projects page in this site's design, in two groups headed
-    as Lab Members heads its roles: the Project Courses, then the Student
-    Projects offered now, each in the order of its file. A project no longer
-    offered is deleted from the file, so there is no list of past ones. An
-    empty group is left out, as on Lab Members. #}
+{#- The TDK lab's projects page in this site's design, in three groups headed
+    as Lab Members heads its roles: the Project Courses, the Student Projects
+    offered now, then the Past Projects, each in the order of its file. A
+    Student Project that students have done moves to the Past Projects, as a
+    Member who leaves moves to the Alumni. An empty group is left out, as on
+    Lab Members. #}
 <section class="section">
   <div class="wrap">
     {%- if projectCourses.length %}
@@ -27,9 +28,18 @@ bannerPhoto: /assets/images/banners/code-on-a-laptop.jpg
 
     {%- if projects.length %}
     <div class="projects-group">
-      <h2 class="projects-group__title">Individual Projects</h2>
+      <h2 class="projects-group__title">Proposed Projects</h2>
       <p class="lead measure projects-lead">For more details, or to register, contact the listed project supervisor by email.</p>
       {%- for project in projects %}
+      {{ studentProjectCard(project, members) }}
+      {%- endfor %}
+    </div>
+    {%- endif %}
+
+    {%- if pastProjects.length %}
+    <div class="projects-group">
+      <h2 class="projects-group__title">Past Projects</h2>
+      {%- for project in pastProjects %}
       {{ studentProjectCard(project, members) }}
       {%- endfor %}
     </div>

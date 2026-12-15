@@ -21,6 +21,7 @@ item and what to fix; the site stays as it was until a later push fixes it.
 | Research Areas, and the intro on Research | [`src/_data/research.json`](src/_data/research.json) |
 | News items | [`src/_data/news.json`](src/_data/news.json) |
 | Student Projects | [`src/_data/projects.json`](src/_data/projects.json) |
+| Past Projects | [`src/_data/pastProjects.json`](src/_data/pastProjects.json) |
 | Project Courses | [`src/_data/projectCourses.json`](src/_data/projectCourses.json) |
 | Partners | [`src/_data/partners.json`](src/_data/partners.json) |
 | A page's text, its banner and its description for search engines | The page's file in [`src/`](src/) (`index.njk` is Home) |
@@ -52,10 +53,16 @@ item and what to fix; the site stays as it was until a later push fixes it.
 ### Student Projects
 
 - `projectSupervisors` lists Members by their `id` in `members.json`, in `[ ]` even for one.
-- The page lists the projects the lab offers now: delete a project once it is no longer
-  offered.
+- The page lists the projects the lab offers now under "Proposed Projects". Once students have
+  done a project, move its entry to `pastProjects.json`; delete one no longer offered that
+  nobody did.
 - A project's PDF goes in [`src/assets/projects/`](src/assets/projects/), and its `pdf` is
   `/assets/projects/<file>.pdf`.
+
+### Past Projects
+
+- An entry has the same fields as a Student Project. Projects lists them under "Past Projects",
+  below the Student Projects, in the file's order.
 
 ### Project Courses
 
@@ -82,7 +89,7 @@ CC0, Unsplash or Pexels), and record where it came from in the
 | A Member's or Alumnus's photo | `people/` | Square, about 600 × 600 | Their `photo` |
 | A Research Area's image, also its page's Banner photo | `research/` | Landscape, about 1200 × 900 | The area's `image` |
 | A News item's image | `news/` | 4:3, about 800 × 600 | The item's `image` |
-| A Student Project's or Project Course's image | `projects/` | 4:3, about 1200 × 900 | The project's or course's `image` |
+| A Student Project's, Past Project's or Project Course's image | `projects/` | 4:3, about 1200 × 900 | The project's or course's `image` |
 | A Partner's logo | `partners/` | Wide, on a transparent or white ground | The Partner's `logo` |
 | A Banner photo | `banners/` | Wide, about 1920 × 800 | `bannerPhoto` at the top of the page's file |
 

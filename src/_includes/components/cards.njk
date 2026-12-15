@@ -160,11 +160,11 @@
 </article>
 {%- endmacro -%}
 
-{#- A Student Project on Projects, with its image, when it has one, on the
-    right. Each Project Supervisor's name leads to their card on Lab Members,
-    where a student finds their email. The PDF link also names the project,
-    hidden from view, so a screen reader's list of links tells one
-    "Details (PDF)" from the next. The image only illustrates the project its
+{#- A Student Project or a Past Project on Projects, with its image, when it
+    has one, on the right. Each Project Supervisor's name leads to their card
+    on Lab Members, where a student finds their email. The PDF link also names
+    the project, hidden from view, so a screen reader's list of links tells
+    one "Details (PDF)" from the next. The image only illustrates the project its
     title already names, so a screen reader skips it (alt=""). -#}
 {%- macro studentProjectCard(project, members) -%}
 {%- set projectSupervisors = project.projectSupervisors | membersWithIds(members) -%}

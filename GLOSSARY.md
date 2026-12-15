@@ -1,6 +1,6 @@
 # ATLAS Lab website
 
-The public website of ATLAS Lab at the Technion: who is in the lab, what it researches and publishes, and which Student Projects and Project Courses it offers.
+The public website of ATLAS Lab at the Technion: who is in the lab, what it researches and publishes, which Student Projects and Project Courses it offers, and its Past Projects.
 
 ## Language
 
@@ -31,7 +31,11 @@ A paper with at least one author from the lab, published in a journal or at a co
 Where a Publication appeared: its journal or conference, or, for a Preprint, its preprint server, such as arXiv.
 
 **Student Project**:
-A project the lab currently offers to students, with one or more Project Supervisors. It is removed from the site once it is no longer offered; students' names never appear on it. Projects lists them under "Individual Projects", below the Project Courses.
+A project the lab currently offers to students, with one or more Project Supervisors. Once students have done it, it becomes a Past Project; one no longer offered that nobody did is removed from the site. Students' names never appear on it. Projects lists them under "Proposed Projects", below the Project Courses.
+_Avoid_: Individual Project
+
+**Past Project**:
+A project students have done with the lab, with a Student Project's details and, like one, no students' names. A Student Project becomes one once students have done it. Projects lists them under "Past Projects", below the Student Projects.
 _Avoid_: Completed Student Project
 
 **Project Course**:

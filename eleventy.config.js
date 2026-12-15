@@ -329,15 +329,20 @@ function newsProblems() {
   });
 }
 
-// A content check like those above, for the Student Projects.
+// A content check like those above, for the Student Projects and the Past
+// Projects. A Past Project is a Student Project moved to its own file once
+// students have done it, so both have the same fields and the same checks.
 const PROJECTS = 'src/_data/projects.json';
+const PAST_PROJECTS = 'src/_data/pastProjects.json';
 const PDF_EXAMPLE = 'A PDF is written like /assets/projects/name.pdf, for a file committed at src/assets/projects/name.pdf.';
 const PROJECT_IMAGE_EXAMPLE = 'An image is written like /assets/images/projects/name.jpg, for a file committed at src/assets/images/projects/name.jpg.';
 
-function projectProblems() {
-  const { data, problem } = readData(PROJECTS);
+// `kind` names the projects in `file`, and `description` says what a
+// project's description tells, both for the messages.
+function projectProblems(file, kind, description) {
+  const { data, problem } = readData(file);
   if (problem) return [problem];
-  if (!Array.isArray(data)) return [`${PROJECTS} must be a list of Student Projects, between [ and ].`];
+  if (!Array.isArray(data)) return [`${file} must be a list of ${kind}s, between [ and ].`];
   // Every Member's id, or null when members.json cannot be read: its own
   // check reports that, and every Project Supervisor would wrongly fail here.
   const members = readData(MEMBERS).data;
@@ -345,36 +350,36 @@ function projectProblems() {
 
   return data.flatMap((entry, index) => {
     const project = entry ?? {};
-    const projectLabel = blank(project.title) ? `Student Project number ${index + 1} in the list` : `the Student Project "${project.title}"`;
+    const projectLabel = blank(project.title) ? `${kind} number ${index + 1} in the list` : `the ${kind} "${project.title}"`;
     const problems = [];
-    if (blank(project.title)) problems.push(`${PROJECTS}: ${projectLabel} has an empty title.`);
-    if (blank(project.description)) problems.push(`${PROJECTS}: ${projectLabel} has an empty description, the short text that says what the student will do.`);
+    if (blank(project.title)) problems.push(`${file}: ${projectLabel} has an empty title.`);
+    if (blank(project.description)) problems.push(`${file}: ${projectLabel} has an empty description, the short text that says ${description}.`);
 
     const ids = project.projectSupervisors;
     // One Project Supervisor written without the brackets is the likely slip.
     if (typeof ids === 'string' && !blank(ids)) {
-      problems.push(`${PROJECTS}: ${projectLabel} gives its Project Supervisor as "${ids}"; write it as a list, between [ and ], even for one: "projectSupervisors": ["${ids}"].`);
+      problems.push(`${file}: ${projectLabel} gives its Project Supervisor as "${ids}"; write it as a list, between [ and ], even for one: "projectSupervisors": ["${ids}"].`);
     } else if (!Array.isArray(ids) || ids.length === 0) {
-      problems.push(`${PROJECTS}: ${projectLabel} has no Project Supervisors. List one or more Members by their id in ${MEMBERS}, between [ and ], as in "projectSupervisors": ["jane-doe"].`);
+      problems.push(`${file}: ${projectLabel} has no Project Supervisors. List one or more Members by their id in ${MEMBERS}, between [ and ], as in "projectSupervisors": ["jane-doe"].`);
     } else {
       for (const id of ids) {
         if (blank(id)) {
-          problems.push(`${PROJECTS}: ${projectLabel} lists an empty Project Supervisor. Give the Member's id, or remove the empty entry.`);
+          problems.push(`${file}: ${projectLabel} lists an empty Project Supervisor. Give the Member's id, or remove the empty entry.`);
         } else if (memberIds && !memberIds.has(id)) {
-          problems.push(`${PROJECTS}: ${projectLabel} lists the Project Supervisor "${id}", which is not the id of any Member in ${MEMBERS}. A Project Supervisor must be in the lab now: check the spelling against their id there, or, if they have left, give the project another Project Supervisor or delete it.`);
+          problems.push(`${file}: ${projectLabel} lists the Project Supervisor "${id}", which is not the id of any Member in ${MEMBERS}. A Project Supervisor must be in the lab now: check the spelling against their id there, or, if they have left, give the project another Project Supervisor or delete it.`);
         }
       }
     }
 
-    const image = fileProblem(PROJECTS, projectLabel, 'image', project.image, PROJECT_IMAGE_EXAMPLE, 'remove "image" to show the project without one');
+    const image = fileProblem(file, projectLabel, 'image', project.image, PROJECT_IMAGE_EXAMPLE, 'remove "image" to show the project without one');
     if (image) problems.push(image);
 
-    const pdf = fileProblem(PROJECTS, projectLabel, 'PDF', project.pdf, PDF_EXAMPLE, 'remove "pdf" to show no PDF link');
+    const pdf = fileProblem(file, projectLabel, 'PDF', project.pdf, PDF_EXAMPLE, 'remove "pdf" to show no PDF link');
     if (pdf) {
       problems.push(pdf);
     } else if (project.pdf && !String(project.pdf).toLowerCase().endsWith('.pdf')) {
       // The link says "PDF", so it must lead to one.
-      problems.push(`${PROJECTS}: ${projectLabel} names the PDF "${project.pdf}", which is not a .pdf file. ${PDF_EXAMPLE}`);
+      problems.push(`${file}: ${projectLabel} names the PDF "${project.pdf}", which is not a .pdf file. ${PDF_EXAMPLE}`);
     }
     return problems;
   });
@@ -449,7 +454,8 @@ export default function (eleventyConfig) {
       ...memberProblems(),
       ...alumniProblems(),
       ...newsProblems(),
-      ...projectProblems(),
+      ...projectProblems(PROJECTS, 'Student Project', 'what the student will do'),
+      ...projectProblems(PAST_PROJECTS, 'Past Project', 'what the students did'),
       ...projectCourseProblems(),
     ];
     if (problems.length) {

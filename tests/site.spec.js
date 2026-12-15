@@ -245,7 +245,7 @@ test.describe('the Research Areas', () => {
 // A student follows a Project Supervisor's name to their card to find their
 // email, so every name on Projects must land on the right card.
 test('each Project Supervisor on Projects links to that Member\'s card on Lab Members', async ({ page }) => {
-  const projects = JSON.parse(readFileSync('src/_data/projects.json', 'utf8'));
+  const projects = ['projects', 'pastProjects'].flatMap((file) => JSON.parse(readFileSync(`src/_data/${file}.json`, 'utf8')));
   const { groups } = JSON.parse(readFileSync('src/_data/members.json', 'utf8'));
   const members = new Map(groups.flatMap((group) => group.people).map((member) => [member.id, member]));
 
@@ -269,24 +269,33 @@ test('each Project Supervisor on Projects links to that Member\'s card on Lab Me
 
 // A student looks a Project Course up in the Technion's systems by its
 // number, and enrolls there, so its card gives the number and leads nowhere.
-test('Projects lists the Project Courses, each with its course number and no link, then the Student Projects', async ({ page }) => {
-  const projectCourses = JSON.parse(readFileSync('src/_data/projectCourses.json', 'utf8'));
-  const projects = JSON.parse(readFileSync('src/_data/projects.json', 'utf8'));
+// The Proposed Projects follow, then the Past Projects, which students have
+// already done.
+test('Projects lists the Project Courses, each with its course number and no link, then the Proposed Projects, then the Past Projects', async ({ page }) => {
+  const read = (file) => JSON.parse(readFileSync(`src/_data/${file}.json`, 'utf8'));
+  const [projectCourses, projects, pastProjects] = ['projectCourses', 'projects', 'pastProjects'].map(read);
 
   await page.goto('/projects/');
   const main = page.getByRole('main');
-  await expect(main.getByRole('heading', { level: 2 })).toHaveText(['Project Courses', 'Individual Projects']);
+  const groups = [
+    ['Project Courses', projectCourses],
+    ['Proposed Projects', projects],
+    ['Past Projects', pastProjects],
+  ].filter(([, entries]) => entries.length);
+  await expect(main.getByRole('heading', { level: 2 })).toHaveText(groups.map(([heading]) => heading));
 
-  const cards = main.getByRole('article');
-  await expect(cards).toHaveCount(projectCourses.length + projects.length);
+  for (const [heading, entries] of groups) {
+    const cards = main.locator('.projects-group').filter({ has: page.getByRole('heading', { level: 2, name: heading }) }).getByRole('article');
+    await expect(cards, `the cards under ${heading}`).toHaveCount(entries.length);
+    for (const [index, entry] of entries.entries()) {
+      await expect(cards.nth(index).getByRole('heading', { level: 3 })).toHaveText(entry.title);
+    }
+  }
+  const courses = main.getByRole('article').filter({ hasText: 'Course number:' });
   for (const [index, course] of projectCourses.entries()) {
-    const card = cards.nth(index);
-    await expect(card.getByRole('heading', { level: 3 })).toHaveText(course.title);
+    const card = courses.nth(index);
     await expect(card, `"${course.title}" gives its course number`).toContainText(`Course number: ${course.number}`);
     await expect(card.getByRole('link'), `"${course.title}" leads nowhere`).toHaveCount(0);
-  }
-  for (const [index, project] of projects.entries()) {
-    await expect(cards.nth(projectCourses.length + index).getByRole('heading', { level: 3 })).toHaveText(project.title);
   }
 });
 
