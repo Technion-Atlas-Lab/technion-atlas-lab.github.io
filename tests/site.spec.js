@@ -319,81 +319,41 @@ const dateInWords = (date) => {
   return [day && Number(day), MONTHS[Number(month) - 1], year].filter(Boolean).join(' ');
 };
 
-// The Events still to come on `day`, written year-month-day, soonest first:
-// those on that day or after it, or, dated by its month alone, in that month
-// or after it. The build and the browser take the day in Israel, where the
-// lab is. The sorts are stable, as the site's are.
-const news = JSON.parse(readFileSync('src/_data/news.json', 'utf8'));
-const byDate = (a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0);
-const isToCome = (day) => (item) => item.type === 'event' && item.date >= day.slice(0, item.date.length);
-const eventsToCome = (day) => news.filter(isToCome(day)).sort(byDate);
-const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Jerusalem' }).format(new Date());
-// The day after an Event: the next day, or, after one dated by its month, the
-// first of the next month.
-const dayAfter = (date) => {
-  const [year, month, day] = date.split('-').map(Number);
-  return (day ? new Date(Date.UTC(year, month - 1, day + 1)) : new Date(Date.UTC(year, month, 1))).toISOString().slice(0, 10);
-};
-
 // The News page, read against the data: it holds for any content.
-test.describe('the News page', () => {
-  test.use({ timezoneId: 'Asia/Jerusalem' });
-  const upcoming = eventsToCome(today);
-  const past = news.filter((item) => !isToCome(today)(item)).sort((a, b) => byDate(b, a));
-  const group = (page, heading) =>
-    page.getByRole('main').locator('.news-group').filter({ has: page.getByRole('heading', { level: 2, name: heading, exact: true }) });
-  const titlesIn = (page, heading) => group(page, heading).getByRole('listitem').getByRole('heading', { level: 3 });
-  const titles = (items) => items.map((item) => squash(item.title));
+test('the News page lists every News item newest first, each with its date, its link and its related Publication', async ({ page }) => {
+  const news = JSON.parse(readFileSync('src/_data/news.json', 'utf8'));
+  const publications = JSON.parse(readFileSync('src/_data/publications.json', 'utf8'));
+  const allPublications = [...publications.preprints, ...publications.published];
 
-  test('lists the Events still to come under Upcoming Events, soonest first, then every other News item under Past News, newest first', async ({ page }) => {
-    await page.goto('/news/');
-    const headings = [upcoming.length && 'Upcoming Events', past.length && 'Past News'].filter(Boolean);
-    await expect(page.getByRole('main').getByRole('heading', { level: 2 })).toHaveText(headings);
-    if (upcoming.length) await expect(titlesIn(page, 'Upcoming Events')).toHaveText(titles(upcoming));
-    if (past.length) await expect(titlesIn(page, 'Past News')).toHaveText(titles(past));
-  });
+  await page.goto('/news/');
+  const items = page.getByRole('main').getByRole('listitem');
+  const titles = (await items.getByRole('heading').allInnerTexts()).map(squash);
+  const order = titles.map((title) => news.findIndex((item) => squash(item.title) === title));
+  expect([...order].sort((a, b) => a - b), 'each News item listed once').toEqual(news.map((_, index) => index));
 
-  test('shows each News item with its date, an Event its label, its link, its image and its related Publication', async ({ page }) => {
-    const publications = JSON.parse(readFileSync('src/_data/publications.json', 'utf8'));
-    const allPublications = [...publications.preprints, ...publications.published];
-    await page.goto('/news/');
-    for (const item of news) {
-      const shown = page.getByRole('main').getByRole('listitem').filter({ has: page.getByRole('heading', { level: 3, name: squash(item.title), exact: true }) });
-      await expect(shown, `"${item.title}" listed once`).toHaveCount(1);
-      const time = shown.locator('time');
-      await expect(time, `"${item.title}" keeps its date as written`).toHaveAttribute('datetime', item.date);
-      await expect(time, `"${item.title}" shows its date in words`).toHaveText(dateInWords(item.date));
-      if (item.type === 'event') await expect(shown.locator('.news-item__type'), `"${item.title}" is labelled an Event`).toHaveText('Event');
-      if (item.link) await expect(shown.getByRole('heading').getByRole('link')).toHaveAttribute('href', item.link);
-      if (item.image) await expect(shown.locator('img'), `"${item.title}" shows its image`).toHaveAttribute('src', item.image);
-      // The related Publication is found by its title whatever its case or
-      // spacing, and named as it is in publications.json, with its venue.
-      if (item.publication) {
-        const named = squash(item.publication).toLowerCase();
-        const publication = allPublications.find((entry) => squash(entry.title).toLowerCase() === named);
-        const text = squash(await shown.innerText());
-        expect(text, `"${item.title}" names its Publication`).toContain(`${squash(publication.title)} — ${squash(publication.venue)}`);
-      }
+  for (let i = 1; i < order.length; i++) {
+    const [before, after] = [news[order[i - 1]], news[order[i]]];
+    expect(before.date >= after.date, `"${before.title}" (${before.date}) comes before "${after.title}" (${after.date})`).toBe(true);
+    if (before.date === after.date) expect(order[i - 1], `file order within ${after.date}`).toBeLessThan(order[i]);
+  }
+
+  for (const [place, index] of order.entries()) {
+    const item = news[index];
+    const shown = items.nth(place);
+    const time = shown.locator('time');
+    await expect(time, `"${item.title}" keeps its date as written`).toHaveAttribute('datetime', item.date);
+    await expect(time, `"${item.title}" shows its date in words`).toHaveText(dateInWords(item.date));
+    if (item.link) await expect(shown.getByRole('heading').getByRole('link')).toHaveAttribute('href', item.link);
+    if (item.image) await expect(shown.locator('img'), `"${item.title}" shows its image`).toHaveAttribute('src', item.image);
+    // The related Publication is found by its title whatever its case or
+    // spacing, and named as it is in publications.json, with its venue.
+    if (item.publication) {
+      const named = squash(item.publication).toLowerCase();
+      const publication = allPublications.find((entry) => squash(entry.title).toLowerCase() === named);
+      const text = squash(await shown.innerText());
+      expect(text, `"${item.title}" names its Publication`).toContain(`${squash(publication.title)} — ${squash(publication.venue)}`);
     }
-  });
-
-  // The site is rebuilt only on a push, so the page itself moves an Event
-  // whose date has passed since the build.
-  test('an Event moves from Upcoming Events to the top of Past News the day after its date', async ({ page }) => {
-    test.skip(!upcoming.length, 'no Event is still to come');
-    for (const day of [...new Set(upcoming.map((event) => dayAfter(event.date)))]) {
-      await page.clock.setFixedTime(new Date(`${day}T12:00:00+02:00`));
-      await page.goto('/news/');
-      const left = eventsToCome(day);
-      const passed = upcoming.filter((event) => !left.includes(event)).reverse();
-      if (left.length) {
-        await expect(titlesIn(page, 'Upcoming Events'), `Upcoming Events on ${day}`).toHaveText(titles(left));
-      } else {
-        await expect(group(page, 'Upcoming Events'), `no Upcoming Events on ${day}, after the last Event`).toHaveCount(0);
-      }
-      await expect(titlesIn(page, 'Past News'), `Past News on ${day}`).toHaveText(titles([...passed, ...past]));
-    }
-  });
+  }
 });
 
 // The pages whose settings name a banner photo, read from the front matter
@@ -548,13 +508,20 @@ test.describe('Home', () => {
   });
 });
 
-// Home's Upcoming Events band, read against news.json and the date.
+// Home's Upcoming Events band, read against news.json and the date. The build
+// takes today's date in Israel, where the lab is, so the browser does too.
 test.describe("Home's Upcoming Events band", () => {
   test.use({ timezoneId: 'Asia/Jerusalem' });
-  const upcoming = eventsToCome(today);
+  const events = JSON.parse(readFileSync('src/_data/news.json', 'utf8')).filter((item) => item.type === 'event');
+  // An Event is still to come on its day and before it, or, dated by its
+  // month alone, until that month ends.
+  const toCome = (day) =>
+    events.filter((event) => event.date >= day.slice(0, event.date.length)).sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0));
+  const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Jerusalem' }).format(new Date());
   const band = (page) => page.locator('[data-upcoming-events]');
 
   test('lists the Events still to come, soonest first, each leading to its News item on News', async ({ page }) => {
+    const upcoming = toCome(today);
     await page.goto('/');
     if (!upcoming.length) {
       await expect(band(page), 'no band without an Event to come').toHaveCount(0);
@@ -575,11 +542,18 @@ test.describe("Home's Upcoming Events band", () => {
   // The site is rebuilt only on a push, so the page itself takes out an Event
   // whose date has passed since the build.
   test('an Event leaves the band the day after its date, and the band leaves with the last one', async ({ page }) => {
+    const upcoming = toCome(today);
     test.skip(!upcoming.length, 'no Event is still to come');
+    // The day after an Event: the next day, or, after one dated by its month,
+    // the first of the next month.
+    const dayAfter = (date) => {
+      const [year, month, day] = date.split('-').map(Number);
+      return (day ? new Date(Date.UTC(year, month - 1, day + 1)) : new Date(Date.UTC(year, month, 1))).toISOString().slice(0, 10);
+    };
     for (const day of [...new Set(upcoming.map((event) => dayAfter(event.date)))]) {
       await page.clock.setFixedTime(new Date(`${day}T12:00:00+02:00`));
       await page.goto('/');
-      const left = eventsToCome(day);
+      const left = toCome(day);
       if (left.length) {
         await expect(band(page).getByRole('listitem').getByRole('link'), `the band on ${day}`).toHaveText(left.map((event) => squash(event.title)));
       } else {

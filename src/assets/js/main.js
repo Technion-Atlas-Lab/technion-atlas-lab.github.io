@@ -122,37 +122,25 @@
   evaluate();
 })();
 
-// Home's Upcoming Events band, and the Upcoming Events at the head of News,
-// list the Events still to come when the site was built, but the site is
-// rebuilt only on a push. So once an Event's date has passed on the visitor's
-// calendar, it leaves the band, and on News moves to the top of Past News,
-// where the newest come first; a band or group left with no Event leaves too.
-// An Event dated by its month alone stays until the month ends. This runs
-// before reveal-on-scroll, so a moved Event is revealed where it now stands.
+// Home's Upcoming Events band lists the Events still to come when the site
+// was built, but the site is rebuilt only on a push. So an Event leaves the
+// band once its date has passed on the visitor's calendar, and the band leaves
+// with its last one. An Event dated by its month alone stays until the month
+// ends. This runs before reveal-on-scroll, which then never waits on a row
+// that is gone.
 (function () {
-  const groups = document.querySelectorAll("[data-upcoming-events]");
-  if (!groups.length) return;
-  const past = document.querySelector("[data-past-news]");
+  const band = document.querySelector("[data-upcoming-events]");
+  if (!band) return;
   const now = new Date();
   const pad = function (number) {
     return String(number).padStart(2, "0");
   };
   const today = now.getFullYear() + "-" + pad(now.getMonth() + 1) + "-" + pad(now.getDate());
-  groups.forEach(function (group) {
-    // Soonest first, each passed Event put on top of the one before it, so
-    // the latest ends on top.
-    group.querySelectorAll("li").forEach(function (event) {
-      const date = event.querySelector("time").getAttribute("datetime");
-      if (date >= today.slice(0, date.length)) return;
-      if (past) {
-        past.querySelector("ul").prepend(event);
-        past.hidden = false;
-      } else {
-        event.remove();
-      }
-    });
-    if (!group.querySelector("li")) group.remove();
+  band.querySelectorAll("li").forEach(function (event) {
+    const date = event.querySelector("time").getAttribute("datetime");
+    if (date < today.slice(0, date.length)) event.remove();
   });
+  if (!band.querySelector("li")) band.remove();
 })();
 
 // Reveal-on-scroll. Elements tagged [data-reveal] start hidden in CSS (only

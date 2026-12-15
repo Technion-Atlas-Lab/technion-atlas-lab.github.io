@@ -50,7 +50,7 @@ A dated announcement on the News page: an Event, a talk, press coverage, an awar
 _Avoid_: post, media item
 
 **Event**:
-A News item about something the lab holds or takes part in on a coming date, such as a talk or a workshop. Until its date has passed, News lists it under "Upcoming Events" and Home's Upcoming Events band shows it, leading to it there; then News lists it under "Past News" with the other News items.
+A News item about something the lab holds or takes part in on a coming date, such as a talk or a workshop. Until its date has passed, Home's Upcoming Events band shows it, leading to it on News; News keeps it after.
 
 **Partner**:
 An organization the lab collaborates with, such as a funding body, a company or another university's lab, shown on the Collaborating with page.

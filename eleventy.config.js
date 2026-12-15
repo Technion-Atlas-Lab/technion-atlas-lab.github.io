@@ -535,21 +535,13 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter('newsTypeLabel', (type) => NEWS_TYPES[type]);
   eleventyConfig.addFilter('newsItemId', newsItemId);
 
-  // News, split on the day of the build: the Events still to come, soonest
-  // first, for Home's Upcoming Events band and the head of News, and every
-  // other News item, newest first, for Past News. Dates are year-month(-day),
-  // so they sort as text, a month alone after the days of that month among
-  // the past ones. The sorts are stable: News items of one day keep the order
-  // they have in the file.
-  const toCome = (item, today) => item.type === 'event' && notYetPast(item.date, today);
-  const byDate = (a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0);
+  // The Events whose date has not passed on the day of the build, soonest
+  // first. The sort is stable, so Events of one day keep their file order.
   eleventyConfig.addFilter('upcomingEvents', (news) => {
     const today = todayAtTheLab();
-    return news.filter((item) => toCome(item, today)).sort(byDate);
-  });
-  eleventyConfig.addFilter('pastNews', (news) => {
-    const today = todayAtTheLab();
-    return news.filter((item) => !toCome(item, today)).sort((a, b) => byDate(b, a));
+    return news
+      .filter((item) => item.type === 'event' && notYetPast(item.date, today))
+      .sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0));
   });
 
   // A Publication's links, in the order its row shows them. The first is where

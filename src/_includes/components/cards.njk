@@ -205,30 +205,3 @@
   {%- endif %}
 </article>
 {%- endmacro -%}
-
-{#- A News item on News, after Adesnik's Media page. The type label stands
-    where Adesnik shows the press outlet, so an event, a talk, an article, an
-    award and a visit read apart at a glance. The id, made from the title, is
-    the item's address: Home's Upcoming Events band links to /news/#<id>. -#}
-{%- macro newsItem(item, publications) -%}
-<li class="news-item" id="{{ item.title | newsItemId }}" data-reveal>
-  <div class="news-item__body">
-    <p class="news-item__meta">
-      <span class="news-item__type">{{ item.type | newsTypeLabel }}</span>
-      <time datetime="{{ item.date }}">{{ item.date | readableDate }}</time>
-    </p>
-    <h3 class="news-item__title">
-      {%- if item.link %}<a href="{{ item.link }}">{{ item.title }}</a>{% else %}{{ item.title }}{% endif -%}
-    </h3>
-    <p class="news-item__summary">{{ item.summary }}</p>
-    {%- if item.publication %}
-    <p class="news-item__publication">The paper: {{ publicationCitation(publications | publicationByTitle(item.publication)) }}</p>
-    {%- endif %}
-  </div>
-  {#- Decoration beside the text, as on a Student Project: the title already
-      says what the item is about, so a screen reader skips it. #}
-  {%- if item.image %}
-  <img class="news-item__image" src="{{ item.image }}" alt="" loading="lazy" width="800" height="600" />
-  {%- endif %}
-</li>
-{%- endmacro -%}
