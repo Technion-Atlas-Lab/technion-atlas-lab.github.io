@@ -31,7 +31,7 @@ bannerPhoto: /assets/images/banners/code-on-a-laptop.jpg
       <h2 class="projects-group__title">Proposed Projects</h2>
       <p class="lead measure projects-lead">For more details, or to register, contact the listed project supervisor by email.</p>
       {%- for project in projects %}
-      {{ studentProjectCard(project, members, alumni) }}
+      {{ studentProjectCard(project, members) }}
       {%- endfor %}
     </div>
     {%- endif %}
@@ -41,7 +41,7 @@ bannerPhoto: /assets/images/banners/code-on-a-laptop.jpg
       <h2 class="projects-group__title">Past Projects</h2>
       <p class="lead measure projects-lead">Projects our students have done with us.</p>
       {%- for project in pastProjects %}
-      {{ studentProjectCard(project, members, alumni) }}
+      {{ studentProjectCard(project, members) }}
       {%- endfor %}
     </div>
     {%- endif %}

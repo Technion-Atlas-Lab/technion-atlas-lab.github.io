@@ -161,24 +161,26 @@
 {%- endmacro -%}
 
 {#- A Student Project or a Past Project on Projects, with its image, when it
-    has one, on the right. Each Project Supervisor's name leads to their card
-    on Lab Members, where a student finds their email; an Alumnus, named on a
-    Past Project, has no card there, so their name leads nowhere. The PDF link also names
+    has one, on the right. A Student Project names its Project Supervisors,
+    each name leading to their card on Lab Members, where a student finds
+    their email; a Past Project names none. The PDF link also names
     the project, hidden from view, so a screen reader's list of links tells
     one "Details (PDF)" from the next. The image only illustrates the project its
     title already names, so a screen reader skips it (alt=""). -#}
-{%- macro studentProjectCard(project, members, alumni) -%}
-{%- set projectSupervisors = project.projectSupervisors | projectSupervisorsWithIds(members, alumni) -%}
+{%- macro studentProjectCard(project, members) -%}
 <article class="project" data-reveal>
   <div class="project__body">
     <h3 class="project__title">{{ project.title }}</h3>
+    {%- if project.projectSupervisors %}
+    {%- set projectSupervisors = project.projectSupervisors | membersWithIds(members) %}
     <p class="project__meta">
       <span class="project__label">{{ "Project supervisors:" if projectSupervisors.length > 1 else "Project supervisor:" }}</span>
-      {% for person in projectSupervisors -%}
-      {%- if person.isMember %}<a href="/lab-members/#{{ person.id }}">{{ person.name }}</a>{% else %}{{ person.name }}{% endif -%}
+      {% for member in projectSupervisors -%}
+      <a href="/lab-members/#{{ member.id }}">{{ member.name }}</a>
       {%- if loop.revindex == 2 %} and {% elif not loop.last %}, {% endif -%}
       {%- endfor %}
     </p>
+    {%- endif %}
     <p class="project__description">{{ project.description }}</p>
     {%- if project.pdf %}
     <p class="project__links"><a href="{{ project.pdf }}">Details (PDF)<span class="visually-hidden">: {{ project.title }}</span></a></p>

@@ -243,36 +243,26 @@ test.describe('the Research Areas', () => {
 });
 
 // A student follows a Project Supervisor's name to their card to find their
-// email, so every Member named on Projects must land on the right card. An
-// Alumnus, whom a Past Project may name, has no card there: their name is
-// shown, leading nowhere.
-test('each Project Supervisor on Projects links to that Member\'s card on Lab Members, and an Alumnus is named without a link', async ({ page }) => {
-  const projects = ['projects', 'pastProjects'].flatMap((file) => JSON.parse(readFileSync(`src/_data/${file}.json`, 'utf8')));
+// email, so every name on Projects must land on the right card.
+test('each Project Supervisor on Projects links to that Member\'s card on Lab Members', async ({ page }) => {
+  const projects = JSON.parse(readFileSync('src/_data/projects.json', 'utf8'));
   const { groups } = JSON.parse(readFileSync('src/_data/members.json', 'utf8'));
   const members = new Map(groups.flatMap((group) => group.people).map((member) => [member.id, member]));
-  const alumni = new Map(JSON.parse(readFileSync('src/_data/alumni.json', 'utf8')).people.filter((alumnus) => alumnus.id).map((alumnus) => [alumnus.id, alumnus]));
 
   for (const project of projects) {
     for (const id of project.projectSupervisors) {
+      const { name } = members.get(id);
       await page.goto('/projects/');
-      const card = page
+      const studentProject = page
         .getByRole('main')
         .getByRole('article')
         .filter({ has: page.getByRole('heading', { name: project.title, exact: true }) });
-
-      if (!members.has(id)) {
-        const { name } = alumni.get(id);
-        await expect(card.locator('.project__meta'), `"${project.title}" names ${name}`).toContainText(name);
-        await expect(card.getByRole('link', { name, exact: true }), `${name}, an Alumnus, leads nowhere`).toHaveCount(0);
-        continue;
-      }
-      const { name } = members.get(id);
-      await card.getByRole('link', { name, exact: true }).click();
+      await studentProject.getByRole('link', { name, exact: true }).click();
 
       await expect(page).toHaveURL(`/lab-members/#${id}`);
-      const memberCard = page.locator(':target');
-      await expect(memberCard.getByRole('heading', { name, exact: true }), `the card ${name}'s link lands on`).toBeVisible();
-      await expect(memberCard, `${name}'s card, in view`).toBeInViewport();
+      const card = page.locator(':target');
+      await expect(card.getByRole('heading', { name, exact: true }), `the card ${name}'s link lands on`).toBeVisible();
+      await expect(card, `${name}'s card, in view`).toBeInViewport();
     }
   }
 });
@@ -280,7 +270,7 @@ test('each Project Supervisor on Projects links to that Member\'s card on Lab Me
 // A student looks a Project Course up in the Technion's systems by its
 // number, and enrolls there, so its card gives the number and leads nowhere.
 // The Proposed Projects follow, then the Past Projects, which students have
-// already done.
+// already done, so they name no Project Supervisor.
 test('Projects lists the Project Courses, each with its course number and no link, then the Proposed Projects, then the Past Projects', async ({ page }) => {
   const read = (file) => JSON.parse(readFileSync(`src/_data/${file}.json`, 'utf8'));
   const [projectCourses, projects, pastProjects] = ['projectCourses', 'projects', 'pastProjects'].map(read);
@@ -299,6 +289,7 @@ test('Projects lists the Project Courses, each with its course number and no lin
     await expect(cards, `the cards under ${heading}`).toHaveCount(entries.length);
     for (const [index, entry] of entries.entries()) {
       await expect(cards.nth(index).getByRole('heading', { level: 3 })).toHaveText(entry.title);
+      if (heading === 'Past Projects') await expect(cards.nth(index), `"${entry.title}" names no Project Supervisor`).not.toContainText('supervisor');
     }
   }
   const courses = main.getByRole('article').filter({ hasText: 'Course number:' });

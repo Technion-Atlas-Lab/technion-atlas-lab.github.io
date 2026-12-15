@@ -59,17 +59,16 @@ item and what to fix; the site stays as it was until a later push fixes it.
 
 - `projectSupervisors` lists Members by their `id` in `members.json`, in `[ ]` even for one.
 - The page lists the projects the lab offers now under "Proposed Projects". Once students have
-  done a project, move its entry to `pastProjects.json`; delete one no longer offered that
-  nobody did.
+  done a project, move its entry to `pastProjects.json` and delete its `projectSupervisors`;
+  delete one no longer offered that nobody did.
 - A project's PDF goes in [`src/assets/projects/`](src/assets/projects/), and its `pdf` is
   `/assets/projects/<file>.pdf`.
 
 ### Past Projects
 
-- An entry has the same fields as a Student Project. Projects lists them under "Past Projects",
-  below the Student Projects, in the file's order.
-- `projectSupervisors` may also list Alumni, by the `id` they kept in `alumni.json`. An
-  Alumnus's name shows without a link, as they have no card on Lab Members.
+- An entry has a Student Project's fields but `projectSupervisors`: a Past Project names no
+  Project Supervisor. Projects lists them under "Past Projects", below the Student Projects, in
+  the file's order.
 
 ### Project Courses
 
@@ -79,10 +78,8 @@ item and what to fix; the site stays as it was until a later push fixes it.
 ### Members and Alumni
 
 - `members.json` groups the Members by role; `"photo": null` gives an Initials avatar.
-- When someone leaves the lab, move their entry to `alumni.json`, keeping `id`, `name` and
-  `photo`, and replace the rest with `currentPosition` and, optionally, a `link`. The `id` keeps
-  them named on the Past Projects they supervised; a Student Project they supervised needs
-  another Project Supervisor, or deleting.
+- When someone leaves the lab, move their entry to `alumni.json`, keeping `name` and `photo`,
+  and replace the rest with `currentPosition` and, optionally, a `link`.
 
 ### Pictures
 

@@ -35,14 +35,14 @@ A project the lab currently offers to students, with one or more Project Supervi
 _Avoid_: Individual Project
 
 **Past Project**:
-A project students have done with the lab, with a Student Project's details and, like one, no students' names. A Student Project becomes one once students have done it. Projects lists them under "Past Projects", below the Student Projects.
+A project students have done with the lab, with a Student Project's details but no Project Supervisors, and, like a Student Project, no students' names. A Student Project becomes one once students have done it. Projects lists them under "Past Projects", below the Student Projects.
 _Avoid_: Completed Student Project
 
 **Project Course**:
 A Technion course the lab teaches in which each student builds a project, such as Advanced Topics in Computer Architecture. Students enroll in it through the Technion's systems, by its course number, so it has no Project Supervisor to contact.
 
 **Project Supervisor**:
-A Member who supervises a Student Project and whom students contact about it. Never an Alumnus or anyone outside the lab, except on a Past Project, which keeps naming a Project Supervisor who has since become an Alumnus.
+A Member who supervises a Student Project and whom students contact about it. Never an Alumnus or anyone outside the lab.
 _Avoid_: Supervisor, advisor, mentor
 
 **News item**:
