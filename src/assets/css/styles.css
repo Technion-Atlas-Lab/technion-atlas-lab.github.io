@@ -931,7 +931,12 @@ a.partner__tile:hover {
   left: 50%;
   width: 22px;
   height: 22px;
-  transform: translate(-50%, -70%);
+  /* The tip is the square corner, turned to point down by the rotation.
+     `translate`, unlike `transform`, moves the pin after it is turned, so
+     this lifts it straight up, by half its size plus the tip's reach below
+     its centre (0.71 of its size), and the tip lands on the map's centre:
+     the building. */
+  translate: -50% -121%;
   border-radius: 50% 50% 50% 0;
   rotate: -45deg;
   background: var(--violet);
