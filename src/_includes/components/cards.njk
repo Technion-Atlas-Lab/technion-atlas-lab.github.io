@@ -162,19 +162,20 @@
 
 {#- A Student Project or a Past Project on Projects, with its image, when it
     has one, on the right. Each Project Supervisor's name leads to their card
-    on Lab Members, where a student finds their email. The PDF link also names
+    on Lab Members, where a student finds their email; an Alumnus, named on a
+    Past Project, has no card there, so their name leads nowhere. The PDF link also names
     the project, hidden from view, so a screen reader's list of links tells
     one "Details (PDF)" from the next. The image only illustrates the project its
     title already names, so a screen reader skips it (alt=""). -#}
-{%- macro studentProjectCard(project, members) -%}
-{%- set projectSupervisors = project.projectSupervisors | membersWithIds(members) -%}
+{%- macro studentProjectCard(project, members, alumni) -%}
+{%- set projectSupervisors = project.projectSupervisors | projectSupervisorsWithIds(members, alumni) -%}
 <article class="project" data-reveal>
   <div class="project__body">
     <h3 class="project__title">{{ project.title }}</h3>
     <p class="project__meta">
       <span class="project__label">{{ "Project supervisors:" if projectSupervisors.length > 1 else "Project supervisor:" }}</span>
-      {% for member in projectSupervisors -%}
-      <a href="/lab-members/#{{ member.id }}">{{ member.name }}</a>
+      {% for person in projectSupervisors -%}
+      {%- if person.isMember %}<a href="/lab-members/#{{ person.id }}">{{ person.name }}</a>{% else %}{{ person.name }}{% endif -%}
       {%- if loop.revindex == 2 %} and {% elif not loop.last %}, {% endif -%}
       {%- endfor %}
     </p>

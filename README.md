@@ -68,6 +68,8 @@ item and what to fix; the site stays as it was until a later push fixes it.
 
 - An entry has the same fields as a Student Project. Projects lists them under "Past Projects",
   below the Student Projects, in the file's order.
+- `projectSupervisors` may also list Alumni, by the `id` they kept in `alumni.json`. An
+  Alumnus's name shows without a link, as they have no card on Lab Members.
 
 ### Project Courses
 
@@ -77,8 +79,10 @@ item and what to fix; the site stays as it was until a later push fixes it.
 ### Members and Alumni
 
 - `members.json` groups the Members by role; `"photo": null` gives an Initials avatar.
-- When someone leaves the lab, move their entry to `alumni.json`, keeping `name` and `photo`,
-  and replace the rest with `currentPosition` and, optionally, a `link`.
+- When someone leaves the lab, move their entry to `alumni.json`, keeping `id`, `name` and
+  `photo`, and replace the rest with `currentPosition` and, optionally, a `link`. The `id` keeps
+  them named on the Past Projects they supervised; a Student Project they supervised needs
+  another Project Supervisor, or deleting.
 
 ### Pictures
 

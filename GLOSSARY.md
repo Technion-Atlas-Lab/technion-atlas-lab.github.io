@@ -42,7 +42,7 @@ _Avoid_: Completed Student Project
 A Technion course the lab teaches in which each student builds a project, such as Advanced Topics in Computer Architecture. Students enroll in it through the Technion's systems, by its course number, so it has no Project Supervisor to contact.
 
 **Project Supervisor**:
-A Member who supervises a Student Project and whom students contact about it. Never an Alumnus or anyone outside the lab.
+A Member who supervises a Student Project and whom students contact about it. Never an Alumnus or anyone outside the lab, except on a Past Project, which keeps naming a Project Supervisor who has since become an Alumnus.
 _Avoid_: Supervisor, advisor, mentor
 
 **News item**:

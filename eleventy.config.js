@@ -246,15 +246,34 @@ function memberProblems() {
   return problems;
 }
 
+// An Alumnus may keep the id they had as a Member, so a Past Project they
+// supervised still names them. Every id, a Member's or an Alumnus's, names
+// one person.
 function alumniProblems() {
   const { data, problem } = readData(ALUMNI);
   if (problem) return [problem];
   if (!Array.isArray(data?.people)) return [`${ALUMNI} must have a "people" list of Alumni.`];
+  // Every Member's id, or none when members.json cannot be read: its own
+  // check reports that.
+  const memberIds = new Set(membersIn(readData(MEMBERS).data).map((member) => member.id));
+  const idOwners = new Map();
   return data.people.flatMap((entry, index) => {
     const person = entry ?? {};
     const alumnusLabel = blank(person.name) ? `Alumnus number ${index + 1} in the list` : `the Alumnus "${person.name}"`;
     const problems = [];
     if (blank(person.name)) problems.push(`${ALUMNI}: ${alumnusLabel} has an empty name.`);
+    if (person.id !== undefined) {
+      const id = String(person.id ?? '');
+      if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(id)) {
+        problems.push(`${ALUMNI}: ${alumnusLabel} has the id "${id}"; an id may use only lowercase letters, digits and single hyphens, such as "jane-doe". Keep the id they had in ${MEMBERS}, or remove "id".`);
+      } else if (memberIds.has(id)) {
+        problems.push(`${ALUMNI}: ${alumnusLabel} has the id "${id}", which a Member in ${MEMBERS} has too. Someone who has left is an Alumnus only: remove their entry from ${MEMBERS}.`);
+      } else if (idOwners.has(id)) {
+        problems.push(`${ALUMNI}: ${alumnusLabel} has the id "${id}", which ${idOwners.get(id)} has too; each Alumnus needs their own.`);
+      } else {
+        idOwners.set(id, alumnusLabel);
+      }
+    }
     if (blank(person.currentPosition)) problems.push(`${ALUMNI}: ${alumnusLabel} has an empty currentPosition, where they are now.`);
     const photo = fileProblem(ALUMNI, alumnusLabel, 'photo', person.photo, PHOTO_EXAMPLE, 'remove "photo" to show their initials');
     if (photo) problems.push(photo);
@@ -370,15 +389,25 @@ const PDF_EXAMPLE = 'A PDF is written like /assets/projects/name.pdf, for a file
 const PROJECT_IMAGE_EXAMPLE = 'An image is written like /assets/images/projects/name.jpg, for a file committed at src/assets/images/projects/name.jpg.';
 
 // `kind` names the projects in `file`, and `description` says what a
-// project's description tells, both for the messages.
-function projectProblems(file, kind, description) {
+// project's description tells, both for the messages. A Student Project's
+// Project Supervisors are Members, whom students contact; a Past Project's
+// may also be Alumni (`withAlumni`), as it records who supervised it.
+function projectProblems(file, kind, description, withAlumni) {
   const { data, problem } = readData(file);
   if (problem) return [problem];
   if (!Array.isArray(data)) return [`${file} must be a list of ${kind}s, between [ and ].`];
-  // Every Member's id, or null when members.json cannot be read: its own
-  // check reports that, and every Project Supervisor would wrongly fail here.
+  // Every id a Project Supervisor may have, or null when members.json or
+  // alumni.json cannot be read: its own check reports that, and every Project
+  // Supervisor would wrongly fail here.
   const members = readData(MEMBERS).data;
-  const memberIds = Array.isArray(members?.groups) ? new Set(membersIn(members).map((member) => member.id)) : null;
+  const alumni = withAlumni ? readData(ALUMNI).data : { people: [] };
+  const knownIds =
+    Array.isArray(members?.groups) && Array.isArray(alumni?.people)
+      ? new Set([...membersIn(members), ...alumni.people.filter(Boolean)].map((person) => person.id).filter(Boolean))
+      : null;
+  const unknown = withAlumni
+    ? `which is not the id of any Member in ${MEMBERS} or Alumnus in ${ALUMNI}. Check the spelling against their id there; when a Member leaves, keep their "id" in ${ALUMNI}.`
+    : `which is not the id of any Member in ${MEMBERS}. A Project Supervisor must be in the lab now: check the spelling against their id there, or, if they have left, give the project another Project Supervisor or delete it.`;
 
   return data.flatMap((entry, index) => {
     const project = entry ?? {};
@@ -397,8 +426,8 @@ function projectProblems(file, kind, description) {
       for (const id of ids) {
         if (blank(id)) {
           problems.push(`${file}: ${projectLabel} lists an empty Project Supervisor. Give the Member's id, or remove the empty entry.`);
-        } else if (memberIds && !memberIds.has(id)) {
-          problems.push(`${file}: ${projectLabel} lists the Project Supervisor "${id}", which is not the id of any Member in ${MEMBERS}. A Project Supervisor must be in the lab now: check the spelling against their id there, or, if they have left, give the project another Project Supervisor or delete it.`);
+        } else if (knownIds && !knownIds.has(id)) {
+          problems.push(`${file}: ${projectLabel} lists the Project Supervisor "${id}", ${unknown}`);
         }
       }
     }
@@ -486,8 +515,8 @@ export default function (eleventyConfig) {
       ...memberProblems(),
       ...alumniProblems(),
       ...newsProblems(),
-      ...projectProblems(PROJECTS, 'Student Project', 'what the student will do'),
-      ...projectProblems(PAST_PROJECTS, 'Past Project', 'what the students did'),
+      ...projectProblems(PROJECTS, 'Student Project', 'what the student will do', false),
+      ...projectProblems(PAST_PROJECTS, 'Past Project', 'what the students did', true),
       ...projectCourseProblems(),
     ];
     if (problems.length) {
@@ -565,12 +594,16 @@ export default function (eleventyConfig) {
     }),
   );
 
-  // A Student Project names its Project Supervisors by their Member ids; the
-  // page needs the Members themselves, for their names. The content checks
-  // have made sure every id is a Member's.
-  eleventyConfig.addFilter('membersWithIds', (ids, members) => {
-    const everyone = membersIn(members);
-    return ids.map((id) => everyone.find((member) => member.id === id));
+  // A project names its Project Supervisors by their ids; the page needs the
+  // people themselves, for their names, and whether each is a Member, whose
+  // card the name leads to. The content checks have made sure every id is a
+  // Member's, or, on a Past Project, an Alumnus's.
+  eleventyConfig.addFilter('projectSupervisorsWithIds', (ids, members, alumni) => {
+    const everyone = [
+      ...membersIn(members).map((member) => ({ ...member, isMember: true })),
+      ...alumni.people.filter(Boolean).map((alumnus) => ({ ...alumnus, isMember: false })),
+    ];
+    return ids.map((id) => everyone.find((person) => person.id === id));
   });
 
   return {
