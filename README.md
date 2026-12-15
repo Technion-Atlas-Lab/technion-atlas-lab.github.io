@@ -48,9 +48,11 @@ item and what to fix; the site stays as it was until a later push fixes it.
 
 - `date` is `2026-03-14`, or `2026-03` when the day is not known.
 - `type` is `event`, `talk`, `press`, `award` or `visit`.
-- An `event` also shows in the Upcoming Events band on Home, soonest first, leading to it on
-  News, until its date has passed; then it leaves the band by itself. With no event to come,
-  Home shows no band.
+- News lists the events still to come under "Upcoming Events", soonest first, and every other
+  News item under "Past News", newest first. An event still to come also shows in the Upcoming
+  Events band on Home. Once its date has passed, it moves to Past News and leaves the band by
+  itself. With no event to come, Home shows no band.
+- A News item about something still to come is an `event`, so that it is listed as upcoming.
 - The title is the item's address on News (`/news/#<title-in-lowercase-with-hyphens>`), so two
   News items need different titles.
 - `publication` is the title of a Publication in `publications.json`; the item then cites it.

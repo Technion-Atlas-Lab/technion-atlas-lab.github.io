@@ -1316,8 +1316,11 @@ a.partner__tile:hover {
   object-fit: cover;
   border-radius: 10px;
 }
-.news-item:last-child {
-  border-bottom: 1px solid var(--line);
+/* The group's heading rule stands above the first item, so it needs no
+   hairline of its own. */
+.news-item:first-child {
+  padding-top: 0;
+  border-top: 0;
 }
 .news-item__meta {
   display: flex;
@@ -1357,13 +1360,15 @@ a.partner__tile:hover {
 }
 
 /* ---------- Lab Members ---------- */
-/* Projects heads its groups as Lab Members heads its roles. */
+/* Projects and News head their groups as Lab Members heads its roles. */
 .people-group,
-.projects-group {
+.projects-group,
+.news-group {
   margin-bottom: clamp(2.5rem, 6vw, 4rem);
 }
 .people-group__title,
-.projects-group__title {
+.projects-group__title,
+.news-group__title {
   font-size: 1.5rem;
   padding-bottom: 0.6rem;
   border-bottom: 2px solid var(--violet);
