@@ -1128,8 +1128,9 @@ a.partner__tile:hover {
   object-fit: cover;
 }
 /* The image, not the row, pops out: the row carries reveal-on-scroll, whose
-   transform would override this one. */
-.feature:hover .feature__media {
+   transform would override this one. Only the cursor on the image itself
+   sets it off, as the Maintainer asked. */
+.feature__media:hover {
   transform: scale(1.02);
   box-shadow: var(--shadow-lift);
 }
