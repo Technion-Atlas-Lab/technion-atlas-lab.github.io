@@ -75,7 +75,7 @@ The picture shown for a Member or Alumnus with no photo: the first letters of th
 The Member responsible for the website.
 
 **Banner photo**:
-The photo an inner page may show behind its title. A Research Area's page shows the area's image.
+The photo an inner page may show behind its title. A Research Area's page shows Research's.
 _Avoid_: hero image, header image
 
 **Photo rights**:

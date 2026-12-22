@@ -93,7 +93,7 @@ CC0, Unsplash or Pexels), and record where it came from in the
 | Picture | Folder | Size | Address goes in |
 |---|---|---|---|
 | A Member's or Alumnus's photo | `people/` | Square, about 600 × 600 | Their `photo` |
-| A Research Area's image, also its page's Banner photo | `research/` | Landscape, about 1200 × 900 | The area's `image` |
+| A Research Area's image | `research/` | Landscape, about 1200 × 900 | The area's `image` |
 | A News item's image | `news/` | 4:3, about 800 × 600 | The item's `image` |
 | A Student Project's, Past Project's or Project Course's image | `projects/` | 4:3, about 1200 × 900 | The project's or course's `image` |
 | A Partner's logo | `partners/` | Wide, on a transparent or white ground | The Partner's `logo` |

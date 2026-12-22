@@ -20,9 +20,10 @@ const eleventyComputed = {
   // intro takes none (CODING_STANDARDS.md).
   intro: (data) => data.area.summary.replace(/\.\s*$/, ""),
   description: (data) => data.area.summary,
-  // The area's image, beside it on Research, is its page's Banner photo, so
-  // the page is recognisably the area's and each area keeps a single picture.
-  bannerPhoto: (data) => data.area.image,
+  // Research's own Banner photo: an area's image is a figure from a paper,
+  // drawn to be read whole on a card, and its labels would show through the
+  // title here.
+  bannerPhoto: "/assets/images/banners/chip-die.jpg",
 };
 ---
 {%- from "components/cards.njk" import recentPublicationRow %}

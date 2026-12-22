@@ -419,8 +419,8 @@ const bannerPages = readdirSync('src')
     photo: settings.match(/^bannerPhoto:\s*["']?([^"'\s#]+)/m)?.[1],
   }))
   .filter(({ path, photo }) => path && photo)
-  // A Research Area's page names no photo in its file: its banner shows the
-  // area's image, and only the areas a Publication lists have a page.
+  // A Research Area's page shows Research's banner photo, and only the areas
+  // a Publication lists have a page.
   .concat(researchAreaBanners());
 
 function researchAreaBanners() {
@@ -429,7 +429,7 @@ function researchAreaBanners() {
   const all = [...publications.preprints, ...publications.published];
   return areas
     .filter((area) => all.some((publication) => publication.researchAreas?.includes(area.id)))
-    .map((area) => ({ path: `/research/${area.id}/`, photo: area.image }));
+    .map((area) => ({ path: `/research/${area.id}/`, photo: '/assets/images/banners/chip-die.jpg' }));
 }
 
 // How far a page's title and its banner photo move up the window when the

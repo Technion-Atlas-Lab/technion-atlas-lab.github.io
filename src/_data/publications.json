@@ -1,61 +1,400 @@
 {
   "preprints": [
     {
-      "title": "Example publication one: a placeholder title for a recent preprint",
-      "authors": "Member Name Two, Member Name One, Collaborator Name One",
-      "venue": "Example Preprint Server",
+      "title": "Different Tasks, Different Timesteps: Temporal Task-Aware Quantization for Diffusion Language Models",
+      "authors": "Ofek Avivi, Eliron Rahimi, Avi Mendelson, Chaim Baskin",
+      "venue": "arXiv",
       "year": 2026,
-      "arxiv": "2601.99901",
-      "researchAreas": ["research-area-one"]
+      "arxiv": "2610.31198",
+      "researchAreas": ["efficient-ai"]
+    },
+    {
+      "title": "On the SPOT: Enhancing Speculative Decoding for Diffusion Language Models via Commit-Order Prediction",
+      "authors": "Eliezer Shlomi, Eliron Rahimi, Avi Mendelson, Chaim Baskin",
+      "venue": "arXiv",
+      "year": 2026,
+      "arxiv": "2610.22543",
+      "researchAreas": ["efficient-ai"]
+    },
+    {
+      "title": "LGNNIC: Acceleration of Large-Scale GNN Training using SmartNICs",
+      "authors": "Liad Gerstman, Aditya Dhakal, Dejan Milojicic, Avi Mendelson",
+      "venue": "arXiv",
+      "year": 2026,
+      "arxiv": "2608.07733",
+      "researchAreas": ["efficient-ai"]
+    },
+    {
+      "title": "Breaking the Bubble: Asynchronous Pipeline Parallel Training with Bounded Weight Inconsistency",
+      "authors": "Itay Elam, Eliron Rahimi, Avi Mendelson, Chaim Baskin",
+      "venue": "arXiv",
+      "year": 2026,
+      "arxiv": "2606.07881",
+      "researchAreas": ["efficient-ai"]
+    },
+    {
+      "title": "Colored Noise Injection for Training Adversarially Robust Neural Networks",
+      "authors": "Evgenii Zheltonozhskii, Chaim Baskin, Yaniv Nemcovsky, Brian Chmiel, Avi Mendelson, Alex M. Bronstein",
+      "venue": "arXiv",
+      "year": 2020,
+      "arxiv": "2003.02188",
+      "researchAreas": ["adversarial-robustness"]
+    },
+    {
+      "title": "Efficient non-uniform quantizer for quantized neural network targeting reconfigurable hardware",
+      "authors": "Natan Liss, Chaim Baskin, Avi Mendelson, Alex M. Bronstein, Raja Giryes",
+      "venue": "arXiv",
+      "year": 2018,
+      "arxiv": "1811.10869",
+      "researchAreas": ["efficient-ai"]
     }
   ],
   "published": [
     {
-      "title": "Example publication two: a placeholder title with every link",
-      "authors": "Member Name Three, Alumnus Name One, Collaborator Name Two, Member Name One",
-      "venue": "Example Conference on Placeholder Topics",
-      "year": 2025,
-      "doi": "10.5555/example-publication-two",
-      "arxiv": "2502.99902",
-      "pdf": "https://example.org/pdf/example-publication-two",
-      "researchAreas": ["research-area-one", "research-area-two"]
+      "title": "Voluntary Servitude: Weaponized Safety Warning Mechanisms for Controlling AI Agents",
+      "authors": "Ilan Zendel, Matan Levy, Stav Cohen, Avi Mendelson, Amit LeVi",
+      "venue": "Conference on Neural Information Processing Systems (NeurIPS)",
+      "year": 2026,
+      "arxiv": "2611.04393",
+      "researchAreas": ["llm-and-agent-safety-and-security"]
     },
     {
-      "title": "Example publication three: a placeholder title for an older publication",
-      "authors": "Member Name Four, Member Name Two",
-      "venue": "Example Journal of Placeholder Research",
-      "year": 2023,
-      "researchAreas": ["research-area-three"]
+      "title": "Generalization Is Stability, Not Accuracy: Multi-Axis Evaluation of LLMs",
+      "authors": "Nagham Omar, Mahmoud Jabarin, Maya Rozenshtein, Rom Himelstein, Avi Mendelson, Amit LeVi",
+      "venue": "NeurIPS Workshop: Can We Trust AI Evaluation? (TAE)",
+      "year": 2026,
+      "arxiv": "2610.01428",
+      "researchAreas": ["llm-and-agent-safety-and-security"]
     },
     {
-      "title": "Example publication four: a placeholder title",
-      "authors": "Member Name Five, Collaborator Name One, Member Name One",
-      "venue": "Example Symposium on Placeholder Systems",
-      "year": 2025,
-      "doi": "10.5555/example-publication-four",
-      "pdf": "https://example.org/pdf/example-publication-four",
-      "researchAreas": ["research-area-two"]
+      "title": "AnchorRep: Defending LLMs Against Cross-Model Adversarial Transfer via Representation Repulsion",
+      "authors": "Gal Wertheizer, Rom Himelstein, Tomer Peretz, Avi Mendelson",
+      "venue": "Conference on Neural Information Processing Systems (NeurIPS)",
+      "year": 2026,
+      "arxiv": "2609.32602",
+      "researchAreas": ["llm-and-agent-safety-and-security", "adversarial-robustness"]
     },
     {
-      "title": "Example publication five: a placeholder title",
-      "authors": "Alumnus Name Two, Member Name Six",
-      "venue": "Example Workshop on Placeholder Methods",
-      "year": 2024,
+      "title": "Linguistic Firewall: Geometry as Defense in Multi-Agent Systems Routing",
+      "authors": "Dvir Alsheich, Adar Peleg, Ben Hagag, Rom Himelstein, Amit Levi, Avi Mendelson",
+      "venue": "ICML Workshop on Agents in the Wild: Safety, Security, and Beyond (AIWILD)",
+      "year": 2026,
+      "arxiv": "2606.30555",
+      "researchAreas": ["llm-and-agent-safety-and-security"]
+    },
+    {
+      "title": "Extracting Recurring Vulnerabilities from Black-Box LLM-Generated Software",
+      "authors": "Tomer Kordonsky, Amit LeVi, Maayan Yamin, Noam Benzimra, Avi Mendelson",
+      "venue": "ICML Workshop on Agents in the Wild: Safety, Security, and Beyond (AIWILD)",
+      "year": 2026,
+      "arxiv": "2602.04894",
+      "researchAreas": ["llm-and-agent-safety-and-security"]
+    },
+    {
+      "title": "You Had One Job: Per-Task Quantization Using LLMs' Hidden Representations",
+      "authors": "Amit LeVi, Raz Lapid, Rom Himelstein, Chaim Baskin, Ravid Shwartz Ziv, Avi Mendelson",
+      "venue": "ICML Workshop on Resource-Adaptive Foundation Model Inference (AdaptFM)",
+      "year": 2026,
+      "arxiv": "2511.06516",
+      "researchAreas": ["efficient-ai"]
+    },
+    {
+      "title": "CNN: Reverse Engineering based Extraction of Convolutional Neural Networks",
+      "authors": "Yehonatan Lusky, Avi Mendelson, Yaniv Nemcovsky",
+      "venue": "IPSI Transactions on Internet Research",
+      "year": 2026,
+      "doi": "10.58245/ipsi.tir.2604.03",
       "researchAreas": []
     },
     {
-      "title": "Example publication six: a placeholder title",
-      "authors": "Member Name Seven, Member Name Three, Collaborator Name Two",
-      "venue": "Example Conference on Placeholder Topics",
-      "year": 2024,
-      "researchAreas": ["research-area-one", "research-area-three"]
+      "title": "Domain Restriction via Multi SAE Layer Transitions",
+      "authors": "Elias Shaheen, Avi Mendelson",
+      "venue": "International Conference on Machine Learning (ICML)",
+      "year": 2026,
+      "arxiv": "2605.11920",
+      "researchAreas": ["llm-and-agent-safety-and-security"]
     },
     {
-      "title": "Example publication seven: a placeholder title",
-      "authors": "Member Name Three, Alumnus Name One, Collaborator Name Two",
-      "venue": "Example Conference on Placeholder Security",
+      "title": "Graph Neural Network-based Detection of Man-in-the-Middle Attacks",
+      "authors": "Awatef Khoury, Avi Mendelson, Ori Shacham-Barr",
+      "venue": "IEEE International Systems Conference (SysCon)",
       "year": 2026,
-      "researchAreas": ["research-area-two"]
+      "doi": "10.1109/syscon66367.2026.11503618",
+      "researchAreas": []
+    },
+    {
+      "title": "Silenced Biases: The Dark Side LLMs Learned to Refuse",
+      "authors": "Rom Himelstein, Amit LeVi, Brit Youngmann, Yaniv Nemcovsky, Avi Mendelson",
+      "venue": "AAAI Conference on Artificial Intelligence",
+      "year": 2026,
+      "doi": "10.1609/aaai.v40i44.41078",
+      "arxiv": "2511.03369",
+      "researchAreas": ["llm-and-agent-safety-and-security"]
+    },
+    {
+      "title": "R³: Reconstruction, Raw, and Rain: Deraining Directly in the Bayer Domain",
+      "authors": "Nate Rothschild, Moshe Kimhi, Avi Mendelson, Chaim Baskin",
+      "venue": "IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)",
+      "year": 2026,
+      "doi": "10.1109/wacv61042.2026.00515",
+      "arxiv": "2509.24022",
+      "researchAreas": []
+    },
+    {
+      "title": "Step-Wise Refusal Dynamics in Autoregressive and Diffusion Language Models",
+      "authors": "Eliron Rahimi, Elad Hirshel, Amit LeVi, Rom Himelstein, Avi Mendelson, Chaim Baskin",
+      "venue": "Conference on Empirical Methods in Natural Language Processing (EMNLP)",
+      "year": 2026,
+      "doi": "10.18653/2026.emnlp-main.617",
+      "arxiv": "2602.02600",
+      "researchAreas": ["llm-and-agent-safety-and-security"]
+    },
+    {
+      "title": "REMIND: Memorization and Unlearning in LLMs Through the Lens of Input Loss Landscapes",
+      "authors": "Liran Cohen, Yaniv Nemcovsky, Avi Mendelson",
+      "venue": "Annual Meeting of the Association for Computational Linguistics (ACL)",
+      "year": 2026,
+      "doi": "10.18653/v1/2026.acl-long.2215",
+      "arxiv": "2511.04228",
+      "researchAreas": ["llm-and-agent-safety-and-security"]
+    },
+    {
+      "title": "The Geometry of Ignorance: Detecting Suppressed Knowledge in LLMs through Activation Fragmentation",
+      "authors": "Adar Peleg, Dvir Alsheich, Tomer Ashuach, Avi Mendelson",
+      "venue": "Findings of the Association for Computational Linguistics: EMNLP",
+      "year": 2026,
+      "doi": "10.18653/2026.findings-emnlp.1346",
+      "arxiv": "2611.05272",
+      "researchAreas": ["llm-and-agent-safety-and-security"]
+    },
+    {
+      "title": "Silent Tokens, Loud Effects: Padding in LLMs",
+      "authors": "Rom Himelstein, Amit LeVi, Yonatan Belinkov, Avi Mendelson",
+      "venue": "NeurIPS Workshop on Evaluating the Evolving LLM Lifecycle: Benchmarks, Emergent Abilities, and Scaling",
+      "year": 2025,
+      "arxiv": "2510.01238",
+      "researchAreas": ["llm-and-agent-safety-and-security"]
+    },
+    {
+      "title": "Benchmarking Adversarial Patch Selection and Location",
+      "authors": "Shai Kimhi, Moshe Kimhi, Avi Mendelson",
+      "venue": "Mathematics",
+      "year": 2025,
+      "doi": "10.3390/math14010103",
+      "arxiv": "2508.01676",
+      "researchAreas": ["adversarial-robustness"]
+    },
+    {
+      "title": "Improving Resilience, Security, and Safety of Drones Through HTM-Based Adaptive Learning",
+      "authors": "Avi Mendelson, Leonid Azriel, Adam Ghadban",
+      "venue": "GENZERO Workshop",
+      "year": 2025,
+      "doi": "10.1007/978-981-95-1050-4_12",
+      "researchAreas": []
+    },
+    {
+      "title": "Robustness of Visual-Based Aerial Navigation to Real-World Adversarial Attacks",
+      "authors": "Yaniv Nemcovsky, Chaim Baskin, Avi Mendelson",
+      "venue": "GENZERO Workshop",
+      "year": 2025,
+      "doi": "10.1007/978-981-95-1050-4_13",
+      "researchAreas": ["adversarial-robustness"]
+    },
+    {
+      "title": "Corruption Aware Fusion for LiDAR Camera Based 3D Object Detection",
+      "authors": "Ron Alfia, Avi Mendelson",
+      "venue": "International Conference on Computer Analysis of Images and Patterns (CAIP)",
+      "year": 2025,
+      "doi": "10.1007/978-3-032-05060-1_13",
+      "researchAreas": ["adversarial-robustness"]
+    },
+    {
+      "title": "Efficient Context-Preserving Encoding and Decoding of Compositional Structures Using Sparse Binary Representations",
+      "authors": "Roman Malits, Avi Mendelson",
+      "venue": "Information",
+      "year": 2025,
+      "doi": "10.3390/info16050343",
+      "researchAreas": []
+    },
+    {
+      "title": "The Use of Hierarchical Temporal Memory and Temporal Sequence Encoder for Online Anomaly Detection in Industrial Cyber-Physical Systems",
+      "authors": "Roman Malits, Avi Mendelson",
+      "venue": "Water",
+      "year": 2025,
+      "doi": "10.3390/w17030321",
+      "researchAreas": []
+    },
+    {
+      "title": "Representing LLMs in Prompt Semantic Task Space",
+      "authors": "Idan Kashani, Avi Mendelson, Yaniv Nemcovsky",
+      "venue": "Findings of the Association for Computational Linguistics: EMNLP",
+      "year": 2025,
+      "doi": "10.18653/v1/2025.findings-emnlp.456",
+      "arxiv": "2509.22506",
+      "researchAreas": []
+    },
+    {
+      "title": "Jailbreak Attack Initializations as Extractors of Compliance Directions",
+      "authors": "Amit LeVi, Rom Himelstein, Yaniv Nemcovsky, Avi Mendelson, Chaim Baskin",
+      "venue": "Findings of the Association for Computational Linguistics: EMNLP",
+      "year": 2025,
+      "doi": "10.18653/v1/2025.findings-emnlp.354",
+      "arxiv": "2502.09755",
+      "researchAreas": ["llm-and-agent-safety-and-security"]
+    },
+    {
+      "title": "Sparse patches adversarial attacks via extrapolating point-wise information",
+      "authors": "Yaniv Nemcovsky, Avi Mendelson, Chaim Baskin",
+      "venue": "NeurIPS Workshop on New Frontiers in Adversarial Machine Learning (AdvML-Frontiers)",
+      "year": 2024,
+      "arxiv": "2411.16162",
+      "researchAreas": ["adversarial-robustness"]
+    },
+    {
+      "title": "Hysteresis Activation Function for Efficient Inference",
+      "authors": "Moshe Kimhi, Idan Kashani, Avi Mendelson, Chaim Baskin",
+      "venue": "NeurIPS Workshop on Efficient Natural Language and Speech Processing (ENLSP)",
+      "year": 2024,
+      "arxiv": "2411.10573",
+      "researchAreas": ["efficient-ai"]
+    },
+    {
+      "title": "AMED: Automatic Mixed-Precision Quantization for Edge Devices",
+      "authors": "Moshe Kimhi, Tal Rozen, Avi Mendelson, Chaim Baskin",
+      "venue": "Mathematics",
+      "year": 2024,
+      "doi": "10.3390/math12121810",
+      "arxiv": "2205.15437",
+      "researchAreas": ["efficient-ai"]
+    },
+    {
+      "title": "Weisfeiler and Leman Go Infinite: Spectral and Combinatorial Pre-Colorings",
+      "authors": "Or Feldman, Amit Boyarski, Shai Feldman, Dani Kogan, Avi Mendelson, Chaim Baskin",
+      "venue": "Transactions on Machine Learning Research",
+      "year": 2023,
+      "arxiv": "2201.13410",
+      "researchAreas": []
+    },
+    {
+      "title": "Graph Representation Learning via Aggregation Enhancement",
+      "authors": "Maxim Fishman, Chaim Baskin, Evgenii Zheltonozhskii, Almog David, Ron Banner, Avi Mendelson",
+      "venue": "ICLR Workshop on Geometrical and Topological Representation Learning",
+      "year": 2022,
+      "arxiv": "2201.12843",
+      "researchAreas": []
+    },
+    {
+      "title": "Bimodal-Distributed Binarized Neural Networks",
+      "authors": "Tal Rozen, Moshe Kimhi, Brian Chmiel, Avi Mendelson, Chaim Baskin",
+      "venue": "Mathematics",
+      "year": 2022,
+      "doi": "10.3390/math10214107",
+      "arxiv": "2204.02004",
+      "researchAreas": ["efficient-ai"]
+    },
+    {
+      "title": "Adversarial robustness via noise injection in smoothed models",
+      "authors": "Yaniv Nemcovsky, Evgenii Zheltonozhskii, Chaim Baskin, Brian Chmiel, Alex M. Bronstein, Avi Mendelson",
+      "venue": "Applied Intelligence",
+      "year": 2022,
+      "doi": "10.1007/s10489-022-03423-5",
+      "arxiv": "1911.07198",
+      "researchAreas": ["adversarial-robustness"]
+    },
+    {
+      "title": "Contrast to Divide: Self-Supervised Pre-Training for Learning with Noisy Labels",
+      "authors": "Evgenii Zheltonozhskii, Chaim Baskin, Avi Mendelson, Alex M. Bronstein, Or Litany",
+      "venue": "IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)",
+      "year": 2022,
+      "doi": "10.1109/wacv51458.2022.00046",
+      "arxiv": "2103.13646",
+      "researchAreas": []
+    },
+    {
+      "title": "Loss aware post-training quantization",
+      "authors": "Yury Nahshan, Brian Chmiel, Chaim Baskin, Evgenii Zheltonozhskii, Ron Banner, Alex M. Bronstein, Avi Mendelson",
+      "venue": "Machine Learning",
+      "year": 2021,
+      "doi": "10.1007/s10994-021-06053-z",
+      "arxiv": "1911.07190",
+      "researchAreas": ["efficient-ai"]
+    },
+    {
+      "title": "NICE: Noise Injection and Clamping Estimation for Neural Network Quantization",
+      "authors": "Chaim Baskin, Evgenii Zheltonozhskii, Tal Rozen, Natan Liss, Yoav Chai, Eli Schwartz, Raja Giryes, Alexander M. Bronstein, Avi Mendelson",
+      "venue": "Mathematics",
+      "year": 2021,
+      "doi": "10.3390/math9172144",
+      "arxiv": "1810.00162",
+      "researchAreas": ["efficient-ai"]
+    },
+    {
+      "title": "Early-Stage Neural Network Hardware Performance Analysis",
+      "authors": "Alex Karbachevsky, Chaim Baskin, Evgenii Zheltonozhskii, Yevgeny Yermolin, Freddy Gabbay, Alex M. Bronstein, Avi Mendelson",
+      "venue": "Sustainability",
+      "year": 2021,
+      "doi": "10.3390/su13020717",
+      "arxiv": "2004.08906",
+      "researchAreas": ["efficient-ai"]
+    },
+    {
+      "title": "CAT: Compression-Aware Training for bandwidth reduction",
+      "authors": "Chaim Baskin, Brian Chmiel, Evgenii Zheltonozhskii, Ron Banner, Alex M. Bronstein, Avi Mendelson",
+      "venue": "Journal of Machine Learning Research",
+      "year": 2021,
+      "arxiv": "1909.11481",
+      "researchAreas": ["efficient-ai"]
+    },
+    {
+      "title": "Self-Supervised Learning for Large-Scale Unsupervised Image Clustering",
+      "authors": "Evgenii Zheltonozhskii, Chaim Baskin, Alex M. Bronstein, Avi Mendelson",
+      "venue": "NeurIPS Workshop on Self-Supervised Learning: Theory and Practice",
+      "year": 2020,
+      "arxiv": "2008.10312",
+      "researchAreas": []
+    },
+    {
+      "title": "Feature Map Transform Coding for Energy-Efficient CNN Inference",
+      "authors": "Brian Chmiel, Chaim Baskin, Evgenii Zheltonozhskii, Ron Banner, Yevgeny Yermolin, Alex Karbachevsky, Alex M. Bronstein, Avi Mendelson",
+      "venue": "International Joint Conference on Neural Networks (IJCNN)",
+      "year": 2020,
+      "doi": "10.1109/ijcnn48605.2020.9206968",
+      "arxiv": "1905.10830",
+      "researchAreas": ["efficient-ai"]
+    },
+    {
+      "title": "Towards Learning of Filter-Level Heterogeneous Compression of Convolutional Neural Networks",
+      "authors": "Yochai Zur, Chaim Baskin, Evgenii Zheltonozhskii, Brian Chmiel, Itay Evron, Alex M. Bronstein, Avi Mendelson",
+      "venue": "ICML Workshop on Automated Machine Learning (AutoML)",
+      "year": 2019,
+      "arxiv": "1904.09872",
+      "researchAreas": ["efficient-ai"]
+    },
+    {
+      "title": "UNIQ: Uniform Noise Injection for Non-Uniform Quantization of Neural Networks",
+      "authors": "Chaim Baskin, Natan Liss, Eli Schwartz, Evgenii Zheltonozhskii, Raja Giryes, Alex M. Bronstein, Avi Mendelson",
+      "venue": "ACM Transactions on Computer Systems",
+      "year": 2019,
+      "doi": "10.1145/3444943",
+      "arxiv": "1804.10969",
+      "researchAreas": ["efficient-ai"]
+    },
+    {
+      "title": "Security and Privacy in the Age of Big Data and Machine Learning",
+      "authors": "Avi Mendelson",
+      "venue": "Computer",
+      "year": 2019,
+      "doi": "10.1109/mc.2019.2943137",
+      "researchAreas": []
+    },
+    {
+      "title": "Streaming Architecture for Large-Scale Quantized Neural Networks on an FPGA-Based Dataflow Platform",
+      "authors": "Chaim Baskin, Natan Liss, Evgenii Zheltonozhskii, Alex M. Bronstein, Avi Mendelson",
+      "venue": "IEEE International Parallel and Distributed Processing Symposium Workshops (IPDPSW)",
+      "year": 2018,
+      "doi": "10.1109/ipdpsw.2018.00032",
+      "arxiv": "1708.00052",
+      "researchAreas": ["efficient-ai"]
     }
   ]
 }

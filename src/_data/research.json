@@ -2,22 +2,22 @@
   "intro": "AI systems now write code, search the web and act on our behalf, often in ways their builders never foresaw. How can we make such systems worthy of the trust we place in them? We work on it from two sides. We break them, probing their limits from hands-on attacks on today's models to theoretical questions about why their safety measures fail. And we build them, designing AI architectures that cost less to run, are secure by design, and give correct answers more often.",
   "areas": [
     {
-      "id": "research-area-one",
-      "title": "Research Area One",
-      "summary": "Placeholder description. This is not a real research area: the text shows where two or three sentences about a research area will appear once real content is added. A second placeholder sentence shows how a longer description reads.",
-      "image": "/assets/images/research/placeholder-area.jpg"
+      "id": "llm-and-agent-safety-and-security",
+      "title": "LLM and Agent Safety and Security",
+      "summary": "Language models and the agents built on them can be jailbroken, hijacked and made to reveal what they were meant to forget. We attack them to learn how, look inside the model at what makes it refuse or comply, and turn what we find into defences.",
+      "image": "/assets/images/research/refusal-compliance.jpg"
     },
     {
-      "id": "research-area-two",
-      "title": "Research Area Two",
-      "summary": "Placeholder description. This is not a real research area: the text shows where two or three sentences about a research area will appear once real content is added. A second placeholder sentence shows how a longer description reads.",
-      "image": "/assets/images/research/placeholder-area.jpg"
+      "id": "adversarial-robustness",
+      "title": "Adversarial Robustness",
+      "summary": "A patch in a camera's view or a few altered pixels can make a neural network see something that is not there. We build such attacks, from sparse perturbations to physical patches against drones and driving perception, and train models that hold up against them.",
+      "image": "/assets/images/research/adversarial-patch.jpg"
     },
     {
-      "id": "research-area-three",
-      "title": "Research Area Three",
-      "summary": "Placeholder description. This is not a real research area: the text shows where two or three sentences about a research area will appear once real content is added. A second placeholder sentence shows how a longer description reads.",
-      "image": "/assets/images/research/placeholder-area.jpg"
+      "id": "efficient-ai",
+      "title": "Efficient AI",
+      "summary": "Large models are costly to train and to run. We shrink them through quantization and compression, speed up their training and decoding, and fit them to the hardware they run on, from edge devices to data centres, without giving up accuracy.",
+      "image": "/assets/images/research/feature-maps-1-bit.jpg"
     }
   ]
 }
