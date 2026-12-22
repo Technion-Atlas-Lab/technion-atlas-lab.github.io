@@ -126,6 +126,11 @@ the `mattpocock-skills` plugin the first time you trust this folder. The usual f
 issue → `/grill-with-docs` → `/to-spec` → `/to-tickets` → `/implement` each ticket → review →
 push to `main`. Colleagues' bug reports and ideas arrive as issues and go through `/triage`.
 
+To look up the lab's papers, the agent uses the [alphaXiv](https://www.alphaxiv.org/docs/mcp)
+connector that [`.mcp.json`](.mcp.json) names. Claude Code asks to approve it the first time you
+open this folder; then type `/mcp`, pick `alphaxiv` and sign in with an alphaXiv account. The
+file holds only the connector's address, so each person signs in with their own account.
+
 For the agent to see the
 site in a browser, install its Playwright CLI once per machine, and again after updating
 `@playwright/cli`:
