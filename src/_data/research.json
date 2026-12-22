@@ -5,19 +5,22 @@
       "id": "llm-and-agent-safety-and-security",
       "title": "LLM and Agent Safety and Security",
       "summary": "Language models and the agents built on them can be jailbroken, hijacked and made to reveal what they were meant to forget. We attack them to learn how, look inside the model at what makes it refuse or comply, and turn what we find into defences.",
-      "image": "/assets/images/research/refusal-compliance.jpg"
+      "image": "/assets/images/research/refusal-compliance.jpg",
+      "bannerPhoto": "/assets/images/banners/optical-fibres.jpg"
     },
     {
       "id": "adversarial-robustness",
       "title": "Adversarial Robustness",
       "summary": "A patch in a camera's view or a few altered pixels can make a neural network see something that is not there. We build such attacks, from sparse perturbations to physical patches against drones and driving perception, and train models that hold up against them.",
-      "image": "/assets/images/research/adversarial-patch.jpg"
+      "image": "/assets/images/research/adversarial-patch.jpg",
+      "bannerPhoto": "/assets/images/banners/decaying-zigzag.jpg"
     },
     {
       "id": "efficient-ai",
       "title": "Efficient AI",
       "summary": "Large models are costly to train and to run. We shrink them through quantization and compression, speed up their training and decoding, and fit them to the hardware they run on, from edge devices to data centres, without giving up accuracy.",
-      "image": "/assets/images/research/feature-maps-1-bit.jpg"
+      "image": "/assets/images/research/feature-maps-1-bit.jpg",
+      "bannerPhoto": "/assets/images/banners/csir-mk1-computer.jpg"
     }
   ]
 }

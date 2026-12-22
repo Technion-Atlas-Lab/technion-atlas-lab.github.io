@@ -145,6 +145,9 @@ function researchProblems() {
     } else if (!(existsSync(file) && statSync(file).isFile())) {
       problems.push(`${RESEARCH}: ${areaLabel} names the image "${image}", but there is no file at ${file}. Add it there or correct the path.`);
     }
+
+    const bannerPhoto = fileProblem(RESEARCH, areaLabel, 'banner photo', area.bannerPhoto, BANNER_EXAMPLE, 'remove "bannerPhoto" to show Research\'s');
+    if (bannerPhoto) problems.push(bannerPhoto);
   });
   return { problems, areaIds };
 }

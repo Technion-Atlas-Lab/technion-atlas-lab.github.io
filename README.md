@@ -43,6 +43,8 @@ item and what to fix; the site stays as it was until a later push fixes it.
 - The `id` is the area's address (`/research/agent-security/`) and the name Publications list
   it by.
 - An area appears on the site only once a Publication lists it.
+- `bannerPhoto` is the photo behind the title of the area's page; without one, the page shows
+  Research's.
 
 ### News items
 
@@ -97,7 +99,7 @@ CC0, Unsplash or Pexels), and record where it came from in the
 | A News item's image | `news/` | 4:3, about 800 × 600 | The item's `image` |
 | A Student Project's, Past Project's or Project Course's image | `projects/` | 4:3, about 1200 × 900 | The project's or course's `image` |
 | A Partner's logo | `partners/` | Wide, on a transparent or white ground | The Partner's `logo` |
-| A Banner photo | `banners/` | Wide, about 1920 × 800 | `bannerPhoto` at the top of the page's file |
+| A Banner photo | `banners/` | Wide, about 1920 × 800 | `bannerPhoto` at the top of the page's file; for a Research Area's page, the area's `bannerPhoto` in `research.json` |
 
 ## Running it locally (optional: only to preview before you push)
 
