@@ -513,6 +513,19 @@ test.describe('Home', () => {
     }
   });
 
+  test("a click on a Research Area card's image or summary opens the area's page", async ({ page }) => {
+    const area = areas.find((area) => all.some((publication) => publication.researchAreas?.includes(area.id)));
+    test.skip(!area, 'no Publication lists a Research Area');
+    for (const part of ['.research-card__media', '.research-card__body p']) {
+      await page.goto('/');
+      const box = page.locator('.research-card').first().locator(part);
+      await box.scrollIntoViewIfNeeded();
+      // Forced, as the title's link covers the part and takes the click.
+      await box.click({ force: true });
+      await expect(page, part).toHaveURL(new RegExp(`/research/${area.id}/$`));
+    }
+  });
+
   test('shows the latest four published Publications, never a Preprint, then leads to Publications', async ({ page }) => {
     const { published } = publications;
     test.skip(!published.length, 'no Publication is published');
