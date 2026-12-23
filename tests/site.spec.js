@@ -500,6 +500,14 @@ test.describe('Home', () => {
     }
   });
 
+  test('ends with the join-us band, whose button leads to Positions', async ({ page }) => {
+    await page.goto('/');
+    const band = page.getByRole('main').locator('section').last();
+    await expect(band.getByRole('heading', { level: 2 })).toHaveText('Interested in Joining the Lab?');
+    await band.getByRole('link').click();
+    await expect(page).toHaveURL('/positions/');
+  });
+
   test('shows a card for each Research Area a Publication lists, leading to its page', async ({ page }) => {
     const shown = areas.filter((area) => all.some((publication) => publication.researchAreas?.includes(area.id)));
     test.skip(!shown.length, 'no Publication lists a Research Area');
